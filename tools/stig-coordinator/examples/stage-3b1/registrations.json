@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "benchmark": {
+        "archive_sha256": "b73e8a74d591982d49cdc9e0c5c0023b37ab87d91f3f3f150d6dab8baa23c435",
+        "family": "application",
+        "version": "V6R5"
+      },
+      "control_ids": [
+        "V-222585"
+      ],
+      "entrypoint_id": "synthetic.echo",
+      "expected_evidence": [
+        "machine_receipt",
+        "sanitized_observations"
+      ],
+      "implementation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "implementation_version": "0.1.0",
+      "limits": {
+        "cpu_quota_millicores": 500,
+        "cpu_time_ms": 1000,
+        "max_processes": 4,
+        "memory_bytes": 67108864,
+        "output_bytes": 65536,
+        "output_files": 4,
+        "scratch_bytes": 1048576,
+        "scratch_inodes": 128,
+        "termination_grace_ms": 500,
+        "wall_ms": 5000
+      },
+      "permitted_target_type": "synthetic_fixture",
+      "proposed_owner": "Synthetic example only",
+      "required_capabilities": [
+        "read_fixture",
+        "write_scratch"
+      ],
+      "runner_check_id": "synthetic.echo",
+      "source": {
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "commit": null
+      },
+      "verification_method": "synthetic"
+    }
+  ],
+  "schema": "stig-executable-check-registration",
+  "schema_version": 1
+}

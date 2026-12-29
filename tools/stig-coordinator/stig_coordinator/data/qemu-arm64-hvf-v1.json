@@ -1,0 +1,70 @@
+{
+  "accelerator": "hvf",
+  "artifact_sha256": {
+    "boot_image": null,
+    "firmware": null,
+    "fixture_image": null,
+    "guest_supervisor": null,
+    "worker": null
+  },
+  "channel": {
+    "max_frame_bytes": 65536,
+    "max_total_bytes": 65536,
+    "name": "stig.supervisor",
+    "transport": "private_unix_socket_to_virtio_serial"
+  },
+  "devices": [
+    "readonly_boot_block",
+    "readonly_fixture_block",
+    "supervisor_virtio_serial"
+  ],
+  "guest_architecture": "aarch64",
+  "host_limits": {
+    "diagnostic_bytes": 65536,
+    "lifetime_ms": 70000,
+    "process_tree_memory_mib": 2048,
+    "startup_ms": 60000,
+    "writable_bytes": 16777216
+  },
+  "machine": "virt-11.1,gic-version=3",
+  "network": "none",
+  "profile_id": "synthetic-offline-v1",
+  "qemu": {
+    "path": "/opt/homebrew/Cellar/qemu/11.1.1/bin/qemu-system-aarch64",
+    "sha256": "45d74da57beb9be259ca3d6996e5c70d4ab14326ea59c3db3e80308859d91a3e",
+    "version": "11.1.1"
+  },
+  "ram_mib": 1024,
+  "required_controls": [
+    "cgroups_v2",
+    "cpu",
+    "memory",
+    "pids",
+    "mount_namespace",
+    "network_namespace",
+    "pid_namespace",
+    "seccomp",
+    "readonly_mounts",
+    "bounded_tmpfs",
+    "group_termination",
+    "host_storage_bound",
+    "host_memory_bound",
+    "host_deadline",
+    "host_diagnostics_bound"
+  ],
+  "schema": "stig-qemu-vm-profile",
+  "schema_version": 1,
+  "vcpus": 1,
+  "worker_limits": {
+    "cpu_quota_millicores": 500,
+    "cpu_time_ms": 1000,
+    "max_processes": 4,
+    "memory_bytes": 67108864,
+    "output_bytes": 65536,
+    "output_files": 4,
+    "scratch_bytes": 1048576,
+    "scratch_inodes": 128,
+    "termination_grace_ms": 500,
+    "wall_ms": 5000
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "approval_id": "synthetic-unsigned",
+      "authority_id": "unverified-example",
+      "implementation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "implementation_version": "0.1.0",
+      "isolation_profile": {
+        "id": "synthetic-offline-v1",
+        "sha256": "81e96f6aae7bddaa8e831ade47468d73005ec1afafc7a14955c3c93e1b05780f"
+      },
+      "limits": {
+        "cpu_quota_millicores": 500,
+        "cpu_time_ms": 1000,
+        "max_processes": 4,
+        "memory_bytes": 67108864,
+        "output_bytes": 65536,
+        "output_files": 4,
+        "scratch_bytes": 1048576,
+        "scratch_inodes": 128,
+        "termination_grace_ms": 500,
+        "wall_ms": 5000
+      },
+      "permitted_capabilities": [
+        "read_fixture",
+        "write_scratch"
+      ],
+      "registration_sha256": "f1720812dbee75e4df99a914d8fa3bbbd17d41126894c7c468b0f1efff4348e3",
+      "runner_check_id": "synthetic.echo",
+      "schema": "stig-execution-approval",
+      "schema_version": 1,
+      "signatures": [],
+      "source": {
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "commit": null
+      },
+      "target": {
+        "id": "disposable-fixture",
+        "sha256": "b7b880a6f650cfa427b979a890ef668a08edf294c6e06fd6b3d52c115d5d9ca6"
+      },
+      "validity": {
+        "expires_at": "2027-01-01T00:00:00Z",
+        "not_before": "2026-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "generation": 1,
+  "revoked_approval_ids": [],
+  "schema": "stig-execution-approval-policy",
+  "schema_version": 1
+}

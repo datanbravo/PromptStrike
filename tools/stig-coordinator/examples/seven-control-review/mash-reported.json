@@ -1,0 +1,25 @@
+{
+  "controls": [
+    {
+      "control_id": "V-222554",
+      "outcome": "PASS",
+      "rule_id": "SV-222554r961047_rule",
+      "stig_check_id": "C-24224r493570_chk"
+    },
+    {
+      "control_id": "V-222601",
+      "outcome": "PASS",
+      "rule_id": "SV-222601r1263598_rule",
+      "stig_check_id": "C-24271r493711_chk"
+    },
+    {
+      "control_id": "V-222602",
+      "outcome": "PASS",
+      "rule_id": "SV-222602r961158_rule",
+      "stig_check_id": "C-36251r602316_chk"
+    }
+  ],
+  "schema": "stig-reported-browser-results",
+  "schema_version": 1,
+  "source": "team_status_update"
+}

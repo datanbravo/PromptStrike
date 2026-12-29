@@ -1,0 +1,454 @@
+{
+  "approval_verification": "unavailable",
+  "checks": [
+    {
+      "approved": false,
+      "benchmark": {
+        "archive_sha256": "b73e8a74d591982d49cdc9e0c5c0023b37ab87d91f3f3f150d6dab8baa23c435",
+        "family": "application",
+        "version": "V6R5"
+      },
+      "controls": [
+        {
+          "control_id": "V-222585",
+          "rule_id": "SV-222585r961122_rule",
+          "stig_check_id": "C-24255r493663_chk"
+        }
+      ],
+      "decision": {
+        "reason": "approval_verification_unavailable",
+        "status": "blocked"
+      },
+      "effective_limits": null,
+      "entrypoint_id": "synthetic.echo",
+      "executable": false,
+      "expected_evidence": [
+        "machine_receipt",
+        "sanitized_observations"
+      ],
+      "implementation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "implementation_version": "0.1.0",
+      "permitted_target_type": "synthetic_fixture",
+      "pytest_node_ids": [],
+      "registered": true,
+      "registration_sha256": "f1720812dbee75e4df99a914d8fa3bbbd17d41126894c7c468b0f1efff4348e3",
+      "requested_limits": {
+        "cpu_quota_millicores": 500,
+        "cpu_time_ms": 1000,
+        "max_processes": 4,
+        "memory_bytes": 67108864,
+        "output_bytes": 65536,
+        "output_files": 4,
+        "scratch_bytes": 1048576,
+        "scratch_inodes": 128,
+        "termination_grace_ms": 500,
+        "wall_ms": 5000
+      },
+      "required_capabilities": [
+        "read_fixture",
+        "write_scratch"
+      ],
+      "runner_check_id": "synthetic.echo",
+      "source": {
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "commit": null
+      },
+      "verification_method": "synthetic"
+    }
+  ],
+  "controls": [
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222399",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222400",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222403",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222404",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222425",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222430",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222432",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222522",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222536",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222542",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222543",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222550",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222551",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222554",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222555",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222577",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222578",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": "cj.secure_failure_denies_and_recovers",
+      "control_id": "V-222585",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [
+        "synthetic.echo"
+      ],
+      "status": "blocked"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222588",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222589",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222596",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222601",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222602",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": "cj.scanner_arguments_are_allowlisted",
+      "control_id": "V-222604",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "candidate_unapproved"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222607",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222608",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "verification_check_unavailable"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": "cj.assessment_input_is_validated_before_io",
+      "control_id": "V-222609",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "candidate_unapproved"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": "cj.assessment_bounds_are_enforced",
+      "control_id": "V-222612",
+      "manual_review_required": true,
+      "mode": "isolated_test_and_review",
+      "runner_check_ids": [],
+      "status": "candidate_unapproved"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222620",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222642",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222643",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222658",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222659",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-222662",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233096",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233118",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233185",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233220",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233224",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233289",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-233290",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    },
+    {
+      "approved_runner_check_ids": [],
+      "candidate_group_id": null,
+      "control_id": "V-278968",
+      "manual_review_required": true,
+      "mode": "manual_review",
+      "runner_check_ids": [],
+      "status": "manual_review_required"
+    }
+  ],
+  "executable_check_count": 0,
+  "execution_enabled": false,
+  "plan_id": "sha256-bddc7571ae7d68a372a7a59f4fea9bd94b083d29c04e9791fba32a83e15c55b1",
+  "policy_generation": 1,
+  "policy_sha256": "750cd46c3e915d6a2771240a7ef87f1fc71175c6cdbba657458c0f9e78073bd8",
+  "profile_id": "synthetic-offline-v1",
+  "profile_sha256": "81e96f6aae7bddaa8e831ade47468d73005ec1afafc7a14955c3c93e1b05780f",
+  "registry_sha256": "1c2bec6f6feb84b26025933774f79ae01abe20ba178774468cd2bab1410a4dc1",
+  "registry_source_commit": "b86a7741ed46c44ddffe7e01c51ce25e03c03bd8",
+  "schema": "stig-immutable-execution-plan",
+  "schema_version": 1,
+  "target_id": "disposable-fixture",
+  "target_sha256": "b7b880a6f650cfa427b979a890ef668a08edf294c6e06fd6b3d52c115d5d9ca6"
+}

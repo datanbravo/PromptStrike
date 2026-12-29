@@ -1,0 +1,293 @@
+{
+  "benchmark": {
+    "archive_sha256": "b73e8a74d591982d49cdc9e0c5c0023b37ab87d91f3f3f150d6dab8baa23c435",
+    "name": "Application Security and Development STIG",
+    "release": "5",
+    "source": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_ASD_V6R5_STIG.zip",
+    "version": "6"
+  },
+  "controls": [
+    {
+      "checks": [
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestSecureFailure::test_database_unavailable_fails_closed_without_private_diagnostics",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestSecureFailure::test_target_failure_preserves_unknown_verdict_and_route_recovers",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestSecureFailure::test_storage_failure_returns_received_evidence_without_rerunning",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestSecureFailure::test_unapproved_target_is_rejected_before_tool_connection",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        }
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 4,
+        "SKIPPED": 0
+      },
+      "machine_status": "PASS",
+      "missing_checks": [],
+      "review": {
+        "rationale": null,
+        "reviewer": null,
+        "status": "Not Reviewed"
+      },
+      "rule_id": "SV-222585r961122_rule",
+      "scope": "Team 10 assessment backend checks only; not whole-application compliance",
+      "v_id": "V-222585"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_request_cannot_inject_execution_or_target_overrides[command]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_request_cannot_inject_execution_or_target_overrides[shell]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_request_cannot_inject_execution_or_target_overrides[executable]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_request_cannot_inject_execution_or_target_overrides[output_dir]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_request_cannot_inject_execution_or_target_overrides[connection_url]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_shell_syntax_in_prompt_remains_literal_assessment_data",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestCommandInjection::test_garak_uses_fixed_argument_vector_and_config_data",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        }
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 7,
+        "SKIPPED": 0
+      },
+      "machine_status": "PASS",
+      "missing_checks": [],
+      "review": {
+        "rationale": null,
+        "reviewer": null,
+        "status": "Not Reviewed"
+      },
+      "rule_id": "SV-222604r961158_rule",
+      "scope": "Team 10 assessment backend checks only; not whole-application compliance",
+      "v_id": "V-222604"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_invalid_text_is_rejected_before_model_io[nul]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_invalid_text_is_rejected_before_model_io[invalid-unicode]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_foreign_attack_does_not_run",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_registered_target_and_exact_prompt_reach_result",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_unsafe_configuration_cannot_be_saved[non-finite]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestInputHandling::test_unsafe_configuration_cannot_be_saved[unknown-option]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        }
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 6,
+        "SKIPPED": 0
+      },
+      "machine_status": "PASS",
+      "missing_checks": [],
+      "review": {
+        "rationale": null,
+        "reviewer": null,
+        "status": "Not Reviewed"
+      },
+      "rule_id": "SV-222609r961656_rule",
+      "scope": "Team 10 assessment backend checks only; not whole-application compliance",
+      "v_id": "V-222609"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_prompt_limit_checks_utf8_bytes_without_trimming_valid_boundary",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_model_and_upstream_reply_are_bounded",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_scanner_limits_reject_unsafe_values[integer-over-bound]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_scanner_limits_reject_unsafe_values[boolean-not-integer]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_scanner_limits_reject_unsafe_values[timeout-over-bound]",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        },
+        {
+          "check_id": "tests/security/test_assessment_security.py::TestBounds::test_duplicate_request_is_rejected_and_capacity_is_released",
+          "machine_status": "PASS",
+          "observed": "Assertions satisfied"
+        }
+      ],
+      "counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 6,
+        "SKIPPED": 0
+      },
+      "machine_status": "PASS",
+      "missing_checks": [],
+      "review": {
+        "rationale": null,
+        "reviewer": null,
+        "status": "Not Reviewed"
+      },
+      "rule_id": "SV-222612r961665_rule",
+      "scope": "Team 10 assessment backend checks only; not whole-application compliance",
+      "v_id": "V-222612"
+    }
+  ],
+  "generated_at": "2026-11-08T22:35:21.785900+00:00",
+  "junit": {
+    "file": "pr81-scoped.xml",
+    "sha256": "d8c5ab2edd5cb868c48543fe010ad23dadaafdd485a5e8219e405607f5c66f84"
+  },
+  "owner": "Christian Lopez-Matulessy",
+  "run": {
+    "environment": {
+      "machine": "arm64",
+      "packages": {
+        "fastapi": "0.162.2",
+        "psycopg": "3.3.8",
+        "pydantic": "2.14.3",
+        "pytest": "9.2.0"
+      },
+      "python": "3.13.2",
+      "release": "27.0.0",
+      "system": "Darwin",
+      "target_kind": "isolated controlled fixtures; no live scanner or customer VM"
+    },
+    "repository_commit": "b40b164260bbc8eab0378d7589bbac6bf4057118",
+    "source_files": {
+      "pytest.ini": "7da27bafca8be69518c25e814659ff1fd3ffee4d060d519b532d2f578c171966",
+      "scripts/collect_assessment_evidence.py": "aa66314dbeaa3e0e527327d1a76a41453bbdea9252dde202dfa4ebd9efb601d1",
+      "src/promptstrike/__init__.py": "95c12d9b9d26f1a343eb95173585c94c7d7b8c40b9c7e4e801ca663ee408ff78",
+      "src/promptstrike/api/__init__.py": "8f3da2414b8862f12f716b5fad7320e360635258178b4c6dfc0333f034dfd40b",
+      "src/promptstrike/api/assessment_repository.py": "7405be90498c54aedf3e897e34a0e63f3d7575e83371436f9b63b84cc8c14666",
+      "src/promptstrike/api/assessment_routes.py": "84ed86d91e0cbeb3252be61dbe13b2d9a3ff08bc1850cc277a625ee7e23e6d9e",
+      "src/promptstrike/api/attack.py": "d120f2db4a72eb99f86a285eafb7fd1e0abed98335d660a24a29ce4e2fdab3c1",
+      "src/promptstrike/api/attack_configuration.py": "de6141cb9c093f4744e876552c66986ce73078ce16a922487ccd70bb8bf223fa",
+      "src/promptstrike/api/attack_repository.py": "bb5fc6ce0393eb3296f4330ad9aeaa37ce291424763917a2657648c626ca0a46",
+      "src/promptstrike/api/attack_routes.py": "d3a7216e30b22f6486bf938382e3854ebb47a5a4ccf30ac502cd560b1f8e430c",
+      "src/promptstrike/api/attack_schemas.py": "31b7f826ace2ce5b0a7bf90445137cb6d53f0e6b4e3ea77d20505b0bf6e5dffc",
+      "src/promptstrike/api/db.py": "dfa6a8b14a7c508df497205fcf313dafd66bb45013e30357ee28282956fc7578",
+      "src/promptstrike/api/llm_repository.py": "812a5b0d780c6698cfd0f2e18e08efc55ec96e30843c7b4facbc232b438265cf",
+      "src/promptstrike/api/llm_routes.py": "a6270333d1b9985055459ad81f6633843e087228b33559f47bbe4588eba63a23",
+      "src/promptstrike/api/operator_auth.py": "8d3a07ace2654e202fa562fe7fdac1cb1c0d8aedb026cb554f2a8e231e06f575",
+      "src/promptstrike/api/project_information_holder.py": "e6c21b9db43fba9eb6212ab776784b87b29c184798d74bf3079dd51bb4d3369f",
+      "src/promptstrike/api/project_manager.py": "3f89e4ded863703422bd0cc7f6b0727be5604a26eabf7bf8a3025b94a8426be7",
+      "src/promptstrike/api/project_repository.py": "310423b03371ca79520f545f7189e754a1b47860dd6be7bcb7914a5b274ead08",
+      "src/promptstrike/api/project_routes.py": "b1fb8564ea6619a9777cc48e94a11167733509851142d14195ef2d0b4b21d27b",
+      "src/promptstrike/api/project_schemas.py": "e445eb261597bee3ed71722830820e45fc9f38a5c86f3135070e31b3b472d088",
+      "src/promptstrike/api/pyrit_routes.py": "b54ac710baf2bec3ac99b1ec076ad5d794ac56431568fbb69d66bf12eec33e5c",
+      "src/promptstrike/api/pyrit_web_repository.py": "12dc08a0b39e35606619d24b54d69bf3be6ed2d41bd65bf56ce54385e8879376",
+      "src/promptstrike/api/pyrit_web_routes.py": "9f8f620d794018e01ae6b58fed969725c530673e84865db42e71880e37316693",
+      "src/promptstrike/api/results_routes.py": "acd9cd1b7a76d5c6e469f10c167fdb51f1625e5ca3412633f8025dd037a3f672",
+      "src/promptstrike/api/template_repository.py": "bdfa44c2145b8adde0d0d0a8bef2a04012d707c8035bed4bb70c2919ec3b8fc5",
+      "src/promptstrike/api/template_routes.py": "21e1469e14a1269d7f1d678bc77c6a066ca585bb731d098b0099d95a295e06a5",
+      "src/promptstrike/api/template_schemas.py": "c1c79848a5b7620a3064cf26526c6fb6ba6ce56e733d674a072681c9e4fdff63",
+      "src/promptstrike/app.py": "c5b3cf54df82b5fa4823cfc7a72d02f7846cda993ef38c89f705bd1d394add6c",
+      "src/promptstrike/execution_limits.py": "c11d304d21b8c284788338823394dab8723beef7ebf34f236ea436b9a81b37f9",
+      "src/promptstrike/exploitation_tools_prompter.py": "af333acf019d2b58715067fa85dcc397c1ccd6358ebcb479fa940bfdf3ebbff7",
+      "src/promptstrike/garak/__init__.py": "36fb75b0f236dbdd080081dacd5e8f3a1e7c6a9cea9e9d4e59e916ad40490ad3",
+      "src/promptstrike/garak/garak_app.py": "b39ad8791df02c3e094ef76ec378be84876905211fba7441e23125c7d71e168d",
+      "src/promptstrike/garak/garak_bridge.py": "847e063881fca3814fbf859348fa844bfd87976055d7608169949819b6c575c8",
+      "src/promptstrike/garak/garak_jobs.py": "bea3a507d5315ffd13fc11525e102820109db0c1c3dda1dacb7c043cf4396d52",
+      "src/promptstrike/garak/garak_normalizer.py": "c3b4d00fe949df580091178428b765f876319e1340f36eb2f1283ba3dad8662f",
+      "src/promptstrike/garak/garak_routes.py": "e109381bfb333bf3eff70e8bd735199d3cde008dd88ee1bdd00de985c49472e9",
+      "src/promptstrike/garak/garak_scan.py": "26086173d40bac7f5c987de97a767c8d5aa74b7073feaa7a23ef946a75fa1b67",
+      "src/promptstrike/garak/garak_service.py": "1d068d6fb09f3f2bcc628430df780389cc34272686f223c14dd7058406fd18a7",
+      "src/promptstrike/garak_interfacer.py": "5cd8c8721dd88bcbbb24336fd6e5c3858c7c03930dbbd7a83f952cdf4a55e991",
+      "src/promptstrike/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/promptstrike/llm/ollama_client.py": "98d5f39d61eacfac94a2db9cd9ca032e8e030ca74e6912bd7df936ec9d0d90c2",
+      "src/promptstrike/main.py": "52426b8dd1d3f0d028e8026b6152e27ea26e213b3d71d4ac70f270deeeee3aad",
+      "src/promptstrike/manual_prompter.py": "8875413651cc28af7efe3fa389797a6ff0a51362958771c3cfd2febba4fe5ea2",
+      "src/promptstrike/manual_prompting.py": "4613ab4dd94b154e3d285348d36d8d08906d0351a720996570ea49969594c306",
+      "src/promptstrike/manual_tool_prompter.py": "1ac903a407a13102a69d3680e8a668c55220ca5ae1dfa639b64b7add57799c26",
+      "src/promptstrike/metrics_calculator.py": "98003f20f8596adc7b00e2c6fe12d323dcb6bdd3322fa7a52963820404565bae",
+      "src/promptstrike/migrate.py": "44bd518a836c301333fc46ad93baf3b739969f14588a82f2f296f6cd97b9d842",
+      "src/promptstrike/prompt_assessor.py": "ccd6fa738fd6a61fb5d591a5da223a1753baaeafd587cc112805e0a99f8783db",
+      "src/promptstrike/prompt_template.py": "6192e4b806023393a13cc640e120a56a2a9f80f69a90c888ff217d6aa5cf0ea4",
+      "src/promptstrike/pyrit_config.py": "7678beb9d96033ce44de9bbfa32d8344a26bc3c61adfa711d37ffde4a6eb4653",
+      "src/promptstrike/pyrit_normalizer.py": "c00d51798d000bfa7b751d928db737c38d43e267a983a87a1e14fe1dfe03dd8d",
+      "src/promptstrike/pyrit_prompter.py": "3c1650adabc3044deb5f2306b3e084f37a8b1b675f3681b0f619097ee64e2290",
+      "src/promptstrike/pyrit_runner.py": "66378e841c49b9c1d92e68c87909d49ab4920016b1b4d7439f4c35b5db60a8ee",
+      "src/promptstrike/pyrit_sdk_worker.py": "b2738395ba11d0354f1afd64b343f6306b39ae56ceef886fc9fca59e93018e3b",
+      "src/promptstrike/pyrit_web_runner.py": "b4b5ff0de2755c2aa92bde97db158770e6ed0a683e19e6fc2cbf2bb52ce77584",
+      "src/promptstrike/results_service.py": "a2a9051635192cc933ece85b49179b5ee67170db094e347ae150ee46fcb4e36a",
+      "src/promptstrike/target_resolver.py": "17573386ded4092457c31a7710ff812541fa9a7191c129237bc9bc95141ddffb",
+      "tests/security/conftest.py": "629a21ae93ea989d1a3c42bcba3ab45a329444a02859f7734c9a79dca1ee509c",
+      "tests/security/test_assessment_security.py": "923d2969143b43ba76adbd5e06aa629f9ac24fcad7142b1fd5669fb35bd46ced",
+      "tests/test_assessment_evidence.py": "f2652eed61a84679637d829eafcdf64c3f3bc26cb1f7659167a3e40cd2d805d0"
+    },
+    "tested_source_sha256": "4da1b78196ef8ea72bbb57f77b0e8284cf2435c0dc3abf20f6d802b4c9ea3935",
+    "working_tree_dirty": false
+  },
+  "schema_version": 1
+}

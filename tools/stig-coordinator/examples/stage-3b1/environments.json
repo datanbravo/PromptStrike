@@ -1,0 +1,39 @@
+{
+  "profiles": [
+    {
+      "architecture": "x86_64",
+      "broker_config_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "capabilities": [
+        "read_fixture",
+        "write_scratch"
+      ],
+      "image_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "isolation": "disposable_vm",
+      "limits": {
+        "cpu_quota_millicores": 500,
+        "cpu_time_ms": 1000,
+        "max_processes": 4,
+        "memory_bytes": 67108864,
+        "output_bytes": 65536,
+        "output_files": 4,
+        "scratch_bytes": 1048576,
+        "scratch_inodes": 128,
+        "termination_grace_ms": 500,
+        "wall_ms": 5000
+      },
+      "network": "offline",
+      "os": "linux",
+      "profile_id": "synthetic-offline-v1"
+    }
+  ],
+  "schema": "stig-approved-environment-profile",
+  "schema_version": 1,
+  "targets": [
+    {
+      "fixture_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "profile_id": "synthetic-offline-v1",
+      "target_id": "disposable-fixture",
+      "target_type": "synthetic_fixture"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+
+services:
+  db:
+    image: postgres:18.6-alpine
+    container_name: promptstrike-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-promptstrike}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-promptstrike}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - pgdata18:/var/lib/postgresql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+
+    volumes:
+      - ollama_data:/root/.ollama
+
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 15s
+
+  model-init:
+    image: ollama/ollama:latest
+    restart: "no"
+
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama pull smollm2:135m && ollama pull qwen2.5:3b"]
+
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: full-api
+    command: ["python", "-m", "uvicorn", "promptstrike.garak.garak_app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    container_name: promptstrike-app
+    restart: unless-stopped
+
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-promptstrike}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-promptstrike}
+
+      OLLAMA_BASE_URL: http://ollama:11434
+      GARAK_APPROVED_ENDPOINTS: '["http://ollama:11434"]'
+      GARAK_OUTPUT_DIR: /results
+      GARAK_PYTHON: /opt/garak/bin/python
+
+      PROMPTSTRIKE_PYRIT_SDK_ENABLED: "1"
+      PROMPTSTRIKE_PYRIT_DEMO_AUTOSELECT: "1"
+      PROMPTSTRIKE_APPROVED_ENDPOINTS: ${PROMPTSTRIKE_COMPOSE_APPROVED_ENDPOINTS:-["http://ollama:11434"]}
+      PROMPTSTRIKE_OPERATOR_TOKEN: ${PROMPTSTRIKE_OPERATOR_TOKEN:?set PROMPTSTRIKE_OPERATOR_TOKEN in .env}
+
+      PYRIT_PYTHON: /opt/pyrit/bin/python
+      PYRIT_ACTIVE_MODEL: smollm2:135m
+      PYRIT_ACTIVE_ENDPOINT: http://ollama:11434
+      PYRIT_ACTIVE_LLM_ID: ${PYRIT_ACTIVE_LLM_ID:-}
+      PYRIT_TIMEOUT_SECONDS: "600"
+
+      PROMPTFOO_DISABLE_UPDATE: "1"
+      PROMPTFOO_DISABLE_SHARING: "1"
+      PROMPTFOO_GENERATOR_MODEL: "qwen2.5:3b"
+      PROMPTFOO_GRADING_MODEL: "qwen2.5:3b"
+      PROMPTFOO_CONFIG_DIR: /home/scanner/.promptfoo
+      
+
+    volumes:
+      - garak_local_results:/results
+
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,sys,urllib.request; sys.exit(0 if json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=5))['status']=='ok' else 1)"
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 30s
+
+volumes:
+  pgdata18:
+  ollama_data:
+  garak_local_results:

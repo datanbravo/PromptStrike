@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_reference": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "publisher": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "release": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "publisher",
+        "release",
+        "approval_reference"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Partial manifests are accepted for preflight reporting. Every role is required for eventual provisioning.",
+  "properties": {
+    "artifacts": {
+      "additionalProperties": false,
+      "properties": {
+        "boot_image": {
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "const": "boot.raw"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "sha256",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "firmware": {
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "const": "firmware.fd"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "sha256",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "fixture_image": {
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "const": "fixture.raw"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "sha256",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "guest_supervisor": {
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "const": "guest-supervisor"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "sha256",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "worker": {
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "const": "synthetic-echo"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename",
+            "sha256",
+            "provenance"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "schema": {
+      "const": "stig-vm-artifact-manifest"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "artifacts"
+  ],
+  "title": "STIG VM artifact manifest v1",
+  "type": "object"
+}
