@@ -1,0 +1,2 @@
+name,provider,model,connection_url
+OpenAI GPT-4.1 Mini,openai,gpt-4.1-mini,https://api.openai.com/v1

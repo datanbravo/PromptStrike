@@ -1,0 +1,2 @@
+name,provider,model,connection_url
+Groq,groq,meta-llama/llama-prompt-guard-2-22m,https://api.groq.com/openai/v1
