@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptStrike AI Tooling — Index</title>
+<style>
+:root{
+  --bg:#0B1220; --card:#18233D; --card2:#212E4D;
+  --teal:#36E0C8; --amber:#F5A623; --blue:#7FA6FF; --purple:#C58BE8; --grey:#9AA8C4;
+  --text:#E8EEF9; --muted:#8FA3C4; --dim:#6B7E9E; --rule:#2E3F66;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1.25rem 5rem;background:var(--bg);color:var(--text);
+  font:15px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;}
+main{max-width:1000px;margin:0 auto}
+h1{font:600 30px/1.2 Cambria,Caladea,Georgia,serif;margin:0 0 .4rem}
+h2{font:600 20px/1.3 Cambria,Caladea,Georgia,serif;color:var(--teal);
+  margin:2.6rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+p{margin:.5rem 0;max-width:70ch;color:var(--muted)}
+p.lede{color:var(--text);font-size:16px}
+a{color:var(--blue)}
+code{font-family:Consolas,"SF Mono",ui-monospace,monospace;font-size:.9em;color:var(--text);
+  background:var(--card2);padding:1px 5px;border-radius:3px}
+ul.cards{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul.cards li{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+ul.cards h3{font:600 15px/1.3 Calibri,Carlito,sans-serif;margin:0 0 .3rem}
+ul.cards h3 a{text-decoration:none}
+ul.cards p{margin:0;font-size:14px}
+.chip{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--bg);background:var(--teal);border-radius:10px;padding:1px 8px;margin-bottom:.5rem}
+.chip.doc{background:var(--purple)}
+.chip.guide{background:var(--grey)}
+footer{margin-top:3rem;padding-top:1.1rem;border-top:1px solid var(--rule);color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>PromptStrike AI tooling</h1>
+<p class="lede">Shared skills, procedures and style guides for working on this repo with
+an AI assistant. The team's rules are in <a href="../AGENTS.md">AGENTS.md</a> at the repo root.</p>
+
+<p>Before changing dependencies or runtime configuration, read the
+<a href="required-versions.md">SRS required-version policy</a>. The SRS is the
+source of truth for the versions it specifies.</p>
+
+<h2>Skills</h2>
+<p>Instructions for repeatable team tasks. Point your assistant at the file, whichever
+tool you use.</p>
+<ul class="cards">
+  <li>
+    <span class="chip">Skill</span>
+    <h3><a href="skills/browser-testing/SKILL.md">browser-testing</a></h3>
+    <p>Run shared frontend checks or inspect the UI with a connected browser.</p>
+  </li>
+  <li>
+    <span class="chip">Skill</span>
+    <h3><a href="skills/attack-workspace-testing/SKILL.md">attack-workspace-testing</a></h3>
+    <p>Check the Assessment Workspace runs and the frontend STIG browser tests.</p>
+  </li>
+  <li>
+    <span class="chip">Skill</span>
+    <h3><a href="skills/slide-deck/SKILL.md">slide-deck</a></h3>
+    <p>Build a <code>.pptx</code> deck in the Team 14 house style with pptxgenjs.</p>
+  </li>
+</ul>
+
+<h2>Procedures</h2>
+<p>Written for people. Open them in a browser.</p>
+<ul class="cards">
+  <li>
+    <span class="chip doc">SOP</span>
+    <h3><a href="sops/browser-testing.html">Shared browser testing</a></h3>
+    <p>Set up Playwright for contributors, Codex, Copilot, and OpenClaw.</p>
+  </li>
+  <li>
+    <span class="chip doc">SOP</span>
+    <h3><a href="sops/initial-project-setup.html">Initial project setup</a></h3>
+    <p>Start a fresh checkout with Docker, verify the app, and set up Python,
+    SvelteKit, or local model development. The app opens the SvelteKit UI at
+    <code>/svelte/</code> when you visit <code>/</code>.</p>
+  </li>
+  <li>
+    <span class="chip doc">SOP</span>
+    <h3><a href="sops/pull-requests.html">Making a pull request</a></h3>
+    <p>Git and GitHub CLI setup on macOS or Windows, then the nine steps from change to
+    merged PR, plus troubleshooting.</p>
+  </li>
+</ul>
+
+<h2>Style guides</h2>
+<ul class="cards">
+  <li>
+    <span class="chip guide">Style</span>
+    <h3><a href="references/team14-slide-style-guide.html">Team 14 slide style guide</a></h3>
+    <p>Canvas, color tokens, typography and layout rules for generated decks.</p>
+  </li>
+</ul>
+
+<h2>Architecture</h2>
+<ul class="cards">
+  <li>
+    <span class="chip guide">Architecture</span>
+    <h3><a href="architecture/assessment-workflow.md">Assessment workflow</a></h3>
+    <p>Component responsibilities, shared and dedicated execution paths,
+    target validation, persistence, and process lifetime.</p>
+  </li>
+</ul>
+
+<h2>Team contracts</h2>
+<ul class="cards">
+  <li>
+    <span class="chip guide">Contracts</span>
+    <h3><a href="team-contracts/c4-c5.md">C4/C5 contract comparison</a></h3>
+    <p>Shared tool and Garak adapter behavior mapped to SDD Contracts 45/46,
+    with differences and unresolved subsystem decisions.</p>
+  </li>
+</ul>
+
+<h2>API guides</h2>
+<ul class="cards">
+  <li>
+    <span class="chip guide">API</span>
+    <h3><a href="references/manual-prompting.md">Manual prompting API</a></h3>
+    <p>Standalone manual/template requests, model selection, error behavior,
+    and focused verification commands.</p>
+  </li>
+  <li>
+    <span class="chip guide">API</span>
+    <h3><a href="references/assessment-api.md">Assessment and PyRIT API</a></h3>
+    <p>Saved-attack execution, reviewed transcript imports, SDK polling, results,
+    analyst verdicts, and operator access.</p>
+  </li>
+  <li>
+    <span class="chip guide">API</span>
+    <h3><a href="references/garak-api.md">Garak execution and publication</a></h3>
+    <p>Scan profiles, live evidence, saved results, artifacts and frontend contracts.</p>
+  </li>
+  <li>
+    <span class="chip guide">API</span>
+    <h3><a href="references/reporting.md">Assessment reports</a></h3>
+    <p>Cumulative evidence snapshots, revision-checked exports and workflow checks.</p>
+  </li>
+  <li>
+    <span class="chip guide">API</span>
+    <h3><a href="references/project-xml.md">Project XML import and export</a></h3>
+    <p>Project archives, model limits, saved evidence and imported record identities.</p>
+  </li>
+  <li>
+    <span class="chip guide">Guide</span>
+    <h3><a href="architecture/garak-deployment.md">Garak deployment</a></h3>
+    <p>Root and VM profiles, runtime isolation, persistent state and recovery.</p>
+  </li>
+  <li>
+    <span class="chip guide">Guide</span>
+    <h3><a href="references/assessment-security.md">Assessment security evidence</a></h3>
+    <p>Controlled checks, JUnit collection and the scoped JSON evidence contract.</p>
+  </li>
+</ul>
+
+<h2>Reference documents</h2>
+<p>HTML snapshots for requirements and design context. Use the live
+<a href="../README.md">repository README</a> for current setup instructions and the
+<a href="../frontend-sveltekit/README.md">SvelteKit guide</a> for frontend builds and
+browser checks.</p>
+<ul class="cards">
+  <li>
+    <span class="chip doc">Requirements</span>
+    <h3><a href="references/PromptStrike_SRS_v1.0_reference.html">PromptStrike SRS v1.0</a></h3>
+    <p>System requirements and customer constraints.</p>
+  </li>
+  <li>
+    <span class="chip doc">Design</span>
+    <h3><a href="references/Team14_SDD_reference.html">Team 14 SDD</a></h3>
+    <p>Subsystem 1 design and class responsibilities.</p>
+  </li>
+  <li>
+    <span class="chip doc">Setup snapshot</span>
+    <h3><a href="references/PromptStrike_README_reference.html">PromptStrike README reference</a></h3>
+    <p>Browser-readable snapshot of the project overview and setup guide.</p>
+  </li>
+</ul>
+
+<footer>Adding something? See <a href="README.md">README.md</a>, then open a pull request.</footer>
+
+</main>
+</body>
+</html>
