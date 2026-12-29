@@ -1,0 +1,390 @@
+/* Styles for the attack workspace, scoped under .attack-workspace.
+   Colors follow the SvelteKit starter page until the shared visual system lands. */
+
+/* Only while the workspace is mounted, so other pages keep their own background. */
+body:has(.attack-workspace) {
+	margin: 0;
+	min-width: 320px;
+	background: #08111f;
+	color: #edf3fc;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.attack-workspace {
+	--surface: #0f1b2e;
+	--surface-2: #15243b;
+	--border: #26364f;
+	--text: #edf3fc;
+	--muted: #aebbd0;
+	--accent: #67d5c0;
+	--accent-ink: #062019;
+	--danger: #ff8a8a;
+	--danger-bg: #2a1218;
+	--info-bg: #11233a;
+	--warning: #f2c46d;
+
+	box-sizing: border-box;
+	width: min(100% - 2rem, 64rem);
+	margin: 0 auto;
+	padding: 2.5rem 0 4rem;
+	line-height: 1.5;
+	accent-color: var(--accent);
+}
+
+.attack-workspace *,
+.attack-workspace *::before,
+.attack-workspace *::after {
+	box-sizing: inherit;
+}
+
+.attack-workspace .eyebrow {
+	margin: 0;
+	color: var(--accent);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.attack-workspace h1 {
+	margin: 0.4rem 0 1.5rem;
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	line-height: 1.1;
+}
+
+.attack-workspace h2 {
+	margin: 0 0 1rem;
+	font-size: 1.15rem;
+}
+
+.attack-workspace h3 {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.attack-workspace .card {
+	margin-bottom: 1.25rem;
+	padding: 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--surface);
+}
+
+.attack-workspace .card-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.attack-workspace .grid {
+	display: grid;
+	gap: 1rem;
+}
+
+.attack-workspace .grid.two {
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.attack-workspace .grid.four {
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.attack-workspace form > * + * {
+	margin-top: 1rem;
+}
+
+.attack-workspace label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.attack-workspace label > span:first-child,
+.attack-workspace legend {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.attack-workspace fieldset {
+	margin-inline: 0;
+	margin-bottom: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.attack-workspace input:not([type='radio'], [type='checkbox']),
+.attack-workspace select,
+.attack-workspace textarea {
+	width: 100%;
+	padding: 0.6rem 0.7rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface-2);
+	color: var(--text);
+	font: inherit;
+}
+
+.attack-workspace textarea {
+	resize: vertical;
+	min-height: 8rem;
+}
+
+.attack-workspace :is(input, select, textarea):focus-visible,
+.attack-workspace button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.attack-workspace [aria-invalid='true'] {
+	border-color: var(--danger) !important;
+}
+
+.attack-workspace :is(input, select, textarea, fieldset):disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.attack-workspace .segmented {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	align-items: center;
+}
+
+.attack-workspace .segmented legend {
+	width: 100%;
+	margin-bottom: 0.35rem;
+}
+
+.attack-workspace .segmented label {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 0.5rem;
+	cursor: pointer;
+}
+
+.attack-workspace button {
+	padding: 0.65rem 1.1rem;
+	border: 1px solid var(--accent);
+	border-radius: 8px;
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.attack-workspace button.secondary {
+	background: transparent;
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.attack-workspace button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.attack-workspace .actions {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.attack-workspace .tabs {
+	display: flex;
+	gap: 0.25rem;
+	margin-bottom: 1.25rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.attack-workspace .tabs button {
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: none;
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.attack-workspace .tabs button[aria-selected='true'] {
+	border-bottom-color: var(--accent);
+	color: var(--text);
+}
+
+.attack-workspace .muted {
+	color: var(--muted);
+}
+
+.attack-workspace .small,
+.attack-workspace small {
+	font-size: 0.82rem;
+}
+
+.attack-workspace .field-error {
+	color: var(--danger);
+}
+
+.attack-workspace .alert {
+	margin-top: 1rem;
+	padding: 0.85rem 1rem;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+}
+
+.attack-workspace .alert p {
+	margin: 0 0 0.4rem;
+}
+
+.attack-workspace .alert p:last-child {
+	margin-bottom: 0;
+}
+
+.attack-workspace .alert.error {
+	border-color: #6b2a35;
+	background: var(--danger-bg);
+}
+
+.attack-workspace .alert.info {
+	background: var(--info-bg);
+}
+
+.attack-workspace .alert button {
+	margin-top: 0.5rem;
+}
+
+.attack-workspace .result {
+	margin-top: 1.25rem;
+}
+
+.attack-workspace .output {
+	max-height: 24rem;
+	overflow: auto;
+	margin: 0;
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: #060d18;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.attack-workspace code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.88em;
+	word-break: break-all;
+}
+
+.attack-workspace .status-line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 0 0 0.75rem;
+}
+
+.attack-workspace .badge {
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	background: var(--surface-2);
+}
+
+.attack-workspace .badge.finished {
+	background: #12382f;
+	color: var(--accent);
+}
+
+.attack-workspace .badge.running {
+	background: #3a2f12;
+	color: var(--warning);
+}
+
+.attack-workspace .badge.error,
+.attack-workspace .badge.lookup-error {
+	background: var(--danger-bg);
+	color: var(--danger);
+}
+
+.attack-workspace .meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 0.75rem 1.25rem;
+	margin: 1rem 0 0;
+}
+
+.attack-workspace .meta dt {
+	font-size: 0.78rem;
+	color: var(--muted);
+}
+
+.attack-workspace .meta dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+.attack-workspace .table-wrap {
+	overflow-x: auto;
+}
+
+.attack-workspace table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+.attack-workspace th,
+.attack-workspace td {
+	padding: 0.5rem 0.6rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+.attack-workspace th {
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.attack-workspace tr.has-failures td:nth-child(4) {
+	color: var(--danger);
+	font-weight: 700;
+}
+
+.attack-workspace .spinner {
+	width: 1.1rem;
+	height: 1.1rem;
+	border: 2px solid var(--border);
+	border-top-color: var(--accent);
+	border-radius: 50%;
+	animation: attack-spin 0.8s linear infinite;
+}
+
+.attack-workspace .visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@keyframes attack-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.attack-workspace .spinner {
+		animation: none;
+	}
+}
