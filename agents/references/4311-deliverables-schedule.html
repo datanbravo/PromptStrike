@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4311 Deliverables Schedule — Fall 2026</title>
+<style>
+:root { color-scheme: dark; --bg: #0b1220; --card: #18233d; --text: #e8eef9; --muted: #b4c3dd; --rule: #3c5075; --accent: #62dfcb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Calibri, Carlito, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1050px; margin: auto; padding: 2rem 1.25rem 4rem; }
+a { color: #a8c2ff; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2 { font-family: Cambria, Georgia, serif; line-height: 1.25; }
+h1 { margin: 1rem 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+h2 { margin-top: 2rem; color: var(--accent); }
+h3 { margin: 0; font-size: 1.05rem; }
+p { margin: .6rem 0; }
+.source { color: var(--muted); font-size: .9rem; }
+.focus { padding: 1rem 1.3rem; margin: 1.5rem 0; border: 1px solid var(--rule); border-left: 4px solid var(--accent); background: var(--card); border-radius: .4rem; }
+.focus h2 { margin: 0 0 .75rem; font: 700 1.15rem/1.4 Calibri, Carlito, "Segoe UI", system-ui, sans-serif; }
+.focus li { margin-bottom: .5rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: .6rem; }
+th, td { border: 1px solid var(--rule); padding: 1.1rem; text-align: left; vertical-align: top; }
+thead th { background: var(--card); }
+tbody th { width: 23%; white-space: nowrap; }
+time { display: block; color: var(--muted); font-weight: 400; }
+ul { padding-left: 1.2rem; margin: .6rem 0 0; }
+li { padding: .15rem 0; }
+.subsystem-one { color: var(--accent); }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1rem; color: var(--muted); }
+@media (max-width: 600px) { body { font-size: 14px; } th, td { padding: .75rem; } }
+@media print { :root { color-scheme: light; --bg: white; --card: #f0f3f6; --text: black; --muted: #333; --rule: #aaa; --accent: #15594e; } main { max-width: none; padding: 0; } a { color: inherit; } tr { break-inside: avoid; } .table-scroll { overflow: visible; } }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Breadcrumb"><a href="../index.html">← AI tooling index</a></nav>
+<h1>4311 Deliverables Schedule — Fall 2026</h1>
+<p>Below is a draft of the deliverables schedule for the project provided by the customer team.</p>
+<p class="source">Source: <code>4311 Deliverables Schedule.pdf</code> (2 pages). Converted to semantic HTML; spacing, punctuation, and date formatting are normalized. The schedule remains a draft.</p>
+<aside class="focus" aria-labelledby="subsystem-one-title">
+  <h2 id="subsystem-one-title">Team 14 · Subsystem 1</h2>
+  <p>Subsystem 1 entries are highlighted in the full schedule below. Its implementation milestones are:</p>
+  <ul>
+    <li><a href="#demo-4">Demo 4 · October 15:</a> Postgres database schema and project CRUD with persistence.</li>
+    <li><a href="#demo-5">Demo 5 · October 29:</a> PyRIT integration and results view with basic metrics.</li>
+    <li><a href="#demo-6">Demo 6 · November 19:</a> Results view with metrics, visualization, and export capability.</li>
+    <li><a href="#demo-7">Demo 7 · December 4:</a> Final demo, refactoring, feedback inclusion, and use case demo.</li>
+  </ul>
+</aside>
+<h2>Full demo schedule</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Demo schedule table">
+<table>
+  <caption>All subsystem and team deliverables from the customer draft.</caption>
+  <thead><tr><th scope="col">Demo info</th><th scope="col">Deliverables</th></tr></thead>
+  <tbody>
+      <tr id="demo-1">
+        <th scope="row">Demo 1<time datetime="2026-09-17">09/17/2026</time></th>
+        <td><h3>Design Phase 1</h3><p>CRC on 70–80% of features (Initial Draft): Main CRCs to look for below.</p>
+          <ul>
+            <li class="subsystem-one"><strong>Subsystem 1:</strong> Projects, PyRIT, Results, Database</li>
+            <li><strong>Subsystem 2:</strong> Discovery, Promptfoo, Report</li>
+            <li><strong>Subsystem 3:</strong> Prompting Engine, Garak, REST API</li>
+            <li><strong>Team 1:</strong> Project, Database, Results, Garak</li>
+            <li><strong>Team 11:</strong> Prompting Engine, Discovery, Promptfoo</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-2">
+        <th scope="row">Demo 2<time datetime="2026-09-24">09/24/2026</time></th>
+        <td><h3>Design Phase 2</h3><p>All CRCs due, including refinement of CRCs from phase 1. Contracts are due on the following below.</p>
+          <ul>
+            <li class="subsystem-one"><strong>Subsystem 1:</strong> Projects, PyRIT, Results, Database</li>
+            <li><strong>Subsystem 2:</strong> Discovery, Promptfoo, Report</li>
+            <li><strong>Subsystem 3:</strong> Prompting Engine, Garak, REST API</li>
+            <li><strong>Team 1:</strong> Project, Database, Results, Garak</li>
+            <li><strong>Team 11:</strong> Prompting Engine, Discovery, Promptfoo</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-3">
+        <th scope="row">Demo 3<time datetime="2026-10-08">10/08/2026</time></th>
+        <td><h3>Design Phase 3</h3>
+          <ul>
+            <li>SDD along with protocols (for the entire subsystem &amp; with their development teams)</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-4">
+        <th scope="row">Demo 4<time datetime="2026-10-15">10/15/2026</time></th>
+        <td><h3>Implementation Phase 1</h3><p>System Teams will start demoing together.</p>
+          <ul>
+            <li class="subsystem-one"><strong>Subsystem 1:</strong> Postgres DB Schema (Project, Results, Metadata, etc). Project CRUD with Persistence</li>
+            <li><strong>Subsystem 2:</strong> Docker Architecture (Including Health/Restart policy), LLM Upload for Manual entry and Connectivity with no API Key</li>
+            <li><strong>Subsystem 3:</strong> Prompting Engine (Full)</li>
+            <li><strong>Team 1:</strong> Postgres DB Schema (Project, Results, Metadata, etc). Project CRUD with Persistence</li>
+            <li><strong>Team 11:</strong> Discovery (Partial), Docker Architecture.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-5">
+        <th scope="row">Demo 5<time datetime="2026-10-29">10/29/2026</time></th>
+        <td><h3>Implementation Phase 2</h3>
+          <ul>
+            <li class="subsystem-one"><strong>Subsystem 1:</strong> PyRIT integration, Results View with basic metrics</li>
+            <li><strong>Subsystem 2:</strong> LLM Upload (CSV) &amp; Connectivity with an API key, Promptfoo Integration</li>
+            <li><strong>Subsystem 3:</strong> 7/14 Endpoints Completed, Garak Integration</li>
+            <li><strong>Team 1:</strong> Results (Partial), Garak Integration</li>
+            <li><strong>Team 11:</strong> Discovery (Full), Prompting Engine (Partial)</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-6">
+        <th scope="row">Demo 6<time datetime="2026-11-19">11/19/2026</time></th>
+        <td><h3>Implementation Phase 3</h3>
+          <ul>
+            <li class="subsystem-one"><strong>Subsystem 1:</strong> Results View with metrics, visualization and export capability.</li>
+            <li><strong>Subsystem 2:</strong> Report View, Export Options.</li>
+            <li><strong>Subsystem 3:</strong> STIG Verification, All Endpoints completed.</li>
+            <li><strong>Team 1:</strong> Results (Full), STIG Verification</li>
+            <li><strong>Team 11:</strong> Prompting Engine (Full), Promptfoo</li>
+          </ul>
+        </td>
+      </tr>
+      <tr id="demo-7">
+        <th scope="row">Demo 7<time datetime="2026-12-04">12/04/2026</time></th>
+        <td><h3>Final Demo (Dead Day)</h3>
+          <ul>
+            <li>Refactoring</li>
+            <li>Feedback Inclusion</li>
+            <li>Final Demo</li>
+            <li>Use Case Demo</li>
+          </ul>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+<footer>Reference snapshot. Confirm any schedule changes with the customer team.</footer>
+</main>
+</body>
+</html>

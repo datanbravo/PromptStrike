@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team 14 Slide Style Guide — PromptStrike</title>
+<style>
+:root{
+  --bg:#0B1220; --card:#18233D; --card2:#212E4D;
+  --teal:#36E0C8; --amber:#F5A623; --blue:#7FA6FF; --purple:#C58BE8; --grey:#9AA8C4;
+  --text:#E8EEF9; --muted:#8FA3C4; --dim:#6B7E9E; --rule:#2E3F66;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1.25rem 5rem;background:var(--bg);color:var(--text);
+  font:15px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;}
+main{max-width:1000px;margin:0 auto}
+h1{font:600 30px/1.2 Cambria,Caladea,Georgia,serif;margin:0 0 .4rem}
+h2{font:600 20px/1.3 Cambria,Caladea,Georgia,serif;color:var(--teal);
+  margin:2.6rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+h3{font:600 15px/1.3 Calibri,Carlito,sans-serif;margin:1.4rem 0 .4rem;color:var(--text)}
+p,li{color:var(--muted);margin:.4rem 0}
+b,strong{color:var(--text);font-weight:600}
+code,kbd{font:13px/1.5 "Courier New",monospace;color:var(--teal);
+  background:var(--card);padding:.05em .35em;border-radius:3px}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:6px;
+  padding:1rem;overflow-x:auto;margin:.7rem 0}
+pre code{background:none;padding:0;color:var(--text);font-size:12.5px;line-height:1.55}
+table{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--text);background:var(--card2);
+  padding:.45rem .6rem;border:1px solid var(--rule);white-space:nowrap}
+td{padding:.4rem .6rem;border:1px solid var(--rule);color:var(--muted);vertical-align:top}
+td:first-child{color:var(--text);white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;
+  vertical-align:-2px;margin-right:.45rem;border:1px solid #33415f}
+.lead{color:var(--text);font-size:16px}
+.note{background:var(--card);border-left:3px solid var(--teal);
+  padding:.7rem .9rem;border-radius:0 6px 6px 0;margin:.9rem 0}
+.note.warn{border-left-color:var(--amber)}
+.note p{margin:.2rem 0}
+.meta{color:var(--dim);font-size:13px;margin:0 0 1.6rem}
+ul{padding-left:1.15rem;margin:.4rem 0}
+.no{color:var(--amber)}
+.yes{color:var(--teal)}
+@media(max-width:620px){body{padding:1.2rem .8rem 3rem}table{font-size:12.5px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Team 14 Slide Style Guide</h1>
+<p class="meta">PromptStrike · CS 4311 Software Engineering II · derived from the Demo 1 CRC deck ·
+v1.0, 16 September 2026</p>
+
+<p class="lead">This document specifies the visual system for all Team 14 slide decks. It exists so
+that any team member or AI agent can produce slides that match the Demo 1 deck without guessing.
+Every value below is exact and copy-pasteable.</p>
+
+<div class="note">
+<p><b>How to use this as an agent.</b> Read sections 1–4 for the token system, section 6 for the
+layout pattern that fits your content, and section 8 for working <code>pptxgenjs</code> helper
+functions. Do not invent colors, sizes, or spacing that are not listed here. If content does not fit
+an existing pattern, compose one from the components in section 5 rather than introducing new
+visual devices.</p>
+</div>
+
+<h2>1. Canvas and grid</h2>
+
+<p>Decks are built with <code>pptxgenjs</code> at <code>LAYOUT_WIDE</code>. All units are inches.
+Set the layout <b>before</b> adding any slide, or coordinates past 10&#8243; are silently dropped.</p>
+
+<table>
+<tr><th>Constant</th><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>W</code></td><td>13.3</td><td>Slide width</td></tr>
+<tr><td><code>H</code></td><td>7.5</td><td>Slide height</td></tr>
+<tr><td><code>M</code></td><td>0.65</td><td>Left and right margin</td></tr>
+<tr><td><code>CW</code></td><td>12.0</td><td>Content width (<code>W − 2M</code>)</td></tr>
+</table>
+
+<h3>Vertical rhythm</h3>
+<table>
+<tr><th>Band</th><th>y</th><th>Height</th><th>Contents</th></tr>
+<tr><td>Kicker</td><td>0.50</td><td>0.28</td><td>Optional section label above the title</td></tr>
+<tr><td>Title</td><td>0.84</td><td>0.62</td><td>Slide title (0.50 if no kicker)</td></tr>
+<tr><td>Content</td><td>1.72</td><td>4.30</td><td>All cards, panels, diagrams. Ends at 6.02</td></tr>
+<tr><td>Overflow</td><td>6.02</td><td>0.90</td><td>Optional trailing bullets or caption</td></tr>
+<tr><td>Footer</td><td>7.02</td><td>0.30</td><td>Attribution left, slide number right</td></tr>
+</table>
+
+<h3>Column math</h3>
+<p>For <code>n</code> columns with gap <code>g</code>: <code>colWidth = (CW − g×(n−1)) / n</code>,
+and column <code>i</code> starts at <code>M + i×(colWidth + g)</code>.</p>
+<table>
+<tr><th>Columns</th><th>Gap</th><th>Column width</th><th>Used on</th></tr>
+<tr><td>2</td><td>0.30</td><td>5.85</td><td>Paired callouts</td></tr>
+<tr><td>3</td><td>0.20–0.25</td><td>3.83–3.87</td><td>Process steps, classification, open questions</td></tr>
+<tr><td>4</td><td>0.25</td><td>2.81</td><td>Candidate categories, stat blocks</td></tr>
+<tr><td>Split rail</td><td>0.25</td><td>4.15 / 7.60</td><td>CRC card slides</td></tr>
+</table>
+
+<h2>2. Color tokens</h2>
+
+<p>Written without <code>#</code> in <code>pptxgenjs</code>. Never use 8-digit hex or alpha baked
+into the value — both corrupt the file. For translucency use <code>transparency: 0–100</code>.</p>
+
+<table>
+<tr><th>Token</th><th>Hex</th><th>Role</th></tr>
+<tr><td><span class="sw" style="background:#0B1220"></span>BG</td><td><code>0B1220</code></td><td>Slide background. Every slide, no exceptions</td></tr>
+<tr><td><span class="sw" style="background:#18233D"></span>CARD</td><td><code>18233D</code></td><td>Primary card surface</td></tr>
+<tr><td><span class="sw" style="background:#212E4D"></span>CARD2</td><td><code>212E4D</code></td><td>Raised surface: chips, callouts, emphasis cards</td></tr>
+<tr><td><span class="sw" style="background:#36E0C8"></span>TEAL</td><td><code>36E0C8</code></td><td>Primary accent. Team 14 / Subsystem 1, knowing responsibilities, stat numbers</td></tr>
+<tr><td><span class="sw" style="background:#F5A623"></span>AMBER</td><td><code>F5A623</code></td><td>Unresolved items only — see section 3</td></tr>
+<tr><td><span class="sw" style="background:#7FA6FF"></span>BLUE</td><td><code>7FA6FF</code></td><td>Doing responsibilities, Subsystem 2</td></tr>
+<tr><td><span class="sw" style="background:#C58BE8"></span>PURPLE</td><td><code>C58BE8</code></td><td>Subsystem 3</td></tr>
+<tr><td><span class="sw" style="background:#9AA8C4"></span>GREY</td><td><code>9AA8C4</code></td><td>Discarded / inactive categories</td></tr>
+<tr><td><span class="sw" style="background:#E8EEF9"></span>TEXT</td><td><code>E8EEF9</code></td><td>Primary text</td></tr>
+<tr><td><span class="sw" style="background:#8FA3C4"></span>MUTED</td><td><code>8FA3C4</code></td><td>Secondary text, descriptions, list items in supporting roles</td></tr>
+<tr><td><span class="sw" style="background:#6B7E9E"></span>DIM</td><td><code>6B7E9E</code></td><td>Tertiary: footers, small labels, captions</td></tr>
+<tr><td><span class="sw" style="background:#2E3F66"></span>RULE</td><td><code>2E3F66</code></td><td>Dividers and thin borders</td></tr>
+</table>
+
+<h3>Support colors</h3>
+<table>
+<tr><th>Hex</th><th>Use</th></tr>
+<tr><td><span class="sw" style="background:#121D36"></span><code>121D36</code></td><td>Large background shape, title slide</td></tr>
+<tr><td><span class="sw" style="background:#13203A"></span><code>13203A</code></td><td>Background circle, feature slides</td></tr>
+<tr><td><span class="sw" style="background:#15223E"></span><code>15223E</code></td><td>Background circle, title slide</td></tr>
+<tr><td><span class="sw" style="background:#10352F"></span><code>10352F</code></td><td>Fill behind a teal-bordered chip</td></tr>
+<tr><td><span class="sw" style="background:#3A2E12"></span><code>3A2E12</code></td><td>Fill behind an amber-bordered chip</td></tr>
+<tr><td><span class="sw" style="background:#2A2036"></span><code>2A2036</code></td><td>Fill behind a purple-bordered chip</td></tr>
+</table>
+
+<h2>3. Semantic color rules</h2>
+
+<p>Color carries meaning in this system. Breaking these rules costs the deck its readability at a
+glance, which is the whole point of the palette.</p>
+
+<table>
+<tr><th>Rule</th><th>Detail</th></tr>
+<tr><td><b>Amber means unresolved</b></td><td>Amber appears only on things with no answer yet: pending ownership flags, constraint identifiers, the customer question. A viewer scanning the deck should be able to find every open issue by looking for amber. Never use it decoratively.</td></tr>
+<tr><td><b>Teal means ours</b></td><td>Team 14, Subsystem 1, and the primary accent role. Also used for knowing responsibilities and stat numbers.</td></tr>
+<tr><td><b>Subsystem colors are fixed</b></td><td>Subsystem 1 teal, Subsystem 2 blue, Subsystem 3 purple. Consistent across every slide and diagram.</td></tr>
+<tr><td><b>Grey means set aside</b></td><td>Discarded candidates and inactive categories.</td></tr>
+<tr><td><b>Text has three levels</b></td><td>TEXT for what matters, MUTED for supporting detail, DIM for labels and chrome. Do not add a fourth.</td></tr>
+</table>
+
+<h2>4. Typography</h2>
+
+<p>Two families only. Both ship with Office and render true-to-width in LibreOffice, so text-fit
+checks during QA are trustworthy. Do not substitute Aptos, Georgia, or Trebuchet MS.</p>
+
+<table>
+<tr><th>Family</th><th>Role</th></tr>
+<tr><td>Cambria</td><td>Slide titles, card headers, class names, stat numbers</td></tr>
+<tr><td>Calibri</td><td>Everything else: body, lists, labels, chips, footers</td></tr>
+</table>
+
+<h3>Type scale</h3>
+<table>
+<tr><th>Element</th><th>Size</th><th>Weight</th><th>Color</th><th>Notes</th></tr>
+<tr><td>Hero title</td><td>54</td><td>bold</td><td>TEXT</td><td>Title slide only</td></tr>
+<tr><td>Feature headline</td><td>32–38</td><td>bold</td><td>TEXT</td><td>Question and closing slides</td></tr>
+<tr><td>Slide title</td><td>30</td><td>bold</td><td>TEXT</td><td>Cambria</td></tr>
+<tr><td>Hero subtitle</td><td>24</td><td>normal</td><td>MUTED</td><td>Calibri</td></tr>
+<tr><td>Card header</td><td>14.5–20</td><td>bold</td><td>accent</td><td>Cambria; size scales with column count</td></tr>
+<tr><td>Stat number</td><td>40</td><td>bold</td><td>TEAL</td><td>Cambria</td></tr>
+<tr><td>Body / list</td><td>12–13.5</td><td>normal</td><td>TEXT</td><td>Drops to 11.5 in 4-column layouts</td></tr>
+<tr><td>Kicker</td><td>11–12</td><td>bold</td><td>TEAL</td><td><code>charSpacing: 2–2.5</code></td></tr>
+<tr><td>Section label</td><td>10.5</td><td>bold</td><td>accent</td><td><code>charSpacing: 1.2</code></td></tr>
+<tr><td>Chip text</td><td>9–10</td><td>bold</td><td>accent</td><td>Centered</td></tr>
+<tr><td>Caption</td><td>10.5–11.5</td><td>normal</td><td>MUTED</td><td>Italic for asides</td></tr>
+<tr><td>Footer</td><td>9</td><td>normal</td><td>DIM</td><td></td></tr>
+</table>
+
+<div class="note warn">
+<p><b>Adaptive list sizing.</b> When a list has many items, shrink before you overflow. Count total
+items <code>n</code> in the panel:</p>
+<p><code>n ≥ 10</code> → size 12, gap 5 &nbsp;·&nbsp; <code>n ≥ 8</code> → size 12.5, gap 6
+&nbsp;·&nbsp; otherwise → size 13.5, gap 8</p>
+<p>Item height in inches is <code>(size × 1.22 + gap) / 72</code>. Sum the sections, compare against
+the 4.30 panel height, and vertically center the block if it is short.</p>
+</div>
+
+<h2>5. Components</h2>
+
+<h3>Card</h3>
+<p>The base surface. Rounded rectangle, <code>rectRadius: 0.09</code>, fill CARD (or CARD2 when it
+needs to sit above a sibling), <b>no border</b>. Inner padding 0.28–0.35 on every side.</p>
+
+<h3>Badge</h3>
+<p>Filled circle, diameter 0.42, containing a number or short count in 12pt bold BG-colored text.
+Used for sequence steps and category counts. The fill is the accent color for that item.</p>
+
+<h3>Chip</h3>
+<p>Rounded rectangle, height 0.30, <code>rectRadius: 0.14</code>, fill CARD2, 1px accent border,
+9–10pt bold accent text, centered. Width <code>0.16 × charCount + 0.34</code>. Used for SRS
+citations, subsystem tags, and constraint identifiers.</p>
+
+<h3>Section label</h3>
+<p>A 0.16 filled circle followed by a 10.5pt bold tracked label in the same color, offset 0.28 from
+the dot. Marks a group inside a panel — knowing vs. doing responsibilities, for example.</p>
+
+<h3>Divider</h3>
+<p>Rectangle of height 0.014 filled RULE. Separates a card header from its list. Never a bordered
+line, never full slide width.</p>
+
+<h3>Stat block</h3>
+<p>A card containing a 40pt Cambria bold teal number with a 12pt MUTED label beneath. Used only on
+the closing slide.</p>
+
+<h3>Background shape</h3>
+<p>One oversized circle or rounded rectangle in <code>121D36</code>, <code>13203A</code>, or
+<code>15223E</code>, bled off the slide edge. Adds depth to title, question, and closing slides.
+<b>Maximum one per slide</b>, and never behind dense content.</p>
+
+<h2>6. Layout patterns</h2>
+
+<table>
+<tr><th>Pattern</th><th>Structure</th><th>Use for</th></tr>
+<tr><td><b>Hero</b></td><td>Kicker, 54pt title, 24pt subtitle, filled accent pill, row of outlined tag chips, dim meta line. One bled background shape.</td><td>Title slide</td></tr>
+<tr><td><b>Card grid</b></td><td>3×2 or 4×1 cards at y 1.72, height 1.95–4.30. Badge, bold header, muted detail.</td><td>Process steps, categories, open questions</td></tr>
+<tr><td><b>Split rail</b></td><td>4.15 rail left (chip, tags, description, justification box at y 4.55) and 7.60 panel right (section-labelled lists).</td><td>Detail records such as CRC cards</td></tr>
+<tr><td><b>Columns with footnote</b></td><td>n equal cards, header plus count badge, divider, list, italic MUTED footnote pinned near the bottom.</td><td>Classified sets that must total a stated number</td></tr>
+<tr><td><b>Diagram</b></td><td>Two 6.20-wide boxes stacked with a 0.72 arrow between, subsystem chip in each box corner, explanatory sentence beside the arrow, supporting bullets below.</td><td>Relationships and dependencies</td></tr>
+<tr><td><b>Question</b></td><td>Amber kicker, 32pt headline, full-width CARD restating the context, two CARD2 columns beneath for follow-ups.</td><td>A single thing you need answered</td></tr>
+<tr><td><b>Closing</b></td><td>Kicker, 38pt title, row of 4 stat blocks, full-width CARD2 with next steps.</td><td>Final slide</td></tr>
+</table>
+
+<div class="note">
+<p><b>Series consistency beats variety.</b> When several slides present the same kind of record — six
+CRC cards, for instance — use the identical pattern for all of them. Vary the slides around the
+series, not within it.</p>
+</div>
+
+<h2>7. Rules</h2>
+
+<h3 class="yes">Always</h3>
+<ul>
+<li>Set <code>pres.layout = 'LAYOUT_WIDE'</code> before adding slides.</li>
+<li>Pass <code>isTextBox: true</code> on every <code>addText</code> call.</li>
+<li>Set <code>margin: 0</code> on text boxes that must align with a shape at the same x.</li>
+<li>Build a fresh options object per <code>add*</code> call — pptxgenjs mutates them in place.</li>
+<li>Give every slide a visual element: a card, badge, chip, diagram, or background shape.</li>
+<li>Put speaker notes in <code>slide.addNotes()</code>, never in a text box on the slide.</li>
+<li>Left-align body text and lists. Center only titles and chip labels.</li>
+<li>Render to PDF and inspect every slide before shipping. Text overflow is the most common defect.</li>
+</ul>
+
+<h3 class="no">Never</h3>
+<ul>
+<li>No <code>#</code> in hex values, and no 8-digit hex.</li>
+<li>No accent stripes, edge bars, or color rules under titles.</li>
+<li>No gradients — pptxgenjs does not support them.</li>
+<li>No literal <code>•</code> in list text; use <code>bullet: true</code> per item.</li>
+<li>No amber on anything that is settled.</li>
+<li>No second background shape on a slide.</li>
+<li>No font outside Cambria and Calibri.</li>
+<li>No text overflowing its container. Shrink per the adaptive rule or split the slide.</li>
+</ul>
+
+<h2>8. Reference implementation</h2>
+
+<p>These are the helpers the Demo 1 deck was generated from. Copy them verbatim; they encode the
+spacing and color decisions above.</p>
+
+<pre><code>const pptxgen = require('pptxgenjs');
+
+const BG='0B1220', CARD='18233D', CARD2='212E4D';
+const TEAL='36E0C8', AMBER='F5A623', BLUE='7FA6FF', PURPLE='C58BE8', GREY='9AA8C4';
+const TEXT='E8EEF9', MUTED='8FA3C4', DIM='6B7E9E', RULE='2E3F66';
+const HEAD='Cambria', BODY='Calibri';
+const W=13.3, H=7.5, M=0.65, CW=W-2*M;
+
+const pres = new pptxgen();
+pres.layout = 'LAYOUT_WIDE';            // must precede addSlide()
+let slideNo = 0;
+
+function newSlide(){
+  const s = pres.addSlide();
+  s.background = { color: BG };
+  slideNo++;
+  return s;
+}
+
+function title(s, t, kicker){
+  let y = 0.5;
+  if (kicker){
+    s.addText(kicker.toUpperCase(), { x:M, y, w:CW, h:0.28, fontSize:11, bold:true,
+      color:TEAL, fontFace:BODY, charSpacing:2, isTextBox:true, margin:0, valign:'middle' });
+    y += 0.34;
+  }
+  s.addText(t, { x:M, y, w:CW, h:0.62, fontSize:30, bold:true, color:TEXT,
+    fontFace:HEAD, isTextBox:true, margin:0, valign:'middle' });
+}
+
+function card(s, x, y, w, h, fill){
+  s.addShape(pres.ShapeType.roundRect, { x, y, w, h,
+    fill:{ color: fill || CARD }, rectRadius:0.09, line:{ color: fill || CARD, width:0 } });
+}
+
+function badge(s, x, y, label, color){
+  const d = 0.42, c = color || TEAL;
+  s.addShape(pres.ShapeType.ellipse, { x, y, w:d, h:d,
+    fill:{ color:c }, line:{ color:c, width:0 } });
+  s.addText(label, { x, y, w:d, h:d, fontSize:12, bold:true, color:BG, fontFace:BODY,
+    align:'center', valign:'middle', isTextBox:true, margin:0 });
+}
+
+function chip(s, x, y, text, color){
+  const c = color || TEAL, w = 0.16*text.length + 0.34;
+  s.addShape(pres.ShapeType.roundRect, { x, y, w, h:0.3,
+    fill:{ color:CARD2 }, rectRadius:0.14, line:{ color:c, width:1 } });
+  s.addText(text, { x, y, w, h:0.3, fontSize:10, bold:true, color:c, fontFace:BODY,
+    align:'center', valign:'middle', isTextBox:true, margin:0 });
+  return w;                              // caller can chain chips horizontally
+}
+
+function divider(s, x, y, w){
+  s.addShape(pres.ShapeType.rect, { x, y, w, h:0.014,
+    fill:{ color:RULE }, line:{ color:RULE, width:0 } });
+}
+
+function sectionLabel(s, x, y, text, color){
+  s.addShape(pres.ShapeType.ellipse, { x, y:y+0.08, w:0.16, h:0.16,
+    fill:{ color }, line:{ color, width:0 } });
+  s.addText(text, { x:x+0.28, y, w:6, h:0.3, fontSize:10.5, bold:true, color,
+    fontFace:BODY, charSpacing:1.2, isTextBox:true, margin:0, valign:'middle' });
+}
+
+function bullets(s, x, y, w, h, items, o){
+  o = o || {};
+  const runs = items.map((t,i) => ({
+    text: t,
+    options: { bullet:true, breakLine: i !== items.length-1 }
+  }));
+  s.addText(runs, { x, y, w, h, fontSize:o.size||13, color:o.color||TEXT, fontFace:BODY,
+    paraSpaceAfter: o.gap===undefined ? 6 : o.gap, isTextBox:true, margin:0, valign:'top' });
+}
+
+function footer(s, label){
+  s.addText(label, { x:M, y:H-0.48, w:8, h:0.3, fontSize:9, color:DIM, fontFace:BODY,
+    isTextBox:true, margin:0, valign:'middle' });
+  s.addText(String(slideNo), { x:W-M-0.6, y:H-0.48, w:0.6, h:0.3, fontSize:9, color:DIM,
+    fontFace:BODY, align:'right', isTextBox:true, margin:0, valign:'middle' });
+}
+
+// column geometry
+function cols(n, gap){
+  gap = gap===undefined ? 0.25 : gap;
+  const w = (CW - gap*(n-1)) / n;
+  return { w, x: i => M + i*(w+gap) };
+}
+
+// adaptive list sizing — see section 4
+function listMetrics(n){
+  if (n >= 10) return { size:12,   gap:5 };
+  if (n >= 8)  return { size:12.5, gap:6 };
+  return              { size:13.5, gap:8 };
+}
+function itemHeight(m){ return (m.size*1.22 + m.gap) / 72; }
+</code></pre>
+
+<h3>Build and verify</h3>
+<pre><code>node deck.js
+python /mnt/skills/public/pptx/scripts/office/validate.py deck.pptx
+python /mnt/skills/public/pptx/scripts/office/soffice.py --headless --convert-to pdf deck.pptx
+pdftoppm -jpeg -r 110 deck.pdf slide      # then inspect every slide image
+</code></pre>
+
+<h2>9. Changing the palette</h2>
+
+<p>Every color in this system is referenced through a constant. To reskin a deck, edit the token
+block at the top of the generator and rebuild — nothing downstream hardcodes a hex value.</p>
+
+<p>If the team wants a different look, the constraints that must survive any palette change are:</p>
+<ul>
+<li>A dark background with three distinct text levels.</li>
+<li>One accent that means "ours" and one that means "unresolved", and they must be clearly
+distinguishable from each other at a glance.</li>
+<li>Three separable subsystem colors.</li>
+<li>Surfaces at two depths (CARD and CARD2) so cards can nest.</li>
+</ul>
+
+<p>Swap the hex values, keep the roles, and every layout in section 6 continues to work.</p>
+
+</main>
+</body>
+</html>

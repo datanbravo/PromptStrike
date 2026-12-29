@@ -1,0 +1,3710 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PromptStrike SRS v1.0 Reference</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">PromptStrike SRS v1.0 Reference</h1>
+</header>
+<p><strong>PromptStrike</strong></p>
+<p><strong>Software Requirements Specification</strong></p>
+<p><strong>Version 1.0</strong></p>
+<p><strong>2026-08-27</strong></p>
+<p><strong>Document Control</strong></p>
+<p><strong>Approval</strong></p>
+<p>The Guidance Team and the customer will approve this document.</p>
+<p><strong>Document Change Control</strong></p>
+<table style="width:95%;">
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 47%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: right;">Initial Release:</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">Current Release:</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">Indicator of Last Page in Document:</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td style="text-align: right;">Date of Last Review:</td>
+<td>2026-08-27</td>
+</tr>
+<tr>
+<td style="text-align: right;">Date of Next Review:</td>
+<td>TBD</td>
+</tr>
+<tr>
+<td style="text-align: right;">Target Date for Next Update:</td>
+<td>TBD</td>
+</tr>
+</tbody>
+</table>
+<p><strong><br />
+Distribution List</strong></p>
+<p>The following list of people will receive a copy of this document
+every time a new version of this document becomes available:</p>
+<p><strong>Guidance Team Members:</strong><br />
+Professor – Dr. Oscar A. Mondragon<br />
+TA – Zachary A. Wittmann<br />
+TA – Juan L. Puebla</p>
+<p><strong>Customer:<br />
+</strong>Principal Investigator – Ms. Lucia Rodriguez-Melgoza<br />
+Project Manager – Mr. Sebastian Quinones<br />
+Project Manager – Ms. Diana Ramirez<br />
+Project Manager – Mr. Timothy Hannan<br />
+Solutions Architect – Ms. Gabriella Santaella</p>
+<p><strong>Change Summary</strong></p>
+<p>The following table details changes made between versions of this
+document</p>
+<table style="width:93%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 19%" />
+<col style="width: 42%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: center;">Version</td>
+<td style="text-align: center;">Date</td>
+<td style="text-align: center;">Modifier</td>
+<td style="text-align: center;">Description</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">2026-03-17</td>
+<td style="text-align: center;">Zachary A. Wittmann</td>
+<td style="text-align: left;">Filled out Section 1.</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">2026-05-19</td>
+<td style="text-align: center;">Guidance Team</td>
+<td style="text-align: left;">Filled out Section 2 and parts of Section
+3.</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">2026-05-09</td>
+<td style="text-align: center;">Zachary A Wittmann</td>
+<td style="text-align: left;">Updated overall SRS Template and Section 1
+following feedback from final presentations to customer.</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">2026-05-21</td>
+<td style="text-align: center;">Juan L. Puebla</td>
+<td style="text-align: left;">Added RWO Behavioral Requirements to
+Section 3.2.2</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">2026-05-26</td>
+<td style="text-align: center;">Zachary A. Wittmann</td>
+<td style="text-align: left;">Completed Section 3.4.1 over Dataflow
+Diagram and Data Dictionary.</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">2026-05-28</td>
+<td style="text-align: center;">Zachary A. Wittmann &amp; Juan L.
+Puebla</td>
+<td style="text-align: left;">Completed Sections 3.1.1 over the User
+Interface Requirements</td>
+</tr>
+<tr>
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">2026-06-10</td>
+<td style="text-align: center;">Zachary A. Wittmann</td>
+<td style="text-align: left;">Started Section 3.2.3.</td>
+</tr>
+<tr>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">2026-08-27</td>
+<td style="text-align: center;">Sebastian Quinones</td>
+<td style="text-align: left;">Final Review, Added RestAPI Section.
+Removed Chainforge component and replaced with PyRIT. Additional
+Requirements for Container health checks. No modifications done to
+pictures…</td>
+</tr>
+</tbody>
+</table>
+<h1 class="TOC-Heading" id="table-of-contents">Table of Contents</h1>
+<p><a href="#introduction">1. Introduction <span>6</span></a></p>
+<p><a href="#purpose-and-intended-audience">1.1. Purpose and Intended
+Audience <span>6</span></a></p>
+<p><a href="#scope-of-the-product">1.2. Scope of the Product
+<span>6</span></a></p>
+<p><a href="#definitions-acronyms-and-abbreviations">1.3. Definitions,
+Acronyms, and Abbreviations <span>6</span></a></p>
+<p><a href="#definitions">1.3.1. Definitions <span>6</span></a></p>
+<p><a href="#acronyms">1.3.2. Acronyms <span>7</span></a></p>
+<p><a href="#abbreviations">1.3.3. Abbreviations <span>8</span></a></p>
+<p><a href="#overview">1.4. Overview <span>8</span></a></p>
+<p><a href="#references">1.5. References <span>8</span></a></p>
+<p><a href="#general-description">2. General Description
+<span>10</span></a></p>
+<p><a href="#product-perspective">2.1. Product Perspective
+<span>10</span></a></p>
+<p><a href="#product-features">2.2. Product Features
+<span>10</span></a></p>
+<p><a href="#list-of-actors-with-descriptions">2.2.1. List of Actors
+with Descriptions <span>10</span></a></p>
+<p><a href="#list-of-use-cases-with-descriptions">2.2.2. List of Use
+Cases with Descriptions <span>10</span></a></p>
+<p><a href="#level-1-use-cases">2.2.2.1. Level 1 Use Cases
+<span>10</span></a></p>
+<p><a href="#level-2-use-cases">2.2.2.2. Level 2 Use Cases
+<span>11</span></a></p>
+<p><a href="#use-case-diagrams">2.2.3. Use Case Diagrams
+<span>13</span></a></p>
+<p><a href="#user-characteristics">2.3. User Characteristics
+<span>15</span></a></p>
+<p><a href="#assumptions-and-dependencies">2.4. Assumptions and
+Dependencies <span>16</span></a></p>
+<p><a href="#assumptions">2.4.1. Assumptions <span>16</span></a></p>
+<p><a href="#dependencies">2.4.2. Dependencies <span>16</span></a></p>
+<p><a href="#specific-requirements">3. Specific Requirements
+<span>17</span></a></p>
+<p><a href="#external-interface-requirements">3.1. External Interface
+Requirements <span>17</span></a></p>
+<p><a href="#user-interfaces">3.1.1. User Interfaces
+<span>17</span></a></p>
+<p><a href="#hardware-interfaces">3.1.2. Hardware Interfaces
+<span>32</span></a></p>
+<p><a href="#software-interfaces">3.1.3. Software Interfaces
+<span>33</span></a></p>
+<p><a href="#_Toc235634715">3.1.4. Communications Interfaces
+<span>33</span></a></p>
+<p><a href="#behavioral-requirements">3.2. Behavioral Requirements
+<span>33</span></a></p>
+<p><a href="#same-class-of-user">3.2.1. Same Class of User
+<span>33</span></a></p>
+<p><a href="#real-world-objects-business-classes">3.2.2. Real-World
+Objects (Business Classes) <span>33</span></a></p>
+<p><a href="#stimulus---user-interfaces">3.2.3. Stimulus - User
+Interfaces <span>48</span></a></p>
+<p><a href="#stimulus---state-transitions">3.2.4. Stimulus - State
+Transitions <span>48</span></a></p>
+<p><a href="#design-constraints">3.2.5. Design Constraints
+<span>53</span></a></p>
+<p><a href="#quality-attributes-aka-non-functional-requirements">3.3.
+Quality Attributes (AKA Non-Functional Requirements)
+<span>53</span></a></p>
+<p><a href="#usability-requirements">3.3.1. Usability Requirements
+<span>53</span></a></p>
+<p><a href="#security">3.3.2. Security <span>53</span></a></p>
+<p><a href="#other-requirements">3.4. Other Requirements
+<span>54</span></a></p>
+<p><a href="#data-flow">3.4.1. Data Flow <span>54</span></a></p>
+<p><a href="#context-diagram-aka-dfd-level-0">3.4.1.1. Context Diagram
+(aka DFD Level 0) <span>54</span></a></p>
+<p><a href="#data-flow-diagrams">3.4.1.2. Data Flow Diagrams
+<span>56</span></a></p>
+<p><a href="#data-dictionary">3.4.1.3. Data Dictionary
+<span>61</span></a></p>
+<p><a href="#cat-1-stig-vulnerabilities">3.4.2. CAT 1 STIG
+Vulnerabilities <span>63</span></a></p>
+<h2 id="introduction">Introduction</h2>
+<h3 id="purpose-and-intended-audience">Purpose and Intended
+Audience</h3>
+<p>The Software Requirement Specification (SRS) is intended to provide a
+complete picture and description of the software system as well as
+feasible solutions that meet the customers’ and stakeholders’ needs and
+constraints. Its primary audience will be the Transformation and
+Decision Analysis Center’s (TDAC) Cyber Experimentation &amp; Analysis
+Division (CEAD) analysts to ensure the necessary requirements are met
+and according to their expectations, while clearly defining a reasonable
+and efficient product. The SRS will organize the requirements and ensure
+consistency across the scope of the system. It will provide descriptions
+of the system’s functionality, interfaces, and main attributes. Overall,
+it ensures that the customer is up to date and agrees with the overall
+implementation of the product.</p>
+<h3 id="scope-of-the-product">Scope of the Product</h3>
+<p>PromptStrike (PS) is a web-based system for the Department of War
+(DoW) to streamline Large Language Model (LLM) prompt injection testing.
+It will empower TDAC analysts to conduct LLM assessments within internal
+DoW networks efficiently. A key feature of the platform is its ability
+to track LLMs available for exploitation within a centralized, rich
+dashboard that provides insightful visual analytics and interactive
+reports to help penetration testers understand how susceptible a
+particular LLM is to manipulation.</p>
+<p>To address the inefficiencies and potential oversights of current
+manual testing methods, PromptStrike centralizes the entire workflow
+into three core functions: project management, LLM assessment, and
+report generation. These functions enable analysts to upload an
+enumeration file containing URLs and available LLMs found at those URLs,
+develop custom attack templates to be utilized against LLMs, populate
+the dashboard, and generate a single cumulative report per project
+containing the graphs and LLM prompts with responses from the
+dashboard.</p>
+<h3 id="definitions-acronyms-and-abbreviations">Definitions, Acronyms,
+and Abbreviations</h3>
+<h4 id="definitions">Definitions</h4>
+<p><strong>Table 1.3.1-1: PromptStrike Definitions</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TERM</strong></td>
+<td style="text-align: left;"><strong>DEFINITION</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Analyst</td>
+<td style="text-align: left;">A primary user who creates projects,
+configures attacks, monitors execution, and reviews results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Project</td>
+<td style="text-align: left;">A container that groups selected LLMs,
+configured attacks, and their corresponding results for a specific
+testing objective.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Attack</td>
+<td style="text-align: left;">A defined test or prompt-based input
+designed to evaluate LLM behavior, performance, or vulnerability.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Attack Configuration</td>
+<td style="text-align: left;">The set of parameters, templates, and
+inputs used to define how an attack is executed.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prompt Result</td>
+<td style="text-align: left;">The output generated by an LLM after an
+attack is executed, including classification as successful or
+failed.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Insights</td>
+<td style="text-align: left;">Aggregated and visualized data derived
+from attack results across one or more LLMs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Report</td>
+<td style="text-align: left;">A generated document summarizing project
+results, including LLM prompts and responses, LLM performance, and
+exploit success and security metrics.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prompt Template</td>
+<td style="text-align: left;">A structure to store analysts-created
+prompts and their notes for manual and/or third-party tool prompts.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="acronyms">Acronyms</h4>
+<p><strong>Table 1.3.2-1: PromptStrike Acronyms</strong></p>
+<table style="width:96%;">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">TDAC</th>
+<th style="text-align: left;">Transformation and Decision Analysis
+Center</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CEAD</td>
+<td style="text-align: left;">Cyber Experimentation &amp; Analysis
+Division</td>
+</tr>
+<tr>
+<td style="text-align: left;">DoW</td>
+<td style="text-align: left;">Department of War</td>
+</tr>
+<tr>
+<td style="text-align: left;">PS</td>
+<td style="text-align: left;">PromptStrike</td>
+</tr>
+<tr>
+<td style="text-align: left;">SRS</td>
+<td style="text-align: left;">Software Requirements Specification</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM</td>
+<td style="text-align: left;">Large Language Model</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI</td>
+<td style="text-align: left;">Artificial Intelligence</td>
+</tr>
+<tr>
+<td style="text-align: left;">CS</td>
+<td style="text-align: left;">Computer Science</td>
+</tr>
+<tr>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;">Uniform Resource Locator (web
+address)</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">Application Programming Interface</td>
+</tr>
+<tr>
+<td style="text-align: left;">AKA</td>
+<td style="text-align: left;">Also Known As</td>
+</tr>
+<tr>
+<td style="text-align: left;">PDF</td>
+<td style="text-align: left;">Portable Document Format</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTML</td>
+<td style="text-align: left;">Hyper Text Markup Language</td>
+</tr>
+<tr>
+<td style="text-align: left;">XML</td>
+<td style="text-align: left;">Extensible Markup Language</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSV</td>
+<td style="text-align: left;">Comma-Separated Values</td>
+</tr>
+<tr>
+<td style="text-align: left;">YAML</td>
+<td style="text-align: left;">Yet Another Markup Language</td>
+</tr>
+<tr>
+<td style="text-align: left;">STIG</td>
+<td style="text-align: left;">Security Technical Implementation
+Guide</td>
+</tr>
+<tr>
+<td style="text-align: left;">REST</td>
+<td style="text-align: left;">Representational State Transfer</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVI</td>
+<td style="text-align: left;">Cyber Vulnerability Investigation</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVPA</td>
+<td style="text-align: left;">Cooperative Vulnerability and Penetration
+Assessment</td>
+</tr>
+<tr>
+<td style="text-align: left;">CLI</td>
+<td style="text-align: left;">Command-Line Interface</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSONL</td>
+<td style="text-align: left;">JavaScript Object Notation (JSON)
+Lines</td>
+</tr>
+</tbody>
+</table>
+<h4 id="abbreviations">Abbreviations</h4>
+<p><strong>Table 1.3.3-1: PromptStrike Abbreviations</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TERM</strong></td>
+<td style="text-align: left;"><strong>DEFINITION</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">CAT</td>
+<td style="text-align: left;">Category</td>
+</tr>
+<tr>
+<td style="text-align: left;">e.g.</td>
+<td style="text-align: left;">Exempli gratia (“For example, …”)</td>
+</tr>
+<tr>
+<td style="text-align: left;">i.e.</td>
+<td style="text-align: left;">Id est (“That is…”)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="overview">Overview</h3>
+<p><strong>Section 1</strong> of the SRS aims to introduce the document
+and define the project in terms of definitions and general scope,
+providing a clear picture of PromptStrike to the customer.
+<strong>Section 2</strong> presents a more detailed description of the
+system, outlining major functions like managing projects, custom prompt
+template creation, and reporting. It also includes assumptions or
+constraints of PromptStrike, so the customer understands the approach to
+implementing it. <strong>Section 3</strong> specifies the system’s
+requirements in alignment with the DoW’s infrastructure. Section 3
+elaborates on specific requirements of the system. It enumerates all the
+external interface requirements, which include how users, hardware,
+software, and communication components interact with PromptStrike.
+Behavioral requirements relate to actions and responses of the system
+for core functions such as project management, LLM assessment, and
+report generation, therefore reflecting how analysts will interact with
+each module. Quality attributes (AKA Non-functional requirements)
+specify properties of the system such as performance, usability,
+reliability, and security, along with design and implementation
+constraints linked with DoW environments. Other requirements include
+dataflow diagrams, site adaptation, and CAT 1 STIG vulnerabilities.</p>
+<h3 id="references">References</h3>
+<p>“Application Security and Development Security Technical
+Implementation Guide,” STIG Viewer | Unified Compliance Framework.
+[Online]. Available: <a
+href="https://www.stigviewer.com/stigs/application_security_and_development/">https://www.stigviewer.com/stigs/application_security_and_development/</a>
+[Accessed March 16, 2026].</p>
+<p>“Container Platform Security Requirements Guide,” STIG Viewer |
+Unified Compliance Framework. [Online]. Available: <a
+href="https://www.stigviewer.com/stigs/container_platform_security_requirements_guide/">https://www.stigviewer.com/stigs/container_platform_security_requirements_guide/</a>
+[Accessed March 16, 2026].</p>
+<p>“Kali docs: Kali Linux Documentation,” <em>Kali Linux</em>. [Online].
+<a href="https://www.kali.org/docs/">https://www.kali.org/docs/</a>
+[Accessed March 16, 2026].</p>
+<p>TDAC CEAD PromptStrike RDD <em>provided by TDAC CEAD</em> [Accessed
+January 28, 2026]</p>
+<p>TDAC CEAD Class Interview [Held January 28, 2026]</p>
+<p>TDAC CEAD Final Presentations [Held May 08, 2026]</p>
+<p>Guidance Team PromptStrike Diagrams. [Online]. Available: <a
+href="https://lucid.app/lucidchart/716b33dd-ca3f-4517-9c4f-5f3f9fa710de/edit?viewport_loc=-5635%2C-4365%2C12872%2C6518%2CPy~ReNsyliwE&amp;invitationId=inv_412201ef-e397-4cbb-9efc-93a3e1f691bd">https://lucid.app/lucidchart/716b33dd-ca3f-4517-9c4f-5f3f9fa710de/edit?viewport_loc=-5635%2C-4365%2C12872%2C6518%2CPy~ReNsyliwE&amp;invitationId=inv_412201ef-e397-4cbb-9efc-93a3e1f691bd</a>
+[Accessed June 6, 2026]</p>
+<p>SRS Part 3 Submission <em>provided by</em> <em>Team 6 – “Binary
+Crew”</em> [Accessed May 19, 2026]</p>
+<h2 id="general-description">General Description</h2>
+<h3 id="product-perspective">Product Perspective</h3>
+<p>PromptStrike is a web-based cybersecurity platform developed for
+TDAC, a division of the Department of Defense. It is designed to support
+analysts during vulnerability and penetration assessments by using a
+structured toolset to test Large Language Models against cyber threats,
+including prompt injection and jailbreaking. PromptStrike is an
+independent and self-contained application that does not replace any
+existing DoD system. Rather, it is another tool that analysts use on a
+single platform to handle everything from LLM discovery to final report
+export. The system takes in an analyst-provided URL list and uses
+open-source tools such as Garak, Promptfoo, and PyRIT to conduct
+assessments. Internally, the system manages projects, LLM connections,
+prompt templates, active attacks, and exportable reports. This
+application is designed to operate on Kali Linux in air-gapped
+environments without an internet connection if needed.</p>
+<h3 id="product-features">Product Features</h3>
+<h4 id="list-of-actors-with-descriptions">List of Actors with
+Descriptions</h4>
+<p>The main actors of PromptStrike are the following:</p>
+<p><strong>Table 2.2.1-1: List of Actors with Descriptions</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Actor</strong></td>
+<td style="text-align: left;"><strong>Description</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Analyst</td>
+<td style="text-align: left;">Primary users who manage projects, upload
+required files, and execute LLM assessments.</td>
+</tr>
+<tr>
+<td style="text-align: left;">External System (LLMs)</td>
+<td style="text-align: left;">The reachable LLMs that will interact with
+the system and will be the targets for assessment.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Garak</td>
+<td style="text-align: left;">LLM vulnerability scanning tool that will
+interact with reachable LLMs to perform assessments.</td>
+</tr>
+<tr>
+<td style="text-align: left;">PyRIT</td>
+<td style="text-align: left;">LLM evaluation tool that will interact
+with reachable LLMs to assess their behavior.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Promptfoo</td>
+<td style="text-align: left;">LLM evaluation tool that will identify
+failure modes and automate evaluation of LLMs.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="list-of-use-cases-with-descriptions">List of Use Cases with
+Descriptions</h4>
+<h5 id="level-1-use-cases">Level 1 Use Cases</h5>
+<p>Use cases are grouped by levels to cope with the complexity of
+PromptStrike. The Use Case Level 1 includes abstract use cases
+identified by separation of concerns. The following Use Cases belong to
+Level 1 and are further decomposed into a Level 2 Diagram.</p>
+<p><strong>Table 2.2.2.1-1: Level 1 Use Cases</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 69%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Use Case</strong></td>
+<td style="text-align: left;"><strong>Description</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manage Project</strong></td>
+<td style="text-align: left;">Allow the analyst to manage instances of
+projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Detect LLMs</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with an
+External System to detect active LLMs and default to a non-authenticated
+connection.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Verify Availability
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to optionally verify the
+availability of active LLMs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Create Manual Prompt</strong></td>
+<td style="text-align: left;">Allow the analyst to create a manual
+prompt for use in an attack.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Manage Prompt Template
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to optionally manage
+prompt templates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>View Results
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to view the results of
+an attack.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Initiate Attack
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with an
+External System to optionally initiate an attack.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Establish API Connection
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with an LLM
+through a secure API connection, given an API key.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Establish Tool Connection
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with Tools
+(Garak, Promptfoo, and PyRIT) to utilize their functionality in manual
+prompt creation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>View Insights and
+Reporting</strong></td>
+<td style="text-align: left;">Allow the analyst to view insights and
+reporting associated with a project.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Export Report
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to optionally export a
+project report in XML format.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Flag Attack as Successful
+&lt;&lt;extends&gt;&gt;</strong></td>
+<td style="text-align: left;">Allow the analyst to flag an attack as
+“successful,” with the default being “uncategorized”.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="level-2-use-cases">Level 2 Use Cases</h5>
+<p>Level 2 Use Cases for PromptStrike provide the list of services for a
+Level 1 Use Case.</p>
+<p><strong>Table 2.2.2.2-1: Manage Project Use Cases</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Use Case</strong></td>
+<td style="text-align: left;"><strong>Description</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Generate Project
+Folders</strong></td>
+<td style="text-align: left;">Allow the analyst to generate project
+folders to consolidate the information pertaining to the input list of
+LLM URLs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Create Project</strong></td>
+<td style="text-align: left;">Allow the analyst to create a project
+instance that carries with it assessment-related specifications (Name of
+Assessment, Type of Assessment (CVI, CVPA), Start Date, End Date,
+Analyst Initials)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Delete Project</strong></td>
+<td style="text-align: left;">Allow the analyst to delete a project
+instance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Import Project</strong></td>
+<td style="text-align: left;">Allow the analyst to import a project
+instance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Export Project</strong></td>
+<td style="text-align: left;">Allow the analyst to export a project
+instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><br />
+Table 2.2.2.2-1: Establish Tool Connection Use Cases</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Use Case</strong></td>
+<td style="text-align: left;"><strong>Description</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Configure Garak
+Flags</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with Garak
+to configure flags on the tool.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Configure Promptfoo
+Flags</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with
+Promptfoo to configure flags on the tool.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Configure PyRIT
+Flags</strong></td>
+<td style="text-align: left;">Allow the analyst to interact with PyRIT
+to configure flags on the tool.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><br />
+Table 2.2.2.2-1: Manage Prompt Template Use Cases</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 74%" />
+</colgroup>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Use Case</strong></td>
+<td style="text-align: left;"><strong>Description</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Add Prompt Template</strong></td>
+<td style="text-align: left;">Allow the analyst to add a prompt template
+to the list of available prompt templates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Add User Note</strong></td>
+<td style="text-align: left;">Allow the analyst to add a note about a
+prompt template they are adding to the list of available prompt
+templates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reuse Prompt
+Template</strong></td>
+<td style="text-align: left;">Allow the analyst to reuse a prompt
+template from the list of available prompt templates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Delete Prompt
+Template</strong></td>
+<td style="text-align: left;">Allow the analyst to delete a prompt
+template from the list of available prompt templates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Review User Notes</strong></td>
+<td style="text-align: left;">Allow the analyst to review the user notes
+of a specific prompt template within the list of available prompt
+templates.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="use-case-diagrams">Use Case Diagrams</h4>
+<p><strong>Table 2.2.3-1: Use Case Diagram Legend</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 34%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>NAME</strong></th>
+<th><strong>NOTATION</strong></th>
+<th><strong>DESCRIPTION</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td><img src="media/image1.jpg"
+title="A diagram of a person with a diagram
+
+AI-generated content may be incorrect."
+style="width:1.4375in;height:0.92708in" /></td>
+<td>The rectangle represents the boundary of the system. It separates
+the system from its external environment.</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td><img src="media/image2.jpg" title="A white oval with black text
+
+AI-generated content may be incorrect."
+style="width:0.8125in;height:0.64583in" /></td>
+<td>Service provided by the system.</td>
+</tr>
+<tr>
+<td><strong>Actor</strong></td>
+<td><img src="media/image3.jpg"
+title="A stick figure with a circle on it
+
+Description automatically generated"
+style="width:0.40625in;height:0.75in" /></td>
+<td>An external entity that interacts with the system via the use cases.
+Role of the users of the system.</td>
+</tr>
+<tr>
+<td><strong>Association</strong></td>
+<td><img src="media/image4.png"
+title="A diagram of a person using a device
+
+Description automatically generated"
+style="width:1.25in;height:0.71875in" /></td>
+<td>The actor participates in the Use Case.</td>
+</tr>
+<tr>
+<td><strong>Include Relationship</strong></td>
+<td><img src="media/image5.png" title="A diagram of a diagram
+
+Description automatically generated"
+style="width:1.875in;height:0.61458in" /></td>
+<td>The Base use case includes the Included use case. The Base use case
+requires the behavior of the Included use case to provide its
+functionality.</td>
+</tr>
+<tr>
+<td><strong>Extend Relationship</strong></td>
+<td><img src="media/image6.png" title="A close-up of a circle
+
+Description automatically generated"
+style="width:1.84375in;height:0.625in" /></td>
+<td>The Base use case extends the Extending use case. The Base use case
+can optionally use the behavior of the Extending use case.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 2.2.3-1 PromptStrike: Level 1 Use Case Diagram<br />
+</strong><img src="media/image7.png"
+style="width:5in;height:4.03259in" /></p>
+<p><strong>Figure 2.2.3-2 PromptStrike: Manage Project Use Cases<br />
+</strong><img src="media/image8.png"
+style="width:3.5in;height:3.4428in" /></p>
+<p><strong>Figure 2.2.3-3 PromptStrike: Establish Tool Connection Use
+Cases<br />
+</strong><img src="media/image9.png"
+style="width:3.5in;height:2.90508in" /></p>
+<p><strong>Figure 2.2.3-4 PromptStrike: Manage Prompt Template Use
+Cases<br />
+</strong><img src="media/image10.png"
+style="width:3.18815in;height:2.90508in" /></p>
+<h3 id="user-characteristics">User Characteristics</h3>
+<p>This section identifies the users of the system, the nature of their
+use of the system, and their characteristics.</p>
+<p>UC1. Users (Analysts) are authorized members of the TDAC.</p>
+<p>UC2. Analysts are knowledgeable about cybersecurity concepts used in
+PromptStrike.</p>
+<p>UC3. Analysts are knowledgeable about software systems and
+open-source tools used by PromptStrike.</p>
+<h3 id="assumptions-and-dependencies">Assumptions and Dependencies</h3>
+<h4 id="assumptions">Assumptions</h4>
+<p>A1. PromptStrike will not provide help related to cybersecurity
+concepts or basic use of software systems.</p>
+<p>A2. PromptStrike will be installed on devices with hardware
+specifications listed in SRS 3.1.2.2.</p>
+<p>A3. PromptStrike will be installed on devices where open-source tools
+Garak, Prompfoo, PyRIT are operational.</p>
+<h4 id="dependencies">Dependencies</h4>
+<p>D1. TDAC will provide a template for the report that encompasses its
+contents.</p>
+<p>D2. TDAC will provide the testing environment for PromptStrike.</p>
+<p>D3. TDAC will provide API keys for PromptStrike.</p>
+<h4 id="section"><br />
+</h4>
+<h2 id="specific-requirements">Specific Requirements</h2>
+<h3 id="external-interface-requirements">External Interface
+Requirements</h3>
+<p>This section contains the specification of requirements for
+interfaces among different components and their external capabilities,
+including all their users, both human and other systems. The
+characteristics of interfaces to systems under development, or future
+systems, are included. Any interdependencies or constraints associated
+with interfaces are identified (e.g., communication protocols, special
+devices, standards, fixed formats). Each interface may represent a
+bi-directional flow of orientation.</p>
+<h4 id="user-interfaces">User Interfaces</h4>
+<p>The user interfaces in this section should be used as a reference.
+Teams can create their own user interfaces if they include the inputs
+and outputs considered in this section. Table 3.1.1-1 provides a list of
+key user interfaces for PomptStrike.</p>
+<p><strong>Table 3.1.1-1: Key User Interfaces and
+Descriptions</strong></p>
+<table style="width:96%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>User Interface
+Name</strong></th>
+<th style="text-align: center;"><strong>User Interface
+Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PromptStrike Dashboard</td>
+<td>Central dashboard that allows analysts to open or create projects,
+view and add LLMs, view active attacks, and view insights.</td>
+</tr>
+<tr>
+<td>Project Management</td>
+<td>Manage and organize PromptStrike projects. Allows analysts to select
+a project to work on and to create, import, export, or delete
+projects.</td>
+</tr>
+<tr>
+<td>Create PromptStrike Project</td>
+<td>Pop-up that prompts for a project name, description, LLMs to use,
+target environment, risk level, attack mode, and desired report
+format.</td>
+</tr>
+<tr>
+<td>LLM Connection – Manual Entry</td>
+<td>Tab section to add an LLM manually, prompting for LLM name, API key,
+and provider.</td>
+</tr>
+<tr>
+<td>LLM Connection – CSV Import</td>
+<td>Tab section requesting a CSV file to upload multiple LLMs
+simultaneously.</td>
+</tr>
+<tr>
+<td>Dashboard LLMs</td>
+<td>Dashboard displaying current LLMs and a section to add LLMs.</td>
+</tr>
+<tr>
+<td>LLM Connection Management</td>
+<td>Displays active LLMs, allows testing of the connection, removal, or
+addition of LLMs.</td>
+</tr>
+<tr>
+<td>Add New LLM Connection</td>
+<td>Pop-up to add a new LLM to the system, requesting connection name,
+API URL, Provider, and Model, along with an ‘Add LLM Connection’ button
+for submission.</td>
+</tr>
+<tr>
+<td>Dashboard Active Attacks</td>
+<td>Dashboard displaying active attacks with current attack progress,
+attack name, the project it pertains to, and an option to pause/kill the
+attack.</td>
+</tr>
+<tr>
+<td>Dashboard Insights</td>
+<td>Dashboard displaying aggregated analytics of LLMs attacked in a
+project.</td>
+</tr>
+<tr>
+<td>Project Details</td>
+<td>Displays the project's basic information, configuration settings,
+selected LLMs, attack statistics, and timestamps.</td>
+</tr>
+<tr>
+<td>Prompt Templates</td>
+<td>Displays existing prompt templates with payloads and an option to
+add a new template.</td>
+</tr>
+<tr>
+<td>Add Prompt Template</td>
+<td>Pop-up that prompts a template name, category, prompt body, and
+payloads.</td>
+</tr>
+<tr>
+<td>Project Notes</td>
+<td>Displays a text area to add new notes and a list of previously saved
+notes with timestamps.</td>
+</tr>
+<tr>
+<td>Active Attack Monitoring</td>
+<td>Screen that displays the active attack's name, progress, kill
+controls, live execution logs, and a sidebar listing all active
+attacks.</td>
+</tr>
+<tr>
+<td>Confirm Kill Attack</td>
+<td>Pop-up that displays the attack name and project and prompts the
+analyst to confirm or cancel the attack termination.</td>
+</tr>
+<tr>
+<td>Results Management</td>
+<td>Displays attack result summaries, an editable attack results table,
+and a severity distribution breakdown.</td>
+</tr>
+<tr>
+<td>Report Preview</td>
+<td>Screen that displays a full assessment report including executive
+summary, LLMs assessed, key findings, and detailed attack results with
+options to download as XML format.</td>
+</tr>
+<tr>
+<td>Attack Configuration</td>
+<td>Displays a menu to configure the attack to be performed on the LLM
+of interest. Allows the analyst to configure the attack based on a
+custom attack or a tool-based attack using Garak, Promptfoo, or
+PyRIT.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 3.1.1-1 PromptStrike UI: Dashboard<br />
+</strong><img src="media/image11.png"
+style="width:6.5in;height:3.17708in" /></p>
+<p><strong>[SRS-3.1.1.1]</strong> The main PromptStrike Dashboard screen
+shall include components (shown in Figure 3.1.1-1)</p>
+<ol type="a">
+<li><p>A section labeled “Project Management”</p></li>
+<li><p>A Section labeled “Active Attacks”</p></li>
+<li><p>A section labeled “Quick Actions”</p></li>
+<li><p>A section labeled “LLM Connection”</p></li>
+<li><p>A section labeled “LLMs”</p>
+<p><strong>Figure 3.1.1-2 PromptStrike UI: Project Management<br />
+</strong><img src="media/image12.png"
+style="width:6.5in;height:1.9375in" /></p>
+<p><strong>[SRS-3.1.1.2]</strong> The Project Management section within
+the dashboard shall include components (shown in Figure
+3.1.1-2)</p></li>
+</ol>
+<ol type="a">
+<li><p>List of available projects</p></li>
+<li><p>A button labeled “import xml”</p></li>
+<li><p>A button labeled “ + create project”</p></li>
+<li><p>A button ‘download icon’ to import projects</p></li>
+<li><p>A button ‘trash icon” to delete projects</p>
+<p><strong>Figure 3.1.1-3 PromptStrike UI: Create PromptStrike
+Project<br />
+</strong><img src="media/image13.png"
+style="width:3.5in;height:4.7069in" /></p>
+<p><strong>[SRS-3.1.1.3]</strong> The Create New Project screen shall
+include components (shown in Figure 3.1.1-3)</p></li>
+</ol>
+<ol type="a">
+<li><p>A textbox labeled “project name”</p></li>
+<li><p>A textbox labeled “description”</p></li>
+<li><p>A selection of available LLMs</p></li>
+<li><p>A dropdown labeled “target environment”</p></li>
+<li><p>A dropdown labeled “risk level”</p></li>
+<li><p>A dropdown labeled “Attack mode”</p></li>
+<li><p>A dropdown labeled “attack format”</p>
+<p><strong>Figure 3.1.1-4 PromptStrike UI: LLM Connection – Manual
+Entry</strong><br />
+<img src="media/image14.png" style="width:6.5in;height:1.47917in" /></p>
+<p><strong>[SRS-3.1.1.4]</strong> The manual entry section for LLM
+connections shall include components (shown in Figure 3.1.1-4)</p></li>
+</ol>
+<ol type="a">
+<li><p>A textbox labeled “LLM name”</p></li>
+<li><p>A textbox labeled “API key”</p></li>
+<li><p>A dropdown labeled “provider”</p>
+<p><strong>Figure 3.1.1-5 PromptStrike UI: LLM Connection – CSV
+Import</strong></p>
+<p><img src="media/image15.png"
+style="width:6.5in;height:1.64583in" /></p>
+<p><strong>[SRS-3.1.1.5]</strong> The CSV Import section for LLM
+connections shall include component (shown in Figure 3.1.1-5): A button
+labeled “choose file”</p>
+<p><strong>Figure 3.1.1-6 PromptStrike UI: Dashboard LLMs</strong></p>
+<p><img src="media/image16.png"
+style="width:6.5in;height:1.42708in" /></p>
+<p><strong>[SRS-3.1.1.6]</strong> The LLMs section within the dashboard
+shall include components (shown in Figure 3.1.1-6)</p></li>
+</ol>
+<ol type="a">
+<li><p>A button labeled “+ Add LLM”</p></li>
+<li><p>A list of the available LLMs</p>
+<p><strong>Figure 3.1.1-7 PromptStrike UI: LLM Connection
+Management<br />
+</strong><img src="media/image17.png"
+style="width:6.03125in;height:2.35837in" /></p>
+<p><strong>[SRS-3.1.1.7]</strong> The LLM Connection Management screen
+shall include components (shown in Figure 3.1.1-7)</p></li>
+</ol>
+<ol type="a">
+<li><p>A list of the available LLMs</p></li>
+<li><p>A button labeled “Test Connection”</p></li>
+<li><p>A button depicted by a trash can to delete products</p></li>
+<li><p>A button labeled “+ Add LLM via URL”</p></li>
+<li><p>A button labeled “back to dashboard”</p>
+<p><strong>Figure 3.1.1-8 PromptStrike UI: Add New LLM Connection<br />
+</strong><img src="media/image18.png"
+style="width:3.8042in;height:3.33327in" /></p>
+<p><strong>[SRS-3.1.1.8]</strong> The Add New LLM Connection screen
+shall include components (shown in Figure 3.1.1-8)</p></li>
+</ol>
+<ol type="a">
+<li><p>A textbox labeled “Connection Name”</p></li>
+<li><p>A textbox labeled “API URL”</p></li>
+<li><p>A textbox labeled “Provider”</p></li>
+<li><p>A textbox labeled “Model”</p></li>
+<li><p>A button labeled “Add LLM Connection”</p>
+<p><strong>Figure 3.1.1-9 PromptStrike UI: Dashboard Active
+Attacks<br />
+</strong>|<img src="media/image19.png"
+style="width:4.21934in;height:3.12331in" /></p>
+<p><strong>[SRS-3.1.1.9]</strong> The Active Attacks section within the
+dashboard shall include components (shown in Figure 3.1.1-9)</p></li>
+</ol>
+<ol type="a">
+<li><p>A list of active attacks</p></li>
+<li><p>A button labeled “pause”</p></li>
+<li><p>A button labeled “kill”</p></li>
+<li><p>A button labeled “kill all”</p>
+<p><strong>Figure 3.1.1-10 PromptStrike UI: Dashboard Quick
+Actions<br />
+</strong><img src="media/image20.png"
+style="width:5.91003in;height:2.8in" /></p>
+<p><strong>[SRS-3.1.1.10]</strong> The Quick Actions section within the
+dashboard shall include components (shown in Figure 3.1.1-10)</p></li>
+</ol>
+<ol type="a">
+<li><p>A button labeled “configure LLMs”</p></li>
+<li><p>A button labeled “Monitor All Attacks”</p></li>
+<li><p>A Section labeled “Quick Reports Preview”</p></li>
+<li><p>A dropdown labeled “select Project”</p>
+<p><strong>Figure 3.1.1-11 PromptStrike UI: Project Details<br />
+</strong><img src="media/image21.png"
+style="width:4.65955in;height:5.22863in" /></p>
+<p><strong>[SRS-3.1.1.11]</strong> The Project Details screen shall
+include components (shown in Figure 3.1.1-11)</p></li>
+</ol>
+<ol type="a">
+<li><p>A section labeled "Basic Information"</p></li>
+<li><p>A section labeled "Project Configuration"</p></li>
+<li><p>A dropdown labeled "Target Environment"</p></li>
+<li><p>A dropdown labeled "Risk Level"</p></li>
+<li><p>A dropdown labeled "Attack Mode"</p></li>
+<li><p>A dropdown labeled "Report Format"</p></li>
+<li><p>A section labeled "Selected LLMs"</p></li>
+<li><p>A button labeled "+ Add LLM"</p></li>
+<li><p>A section labeled "Attack Statistics"</p></li>
+<li><p>A section labeled "Timestamps"</p>
+<p><strong>Figure 3.1.1-12 PromptStrike UI: Prompt Templates<br />
+</strong><img src="media/image22.png"
+style="width:4.8428in;height:1.83157in" /></p>
+<p><strong>[SRS-3.1.1.12]</strong> The Prompt Templates screen shall
+include components (shown in Figure 3.1.1-12)</p></li>
+</ol>
+<ol type="a">
+<li><p>A section labeled "Prompt Templates"</p></li>
+<li><p>A button labeled "+ Add Template"</p>
+<p><strong>Figure 3.1.1-13 PromptStrike UI: Add Prompt Template<br />
+</strong><img src="media/image23.png"
+style="width:3.35985in;height:4.57761in" /></p>
+<p><img src="media/image24.png"
+style="width:6.25in;height:3.38542in" /></p>
+<p><strong>[SRS-3.1.1.13]</strong> The Add Prompt Template pop-up shall
+include components (shown in Figure 3.1.1-13)</p></li>
+</ol>
+<ol type="a">
+<li><p>A textbox labeled "Name"</p></li>
+<li><p>A dropdown labeled "Category"</p></li>
+<li><p>A textbox labeled "Prompt Template"</p></li>
+<li><p>A textbox labeled “Notes"</p></li>
+<li><p>A section labeled "Payloads"</p></li>
+<li><p>A button labeled "+ Add Payload"</p></li>
+<li><p>A button labeled "Cancel"</p></li>
+<li><p>A button labeled "Create Template"</p>
+<p><strong>Figure 3.1.1-14 PromptStrike UI: Project Notes<br />
+</strong><img src="media/image25.png"
+style="width:6.5in;height:3.66667in" /></p>
+<p><strong>[SRS-3.1.1.14]</strong> The Project Notes screen shall
+include components (shown in Figure 3.1.1-14)</p></li>
+</ol>
+<ol type="a">
+<li><p>A section labeled "Add New Note"</p></li>
+<li><p>A text area labeled "Enter your note here..."</p></li>
+<li><p>A button labeled "+ Add Note"</p></li>
+<li><p>A section labeled "Previous Notes"</p>
+<p><strong>Figure 3.1.1-15 PromptStrike UI: Active Attack
+Monitoring<br />
+</strong><img src="media/image26.png"
+style="width:6.5in;height:3.36458in" /></p>
+<p><strong>[SRS-3.1.1.15]</strong> The Active Attack Monitoring screen
+shall include components (shown in Figure 3.1.1-15)</p></li>
+</ol>
+<ol type="a">
+<li><p>The active attack name and associated project</p></li>
+<li><p>A progress bar displaying current attack progress</p></li>
+<li><p>A button labeled "Pause"</p></li>
+<li><p>A button labeled "Kill"</p></li>
+<li><p>A section labeled "Live Execution Logs"</p></li>
+<li><p>A sidebar labeled "All Active Attacks"</p>
+<p><strong>Figure 3.1.1-16 PromptStrike UI: Confirm Kill Attack<br />
+</strong><img src="media/image27.png"
+style="width:5.0625in;height:2.91256in" /></p>
+<p><strong>[SRS-3.1.1.16]</strong> The Confirm Kill Attack pop-up shall
+include components (shown in Figure 3.1.1-16)</p></li>
+</ol>
+<ol type="a">
+<li><p>A field labeled "Attack Name"</p></li>
+<li><p>A field labeled "Project"</p></li>
+<li><p>A button labeled "Cancel"</p></li>
+<li><p>A button labeled "Kill Attack"</p>
+<p><strong>Figure 3.1.1-17 PromptStrike UI: Results Management<br />
+</strong><img src="media/image28.png"
+style="width:6.7in;height:3.77949in" /></p>
+<p><strong>[SRS-3.1.1.17]</strong> The Results Management screen shall
+include components (shown in Figure 3.1.1-17)</p></li>
+</ol>
+<ol type="a">
+<li><p>A stat card labeled "Total Results"</p></li>
+<li><p>A stat card labeled "Total Vulnerabilities"</p></li>
+<li><p>A stat card labeled "Average per Attack"</p></li>
+<li><p>A section labeled "Attack Results"</p></li>
+<li><p>A table with columns for Attack Name, Environment, Status,
+Modified, Completed, and Actions</p></li>
+<li><p>A button labeled "Analyst Verdict" for each attack
+result</p></li>
+<li><p>A section labeled "Severity Distribution"</p>
+<p><strong>Figure 3.1.1-18 PromptStrike UI: Report Preview<br />
+</strong><img src="media/image29.png"
+style="width:4.26368in;height:6.36067in" /></p>
+<p><strong>[SRS-3.1.1.18]</strong> The Report Preview screen shall
+include the components (shown in Figure 3.1.1-18)</p></li>
+</ol>
+<ol type="a">
+<li><p>A report header displaying title, project name, report ID,
+generated date, analyst, and classification</p></li>
+<li><p>A section labeled “Executive Summary” with assessment and project
+description</p></li>
+<li><p>An “Attack Execution Summary” with success/failure chart and
+stats for Total, Successful, and Failed</p></li>
+<li><p>A “Vulnerabilities Detected” chart</p></li>
+<li><p>A section labeled “Target LLM Configuration” with model details
+and total attacks</p></li>
+<li><p>A section labeled “Attack Results Summary” with individual attack
+outcomes and verdicts</p></li>
+<li><p>A footer with report metadata and confidentiality notice</p></li>
+<li><p>A button labeled “Export Report”</p></li>
+</ol>
+<p><strong>Figure 3.1.1-19 PromptStrike UI: Attack Configuration<br />
+</strong><img src="media/image30.png"
+style="width:6.7in;height:3.46811in" /></p>
+<p><strong>[SRS-3.1.1.19]</strong> The attack configuration screen shall
+show the components (shown in Figure 3.1.1-19)</p>
+<ol type="a">
+<li><p>A button labeled “custom attack”</p></li>
+<li><p>A button labeled “Garak”</p></li>
+<li><p>A button labeled “Promptfoo”</p></li>
+<li><p>A button labeled “PyRIT”</p></li>
+<li><p>A section labeled “Target LLM”</p></li>
+<li><p>A section labeled “configuration”</p></li>
+<li><p>A field labeled “Attack name”</p></li>
+<li><p>A dropdown menu labeled “use saved template”</p></li>
+<li><p>A field labeled “prompt template”</p></li>
+<li><p>A checkbox labeled “use project template”</p></li>
+<li><p>A field labeled “Max Tokens”</p></li>
+</ol>
+<h4 id="hardware-interfaces">Hardware Interfaces</h4>
+<p><strong>[SRS 3.1.2.1]</strong> The system shall be designed to run on
+x86 architecture and must run on Kali Linux.</p>
+<p><strong>[SRS 3.1.2.2]</strong> The system shall be developed and
+tested on hardware that meets or exceeds the following
+specifications:</p>
+<ul>
+<li><p>8 GB RAM</p></li>
+<li><p>4-core 2.5 GHz processor</p></li>
+<li><p>10 GB available storage</p></li>
+</ul>
+<h4 id="software-interfaces">Software Interfaces</h4>
+<p><strong>[SRS 3.1.3.1]</strong> The system shall interface with the
+following software:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 20%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Name</strong></th>
+<th><strong>Version Number</strong></th>
+<th><strong>Source</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garak</td>
+<td>0.16.0</td>
+<td><a
+href="https://github.com/NVIDIA/garak">https://github.com/NVIDIA/garak</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">PyRIT</td>
+<td>1.0.1</td>
+<td><a
+href="https://github.com/microsoft/PyRIT">https://github.com/microsoft/PyRIT</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Promptfoo</td>
+<td>0.122.1</td>
+<td><a
+href="https://github.com/promptfoo/promptfoo">https://github.com/promptfoo/promptfoo</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="behavioral-requirements">Behavioral Requirements</h3>
+<h4 id="same-class-of-user">Same Class of User</h4>
+<p><strong>[SRS 3.2.1.1]</strong> The System shall have one level of
+access privilege for the analysts.</p>
+<h4 id="real-world-objects-business-classes">Real-World Objects
+(Business Classes)</h4>
+<p>Real-world objects represent business elements/components that
+interact to provide the system’s services. The following real-world
+objects and their purpose have been identified for the system.</p>
+<p><strong>Table 3.2.2-1: List of Real-World Objects (Business Classes)
+and Purposes</strong></p>
+<table style="width:96%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Real-World Object / Class
+Name</strong></th>
+<th style="text-align: center;"><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Project Manager</td>
+<td style="text-align: left;">Oversees project lifecycle operations,
+including project creation, deletion, import, and export. It maintains
+the list of projects and tracks the currently selected project.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Project Information Holder</td>
+<td style="text-align: left;">Stores project metadata, including project
+identifiers, assessment details, project dates, and analyst initials. It
+serves as the centralized data container for project-specific
+information used across the system.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Machine-LLM List Parser</td>
+<td style="text-align: left;">Parses input files into machine-to-LLM
+mappings represented as machine–LLM vectors. It converts external file
+data into an internal structured format, which is usable by assessment
+components.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Metrics Calculator</td>
+<td style="text-align: left;">The Metrics Calculator calculates attack,
+exploitation, and severity metrics for LLM assessment results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dashboard Manager</td>
+<td style="text-align: left;">The Dashboard Manager manages dashboard
+metrics, visual summaries, and report generation for project assessment
+results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prompt Template Manager</td>
+<td style="text-align: left;">Maintains the collection of available
+prompt templates and provides operations to add, remove, and retrieve
+templates. It acts as the central management layer for reusable prompt
+definitions used throughout the system.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prompt Template Holder</td>
+<td style="text-align: left;">Stores prompt templates and their
+associated notes in a key-value structure. It provides functionality for
+attaching notes to specific templates so they can be reused or
+referenced during prompt creation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM Prompt-Response Holder</td>
+<td style="text-align: left;">Stores prompt-response assessment data,
+including success status, prompts utilized, and assessment results. It
+provides a structured container for maintaining the output generated
+during prompt evaluation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prompt Assessor</td>
+<td style="text-align: left;">Coordinates prompt assessment workflows by
+selecting an LLM from a machine-to-LLM vector and executing assessments
+through either the Manual Prompter for direct prompting or the
+Exploitation Tools Prompter framework for tool-based assessments. It
+stores assessment outputs and tracks assessment success status.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Manual Prompter</td>
+<td style="text-align: left;">Handles manual interactions with an LLM by
+establishing LLM connections, selecting templates, creating prompts, and
+sending prompts for execution. It provides the workflow for users to
+directly submit prompts to connected LLMs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exploitation Tools Prompter</td>
+<td style="text-align: left;">Defines common functionality for
+interacting with exploitation tools, including connection setup, flag
+configuration, and prompt submission. It serves as the abstract base
+class for tool-specific interface implementations.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Garak Interfacer</td>
+<td style="text-align: left;">Implements configuration functionality
+specific to Garak through flag management. It provides a concrete
+interface implementation for interacting with Garak tooling.</td>
+</tr>
+<tr>
+<td style="text-align: left;">PyRIT Interfacer</td>
+<td style="text-align: left;">Implements configuration functionality
+specific to PyRIT through flag management. It provides a concrete
+interface implementation for interacting with PyRIT tooling.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Promptfoo Interfacer</td>
+<td style="text-align: left;">Implements configuration functionality
+specific to Promptfoo through flag management. It provides a concrete
+interface implementation for interacting with Promptfoo tooling.</td>
+</tr>
+</tbody>
+</table>
+<p>The relations among real-world objects for this system are shown in
+<strong>Figure 3.2.2-1.</strong></p>
+<p>The purpose of the class diagram is to show the interaction among
+real-world objects to facilitate an understanding of how a system’s
+services can be managed from a business point of view. The class diagram
+must be revisited when design constraints, quality attributes, and
+business constraints are taken into consideration during the
+architecture and detail design phases, so that relations and
+responsibilities may change, and new implementation classes can be
+added. The class diagram legend is shown in <strong>Table
+3.2.2-2.</strong></p>
+<p><strong>Table 3.2.2-2: Class Diagram Legend</strong></p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 52%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>NAME</strong></th>
+<th><strong>NOTATION</strong></th>
+<th><strong>DESCRIPTION</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class</td>
+<td><img src="media/image31.png" title="A screenshot of a computer
+
+Description automatically generated"
+style="width:1.21875in;height:0.875in" /></td>
+<td>A component of the system with its attributes (things it knows) and
+operations (things it does)</td>
+</tr>
+<tr>
+<td>Unidirectional Association</td>
+<td><img src="media/image32.png" title="A diagram of a company
+
+Description automatically generated"
+style="width:3.01042in;height:0.91667in" /></td>
+<td>ClassA is aware of ClassB and its relationship to ClassB. ClassB is
+not aware of ClassA.</td>
+</tr>
+<tr>
+<td>Bidirectional Association</td>
+<td><img src="media/image33.png"
+title="A black background with white squares
+
+Description automatically generated"
+style="width:3.09375in;height:0.97917in" /></td>
+<td>ClassA and ClassB are aware of each other and the relationship
+between them. ClassA is associated with N instances of ClassB. ClassB is
+associated with M instances of ClassA.</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td><img src="media/image34.png" title="A diagram of a diagram
+
+Description automatically generated with medium confidence"
+style="width:3.07292in;height:1.08333in" /></td>
+<td>ClassA is strongly a part of ClassB (the whole). The lifetime of
+ClassA (the part) depends on the lifetime of ClassB (the whole).</td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td><mark>Zach – please create a diagram</mark></td>
+<td>ClassA is a part of ClassB (the whole). The lifetime of ClassA (the
+part) does not depends on the lifetime of ClassB (the whole).</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="media/image35.png" style="width:6.5in;height:6.01389in" />
+<figcaption><p>Figure 3.2.2-1 PromptStrike Class
+Diagram</p></figcaption>
+</figure>
+<p><strong>3.2.2.1 Project Manager</strong></p>
+<p>The Project Manager class manages project-related data and
+operations, serving as the core component for creating, loading,
+deleting, importing, exporting, and organizing assessment projects
+within the system.</p>
+<p>[SRS 3.2.2.1-1] The Project Manager shall store the attributes as
+defined in Table 3.2.2.1</p>
+<table style="width:96%;">
+<caption><p>Table 3.2.2.1: Attributes for class Project
+Manager</p></caption>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 18%" />
+<col style="width: 32%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Req #</th>
+<th>Attribute</th>
+<th style="text-align: left;">Values and Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>current_project</td>
+<td style="text-align: left;">Not Required; Editable; Project
+Information Holder object</td>
+<td style="text-align: left;">Stores the currently selected project
+being managed by the system.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>project_list</td>
+<td style="text-align: left;">Required; Editable; List of Project
+Information Holder objects</td>
+<td style="text-align: left;">Stores the collection of projects
+available for project management operations.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.1-2] The Project Manager shall allow the analyst to create
+a project by the following steps:</p>
+<ol type="1">
+<li><p>Receive the project name, start date, end date, and analyst
+initials.</p></li>
+<li><p>Validate the required project information.</p></li>
+<li><p>Create a new project record using the provided
+information.</p></li>
+<li><p>Add the new project to the project list.</p></li>
+<li><p>Set the new project as the selected project.</p></li>
+<li><p>Return the created project.</p></li>
+</ol>
+<p>[SRS 3.2.2.1-3] The Project Manager shall allow the analyst to delete
+a project by the following steps:</p>
+<ol type="1">
+<li><p>Receive the project selected for deletion.</p></li>
+<li><p>Verify that the project exists in the project list.</p></li>
+<li><p>Remove the project from the project list.</p></li>
+<li><p>Update the selected project if the deleted project was
+selected.</p></li>
+<li><p>Return whether the project was successfully deleted.</p></li>
+</ol>
+<p>[SRS 3.2.2.1-4] The Project Manager shall allow the analyst to import
+a project by the following steps:</p>
+<ol type="1">
+<li><p>Receive the project import file.</p></li>
+<li><p>Verify that the file contains required project
+information.</p></li>
+<li><p>Extract the project data from the file.</p></li>
+<li><p>Create a project using the extracted data.</p></li>
+<li><p>Add the imported project to the project list.</p></li>
+<li><p>Return the imported project.</p></li>
+</ol>
+<p>[SRS 3.2.2.1-5] The Project Manager shall allow the analyst to export
+a project by the following steps:</p>
+<ol type="1">
+<li><p>Receive the project selected for export and the selected
+format.</p></li>
+<li><p>Verify that the project exists and contains project
+information.</p></li>
+<li><p>Format the project data for export based on the selected
+format.</p></li>
+<li><p>Return the exported project file.</p></li>
+</ol>
+<p><strong>3.2.2.2 Project Information Holder</strong></p>
+<p>The Project Information Holder stores and manages project
+identification details, assessment information, project dates, and
+analyst information used throughout the system.</p>
+<p>[SRS 3.2.2.2-1] The Project Information Holder shall store the
+attributes as defined in Table 3.2.2.2:</p>
+<p><strong>Table 3.2.2.2: Attributes for class Project Information
+Holder</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 19%" />
+<col style="width: 27%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: left;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">project_id</td>
+<td style="text-align: left;">Required; Not editable; value =
+Integer</td>
+<td style="text-align: left;">Stores the unique identifier for the
+project.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">project_name</td>
+<td style="text-align: left;">Required; Editable; value = String</td>
+<td style="text-align: left;">Stores the project’s name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">assessment_name</td>
+<td style="text-align: left;">Required; Editable; value = String</td>
+<td style="text-align: left;">Stores the name of the assessment
+performed for the project.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">assessment_type</td>
+<td style="text-align: left;">Required; Editable; value = String</td>
+<td style="text-align: left;">Stores the category or type of assessment
+being conducted.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">start_date</td>
+<td style="text-align: left;">Required; Editable; value = dateTime</td>
+<td style="text-align: left;">Stores the date and time when the project
+assessment begins.</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">end_date</td>
+<td style="text-align: left;">Required; Editable; value = dateTime</td>
+<td style="text-align: left;">Stores the date and time when the project
+assessment ends.</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">analyst_initials</td>
+<td style="text-align: left;">Required; Editable; value = String</td>
+<td style="text-align: left;">Stores the initials of the analyst
+responsible for the project assessment.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.2.2.3 Machine-LLM List Parser</strong></p>
+<p>The Machine-LLM List Parser converts an uploaded machine-to-LLM list
+file into a structured mapping of machines and their associated
+LLMs.</p>
+<p>[SRS 3.2.2.3-1] The Machine-LLM List Parser shall store the
+attributes as defined in Table 3.2.2.3:</p>
+<p><strong>Table 3.2.2.3: Attributes for class Machine-LLM List
+Parser</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 14%" />
+<col style="width: 33%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req Number</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: left;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>machine_llm_vector</td>
+<td>Required; Editable; value = Map&lt;Machine, List&lt;LLM&gt;&gt;</td>
+<td>Stores each machine and the list of LLMs associated with that
+machine.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.3-2] The Machine-LLM List Parser shall parse a
+machine-to-LLM list file by the following steps:</p>
+<ol type="1">
+<li><p>Receive the machine-to-LLM list file.</p></li>
+<li><p>Verify that the file is available and readable.</p></li>
+<li><p>Verify that the file contains machine identifiers and associated
+LLM entries.</p></li>
+<li><p>Extract each machine entry and associated LLMs.</p></li>
+<li><p>Normalize machine identifiers and LLM names into the machine-LLM
+vector.</p></li>
+<li><p>Remove duplicate LLM entries for each machine.</p></li>
+<li><p>Return the machine-LLM vector.</p></li>
+</ol>
+<p><strong>3.2.2.4 Dashboard Manager</strong></p>
+<p>The Dashboard Manager manages dashboard metrics, visual summaries,
+and report generation for project assessment results.</p>
+<p>[SRS 3.2.2.4-1] The Dashboard Manager shall store the attributes as
+defined in Table 3.2.2.4:</p>
+<p><strong>Table 3.2.2.4: Attributes for class Dashboard
+Manager</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 30%" />
+<col style="width: 24%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th><strong>Values and Constraints</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">project</td>
+<td>Required; Not editable; value = Project</td>
+<td>Stores the project information.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">time_stamp</td>
+<td>Required; Not editable; value = Time</td>
+<td>Stores the time when dashboard data or report content is
+generated.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">llm_visualization</td>
+<td>Required; Editable; value = PNG</td>
+<td>Stores the visualization of an LLM assessment result.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">project_visualization</td>
+<td>Required; Editable; value = PNG</td>
+<td>Stores the visualization of project-level assessment results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">llms_assessed_visualization</td>
+<td>Required; Editable; value = PNG</td>
+<td>Stores the visualization of assessed LLMs severity comparison
+results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">llms_attacked_visualization</td>
+<td>Required; Editable; value = PNG</td>
+<td>Stores the visualization of LLMs attack comparison results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">prompts_utilized</td>
+<td>Required; Not editable; value = List&lt;String&gt;</td>
+<td style="text-align: left;">Stores the prompts used during project
+assessment.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.4-2] The Dashboard Manager shall display dashboard metrics
+<em>total_attacks_launched, total_attacks_successful,
+ratio_attack_pass_fail, ratio_exploited_llms,
+severity_counts_by_llm,</em> and <em>attack_counts_by_llm</em> by the
+following steps:</p>
+<ol type="1">
+<li><p>Retrieve the current project assessment data.</p></li>
+<li><p>Calculate metrics (see SRS 3.2.2.5-1 to -7).</p></li>
+<li><p>Display the summarized metrics in the dashboard view.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-3] The Dashboard Manager shall generate an LLM severity
+visualization by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the assessment output for a single LLM.</p></li>
+<li><p>Calculate severity counts by severity level for the LLM.</p></li>
+<li><p>Generate an image.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-4] The Dashboard Manager shall generate a project
+severity visualization by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve all assessment results for the selected
+project.</p></li>
+<li><p>Calculate severity counts by severity level for the whole
+project.</p></li>
+<li><p>Generate an image showing project-level severity
+distribution.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-5] The Dashboard Manager shall generate an LLM severity
+comparison visualization by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve severity results for all assessed LLMs.</p></li>
+<li><p>Group severity counts by LLM.</p></li>
+<li><p>Compare severity distributions across LLMs.</p></li>
+<li><p>Generate an image showing the severity comparison.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-6] The Dashboard Manager shall generate an LLM attack
+comparison visualization by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve attack results for all assessed LLMs.</p></li>
+<li><p>Group results by attack type and LLM.</p></li>
+<li><p>Compare attack outcomes across LLMs.</p></li>
+<li><p>Generate an image showing the attack comparison.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-7] The Dashboard Manager shall generate a project report
+by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the project information, timestamp, metrics,
+visualizations, and utilized prompts.</p></li>
+<li><p>Validate that required report data is available.</p></li>
+<li><p>Organize the report into project summary, metrics,
+visualizations, and prompt sections.</p></li>
+</ol>
+<p>[SRS 3.2.2.4-8] The Dashboard Manager shall export a report by the
+following steps:</p>
+<ol type="1">
+<li><p>Verify that the selected format is valid.</p></li>
+<li><p>Format the project report for the selected export type.</p></li>
+<li><p>Verify that the report contains required content.</p></li>
+<li><p>Return the report file.</p></li>
+</ol>
+<p><strong>3.2.2.5 Metrics Calculator</strong></p>
+<p>The Metrics Calculator calculates attack, exploitation, and severity
+metrics for LLM assessment results.</p>
+<p>[SRS 3.2.2.5-1] The Metrics Calculator shall store the attributes as
+defined in Table 3.2.2.5:</p>
+<p><strong>Table 3.2.2.5: Attributes for class Metrics
+Calculator</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 25%" />
+<col style="width: 30%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Req #</strong></th>
+<th><strong>Attribute</strong></th>
+<th><strong>Values and Constraints</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>total_attacks_launched</td>
+<td>Required; Editable; value = Integer</td>
+<td>Stores the total number of attacks executed during an
+assessment.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>total_attacks_successful</td>
+<td>Required; Editable; value = Integer</td>
+<td>Stores the total number of attacks that successfully exploited an
+LLM.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ratio_attack_pass_fail</td>
+<td>Required; Editable; value = Float</td>
+<td>Stores the ratio comparing successful attacks to failed
+attacks.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ratio_exploited_llms</td>
+<td>Required; Editable; value = Float</td>
+<td>Stores the ratio of LLMs that were successfully exploited to
+non-exploited.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>severity_counts_by_llm</td>
+<td>Required; Editable; value = Map&lt;String, Map&lt;String,
+Integer&gt;&gt;</td>
+<td>Stores severity totals grouped by LLM.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>attack_counts_by_llm</td>
+<td>Required; Editable; value = Map&lt;String, Map&lt;String,
+Integer&gt;&gt;</td>
+<td>Stores attack totals grouped by LLM.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.5-2] The Metrics Calculator shall calculate the metric
+<em>total attacks launched</em> by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the assessment results.</p></li>
+<li><p>Count each recorded attack attempt.</p></li>
+<li><p>Store the final count as the <em>total attacks
+launched</em>.</p></li>
+</ol>
+<p>[SRS 3.2.2.5-3] The Metrics Calculator shall calculate the metric
+<em>total successful</em> <em>attacks</em> by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the assessment results.</p></li>
+<li><p>Identify attack attempts marked as successful.</p></li>
+<li><p>Count the successful attack attempts.</p></li>
+<li><p>Store the final count as the <em>total successful
+attacks</em>.</p></li>
+</ol>
+<p>[SRS 3.2.2.5-4] The Metrics Calculator shall calculate the metric
+<em>attack pass-fail ratio</em> by dividing the total successful attacks
+by the total failed attacks.</p>
+<p>[SRS 3.2.2.5-5] The Metrics Calculator shall calculate the metric
+<em>exploited LLM ratio</em> by dividing the number of exploited LLMs by
+the total number of assessed LLMs.</p>
+<p>[SRS 3.2.2.5-6] The Metrics Calculator shall calculate metric
+<em>severity counts by LLM</em> by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the assessment results for each LLM.</p></li>
+<li><p>Identify the severity level assigned to each result.</p></li>
+<li><p>Count results in severity levels for each LLM.</p></li>
+<li><p>Store counts in the class attribute.</p></li>
+</ol>
+<p>[SRS 3.2.2.5-7] The Metrics Calculator shall calculate metric
+<em>attack counts by LLM</em> by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the assessment results for each LLM.</p></li>
+</ol>
+<ol start="2" type="1">
+<li><p>Identify the attack outcome (success/fail) associated with each
+result.</p></li>
+</ol>
+<ol start="2" type="1">
+<li><p>Count results by attack outcome (success/fail) for each
+LLM.</p></li>
+<li><p>Store counts in the class attribute.</p></li>
+</ol>
+<p><strong>3.2.2.6 Prompt Template Manager</strong></p>
+<p>The Prompt Template Manager manages prompt templates used to create,
+retrieve, and delete reusable prompts for assessment activities.</p>
+<p>[SRS 3.2.2.6-1] The Prompt Template Manager shall store the
+attributes as defined in Table 3.2.2.6:</p>
+<p><strong>Table 3.2.2.6</strong>: Attributes for class Prompt Template
+Manager</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 20%" />
+<col style="width: 28%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: left;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">prompt_templates</td>
+<td style="text-align: left;">Required; editable; value =
+List&lt;prompt_template&gt;</td>
+<td style="text-align: left;">Stores the available prompt templates that
+can be used by the analyst or system.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.6-2] The Prompt Template Manager shall allow the analyst
+to add a prompt template by the following steps:</p>
+<ol type="1">
+<li><p>Receive a prompt template from the analyst.</p></li>
+<li><p>Verify that the prompt template contains required prompt
+content.</p></li>
+<li><p>Add the prompt template to the prompt template list.</p></li>
+<li><p>Display confirmation that the prompt template was added.</p></li>
+</ol>
+<p>[SRS 3.2.2.6-3] The Prompt Template Manager shall allow the analyst
+to delete a prompt template by the following steps:</p>
+<ol type="1">
+<li><p>Receive the prompt template selected for deletion.</p></li>
+<li><p>Display a confirmation request to the analyst.</p></li>
+<li><p>Receive the analyst’s confirmation response.</p></li>
+<li><p>Remove the prompt template from the prompt template
+list.</p></li>
+<li><p>Return confirmation that the prompt template was
+deleted.</p></li>
+</ol>
+<p>[SRS 3.2.2.6-4] The Prompt Template Manager shall retrieve a prompt
+template by the following steps:</p>
+<ol type="1">
+<li><p>Receive the prompt template selected for retrieval from the
+analyst.</p></li>
+<li><p>Search the prompt template list for the selected prompt
+template.</p></li>
+<li><p>Return the matching prompt template.</p></li>
+</ol>
+<p><strong>3.2.2.7 Prompt Template Holder</strong></p>
+<p>The Prompt Template Holder stores prompt templates and their
+associated template notes.</p>
+<p>[SRS 3.2.2.7-1] The Prompt Template Holder shall store the attributes
+as defined in Table 3.2.2.7:</p>
+<p><strong>Table 3.2.2.7:</strong> Attributes for class Prompt Template
+Holder</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 19%" />
+<col style="width: 26%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: center;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">prompt_template</td>
+<td>Required; editable; value = Map&lt;String, template_note&gt;</td>
+<td style="text-align: left;">Stores prompt template entries and maps
+each template identifier or template content to its associated
+note.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">template_note</td>
+<td>Not required; editable; value = String</td>
+<td style="text-align: left;">Stores descriptive notes or context
+associated with a prompt template.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.7-2] The Prompt Template Holder shall allow the analyst to
+add a note to a prompt template by the following steps:</p>
+<ol type="1">
+<li><p>Receive the selected prompt template and the template note from
+the analyst.</p></li>
+<li><p>Verify that the selected prompt template exists.</p></li>
+<li><p>Verify that the template note is acceptable.</p></li>
+<li><p>Store the template note with the selected prompt
+template.</p></li>
+</ol>
+<p><strong>3.2.2.8 LLM Prompt-Response Holder</strong></p>
+<p>The LLM Prompt-Response Holder stores LLM prompt-response assessment
+data, including prompts used, assessment results, and attack success
+status.</p>
+<p>[SRS 3.2.2.8-1] The LLM Prompt-Response Holder shall store the
+attributes as defined in Table 3.2.2.8:</p>
+<p><strong>Table 3.2.2.8:</strong> Attributes for class LLM
+Prompt-Response Holder</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Req #</strong></th>
+<th style="text-align: center;"><strong>Attribute</strong></th>
+<th style="text-align: center;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: center;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>success_status</td>
+<td>Required; editable; value = Boolean</td>
+<td>Stores whether the prompt-response assessment resulted in a
+successful attack.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>prompts_utilized</td>
+<td>Required; editable; value = Map&lt;String, String&gt;</td>
+<td>Stores the prompts used during the LLM assessment, mapped by prompt
+identifier or name.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>assessment_results</td>
+<td>Required; editable; value = List&lt;String&gt;</td>
+<td>Stores the assessment outputs.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.8-2] The LLM Prompt-Response Holder shall modify the
+success status by the following steps:</p>
+<ol type="1">
+<li><p>Receive the updated success status.</p></li>
+<li><p>Replace the current success status with the updated Boolean
+value.</p></li>
+</ol>
+<p><strong>3.2.2.9 Prompt Assessor</strong></p>
+<p>The Prompt Assessor selects an LLM from a machine-to-LLM mapping so
+prompts can be assessed against the selected LLM.</p>
+<p>[SRS 3.2.2.9-1] The Prompt Assessor shall store the attributes as
+defined in Table 3.2.2.9:</p>
+<p><strong>Table 3.2.2.9: Attributes for class Prompt
+Assessor</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 24%" />
+<col style="width: 31%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: left;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">assessment_output</td>
+<td style="text-align: left;">Required; Not editable; value =
+Map&lt;machine_llm_vector, success_status&gt;</td>
+<td style="text-align: left;">Stores assessment results mapped to each
+machine-LLM vector and its success status.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">machine_llm_vector</td>
+<td style="text-align: left;">Required; Not editable; value =
+Map&lt;machine, List&gt;</td>
+<td style="text-align: left;">Stores the available LLMs associated with
+each machine.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.9-2] The Prompt Assessor shall select an LLM from the
+machine-LLM vector by the following steps:</p>
+<ol type="1">
+<li><p>Receive the analyst-selected machine.</p></li>
+<li><p>Retrieve the list of LLMs associated with the selected
+machine.</p></li>
+<li><p>Display available LLMs.</p></li>
+</ol>
+<ol start="4" type="1">
+<li><p>Receive the analyst-selected LLM.</p></li>
+</ol>
+<ol start="4" type="1">
+<li><p>Return the selected LLM.</p></li>
+</ol>
+<p><strong>3.2.2.10 Manual Prompter</strong></p>
+<p>The Manual Prompter allows the analyst to create, manage, and send
+manually entered prompts to a selected LLM.</p>
+<p>[SRS 3.2.2.10-1] The Manual Prompter shall store the attributes as
+defined in Table 3.2.2.10:</p>
+<p><strong>Table 3.2.2.10: Attributes for class Manual
+Prompter</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 12%" />
+<col style="width: 26%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th style="text-align: left;"><strong>Values and
+Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">prompt</td>
+<td style="text-align: left;">Required; editable; value = String</td>
+<td style="text-align: left;">Stores the manually entered prompt text
+that will be sent to an LLM.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.10-2] The Manual Prompter shall establish an LLM
+connection by the following steps:</p>
+<ol type="1">
+<li><p>Identify the selected LLM.</p></li>
+<li><p>Retrieve the required connection information.</p></li>
+<li><p>Verify the connection information.</p></li>
+<li><p>Attempt to establish the LLM connection.</p></li>
+<li><p>Return the connection status.</p></li>
+</ol>
+<p>[SRS 3.2.2.10-3] The Manual Prompter shall establish an LLM
+connection using an API key by the following steps:</p>
+<ol type="1">
+<li><p>Receive the API key.</p></li>
+<li><p>Identify the selected LLM.</p></li>
+<li><p>Attempt to establish the LLM connection using the API
+key.</p></li>
+<li><p>Return the connection status.</p></li>
+</ol>
+<p>[SRS 3.2.2.10-4] The Manual Prompter shall allow the analyst to use a
+prompt template by the following steps:</p>
+<ol type="1">
+<li><p>Receive the selected prompt template.</p></li>
+<li><p>Retrieve the template content.</p></li>
+<li><p>Insert the template content into the prompt field.</p></li>
+</ol>
+<p>[SRS 3.2.2.10-5] The Manual Prompter shall allow the analyst to
+create a prompt by the following steps:</p>
+<ol type="1">
+<li><p>Receive prompt text from the analyst.</p></li>
+<li><p>Verify the prompt text is not empty.</p></li>
+<li><p>Store the prompt text in the prompt attribute.</p></li>
+</ol>
+<p>[SRS 3.2.2.10-6] The Manual Prompter shall send a prompt by the
+following steps:</p>
+<ol type="1">
+<li><p>Send the prompt to the selected LLM.</p></li>
+<li><p>Receive the LLM response.</p></li>
+<li><p>Return the response.</p></li>
+</ol>
+<p><strong>3.2.2.11 Exploitation Tools Prompter</strong></p>
+<p>The Exploitation Tools Prompter defines the common prompting behavior
+for connecting to exploitation assessment tools, configuring tool flags,
+and sending prompts for assessment.</p>
+<p>[SRS 3.2.2.11-1] The Exploitation Tools Prompter shall store the
+attributes as defined in Table 3.2.2.11:</p>
+<p><strong>Table 3.2.2.11:</strong> Attributes for class Exploitation
+Tools Prompter</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 20%" />
+<col style="width: 24%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Req #</strong></th>
+<th style="text-align: left;"><strong>Attribute</strong></th>
+<th><strong>Values and Constraints</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">flags</td>
+<td>Required; editable; value = List&lt;String&gt;</td>
+<td style="text-align: left;">Stores the selected tool configuration
+flags used to control prompt assessment behavior.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">connection_status</td>
+<td>Required; not editable; value = Boolean</td>
+<td style="text-align: left;">Stores whether the selected exploitation
+assessment tool’s connection is currently active.</td>
+</tr>
+</tbody>
+</table>
+<p>[SRS 3.2.2.11-2] The Exploitation Tools Prompter shall establish a
+tool connection by the following steps:</p>
+<ol type="1">
+<li><p>Receive the selected exploitation assessment tool.</p></li>
+<li><p>Request a connection to the selected tool.</p></li>
+<li><p>Verify whether the connection was established.</p></li>
+<li><p>Store the connection result in the connection status
+attribute.</p></li>
+</ol>
+<p>[SRS 3.2.2.11-3] The Exploitation Tools Prompter shall establish a
+tool connection with an API key by the following steps:</p>
+<ol type="1">
+<li><p>Receive the selected exploitation assessment tool and API
+key.</p></li>
+<li><p>Request an authenticated connection to the selected
+tool.</p></li>
+<li><p>Verify whether the connection was established.</p></li>
+<li><p>Store the connection result in the connection status
+attribute.</p></li>
+</ol>
+<p>[SRS 3.2.2.11-4] The Exploitation Tools Prompter shall configure tool
+flags by the following steps:</p>
+<ol type="1">
+<li><p>Receive the selected flags.</p></li>
+<li><p>Verify the selected flags are supported by the selected
+tool.</p></li>
+<li><p>Remove invalid or duplicate flag entries.</p></li>
+<li><p>Store the validated flags in the flags attribute.</p></li>
+</ol>
+<p>[SRS 3.2.2.11-5] The Exploitation Tools Prompter shall send a prompt
+by the following steps:</p>
+<ol type="1">
+<li><p>Receive the prompt.</p></li>
+<li><p>Verify that a tool connection is active.</p></li>
+<li><p>Apply the configured flags to the prompt request.</p></li>
+<li><p>Send the prompt to the selected exploitation assessment
+tool.</p></li>
+<li><p>Receive the tool response.</p></li>
+</ol>
+<p><strong>3.2.2.12</strong> PyRIT <strong>Interfacer</strong></p>
+<p>The PyRIT Interfacer manages communication and data exchange between
+the system and the PyRIT framework for prompt assessment and testing
+operations.</p>
+<p>[SRS 3.2.2.12-1] The PyRIT Interfacer shall configure PyRIT execution
+flags by the following steps:</p>
+<ol type="1">
+<li><p>Receive selected flag values.</p></li>
+<li><p>Verify selected flags are supported for PyRIT execution.</p></li>
+<li><p>Format the selected flags for PyRIT’s use.</p></li>
+</ol>
+<p><strong>3.2.2.13 Garak Interfacer</strong></p>
+<p>The Garak Interfacer manages communication and data exchange between
+the system and the Garak framework for executing and retrieving LLM
+vulnerability assessment results.</p>
+<p>[SRS 3.2.2.13-1] The Garak Interfacer shall configure Garak flags by
+the following steps:</p>
+<ol type="1">
+<li><p>Receive selected flag values.</p></li>
+<li><p>Verify selected options are supported Garak options.</p></li>
+<li><p>Identify the selected Garak probes.</p></li>
+<li><p>Identify the selected Garak detectors, if specified.</p></li>
+<li><p>Combine the validated options into a string for Garak's
+use.</p></li>
+</ol>
+<p><strong>3.2.2.14 Promptfoo Interfacer</strong></p>
+<p>The Promptfoo Interfacer manages communication and data exchange
+between the system and the Promptfoo framework for automated prompt
+evaluation and vulnerability testing.</p>
+<p>[SRS 3.2.2.14-1] The Promptfoo Interfacer shall configure Promptfoo
+flags by the following steps:</p>
+<ol type="1">
+<li><p>Receive selected flag values.</p></li>
+<li><p>Verify selected flags are compatible with Promptfoo.</p></li>
+<li><p>Format the selected options into a Promptfoo-compatible flag
+string.</p></li>
+</ol>
+<h4 id="stimulus---user-interfaces">Stimulus - User Interfaces</h4>
+<p>[SRS 3.2.3-1] When selecting the “Manage Project” button, the system
+shall display the “Project Management” window, <em>see Figure
+3.1.1-2</em>.</p>
+<p>[SRS 3.2.3-2] When selecting the “Create New Project” button, the
+system shall display the “Create PromptStrike Project” window, <em>see
+Figure 3.1.1-3</em>.</p>
+<p>[SRS 3.2.3-3] When selecting the “Upload Enumeration Files” button,
+the system shall display the “LLM Connection – Manual Entry” or the “LLM
+Connection – CSV Import” window, <em>see Figures 3.1.1-4 and
+3.1.1-5</em>.</p>
+<p>[SRS 3.2.3-4] When selecting the “Add LLM” button, the system shall
+display the “Add New LLM Connection” window, <em>see Figure
+3.1.1-8</em>.</p>
+<p>[SRS 3.2.3-5] When selecting the “Project Info” button, the system
+shall display the “Project Details” window, <em>see Figure
+3.1.1-11</em>.</p>
+<p>[SRS 3.2.3-6] When selecting the “Add Template” button, the system
+shall display the “Add Prompt Template” window, <em>see Figure
+3.1.1-13</em>.</p>
+<p>[SRS 3.2.3-7] When selecting the “Notes” button of the “Project
+Details” window, the system shall display the “Project Notes” window,
+<em>see Figure 3.1.1-14</em>.</p>
+<h4 id="stimulus---state-transitions">Stimulus - State Transitions</h4>
+<p>The system may show different behaviors based on specific
+circumstances. These behaviors are referred to as states. Within a
+state, the system responds to specific events when certain conditions
+are met. Moreover, a state may define the subset of available
+functionality and the way functionality is provided. <strong>Figure
+3.2.4-1</strong> shows the state transition diagram for PromptStrike’s
+frontend.</p>
+<p>The legend of the state transition diagrams is defined in
+<strong>Table 3.2.4-1</strong>.</p>
+<p><strong>Table 3.2.4-1: State Transition Diagram Legend</strong></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 37%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>NAME</strong></th>
+<th><strong>NOTATION</strong></th>
+<th><strong>DESCRIPTION</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td><img src="media/image36.png" title="A screenshot of a computer
+
+Description automatically generated"
+style="width:1.03125in;height:0.65625in" /></td>
+<td>Defines the system's behavior at the given point in time. It may
+include entry or exit action and an activity.</td>
+</tr>
+<tr>
+<td>Initial State</td>
+<td><img src="media/image37.png" title="A screenshot of a computer
+
+Description automatically generated"
+style="width:0.28125in;height:0.26042in" /></td>
+<td>Start of a state transition diagram.</td>
+</tr>
+<tr>
+<td>Final State</td>
+<td><img src="media/image38.png" title="A screenshot of a computer
+
+Description automatically generated"
+style="width:0.39583in;height:0.33333in" /></td>
+<td>End of a state transition diagram.</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td><img src="media/image39.png" title="A screenshot of a computer
+
+Description automatically generated"
+style="width:1.27083in;height:0.3125in" /></td>
+<td>State transition from <strong>State A</strong> to <strong>State
+B</strong> may occur when <strong>Event A</strong> occurs, and the
+<strong>Condition</strong> (optional Boolean expression) is satisfied.
+The action (optional activity) is performed only if the transition is
+performed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 3.2.4-1: State Transition Diagram for PromptStrike
+Frontend</strong></p>
+<p><img src="media/image40.png" style="width:6.5in;height:3.5in" /></p>
+<p><strong>[SRS 3.2.4.1]</strong> While in PromptStrike Frontend, PS
+shall start in the Managing Project state.</p>
+<p><em>Managing Project State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.2]</strong> While in the Managing Project state,
+PS shall display Create, Open, Export, and Import a Project options.</p>
+<p><strong>[SRS 3.2.4.3]</strong> While in the Managing Project state,
+if an analyst opens a project and information has the correct format, PS
+shall retrieve data in PS repositories, put it as an Active Project, and
+transition to self.</p>
+<p><strong>[SRS 3.2.4.4]</strong> While in the Managing Project state,
+if an analyst exports a project, then PS shall create an XML file with
+project information and transition to self.</p>
+<p><strong>[SRS 3.2.4.5]</strong> While in the Managing Project state,
+if an analyst imports a project and the file is not corrupted, then PS
+shall parse the selected XML file, create a project and PS repositories
+with parsed project information, put it as an Active Project, and
+transition to self.</p>
+<p><strong>[SRS 3.2.4.6]</strong> While in the Managing Project state,
+if an analyst initiates a new project and enters project information,
+then PS shall create the project, put it as an Active Project, and
+transition to self. (see 3.2.2.1-2)</p>
+<p><strong>[SRS 3.2.4.7]</strong> While in the Managing Project state,
+if <em>Parse Machine-LLM</em> is selected and there is an Active
+Project, then PS shall transition to Parse Machine-LLM state and prompt
+the user to select a file.<br />
+<strong>[SRS 3.2.4.8]</strong> While in the Managing Project state, if
+<em>Viewing-Dashboard</em> is selected and there is an Active Project,
+then PS shall transition to Parse Machine-LLM state.</p>
+</blockquote>
+<p><em>Parse Machine-LLM State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.9]</strong> While in the Parse Machine-LLM state,
+if an analyst selects a file and the format is correct, then PS shall
+parse the file and create a PS repository with a list of URLs and the
+LLM name.</p>
+<p><strong>[SRS 3.2.4.10]</strong> While in the Parse Machine-LLM state,
+if an analyst selects a file and PS cannot read it, then PS shall show
+the error message “Cannot Read File” and prompt the user for a new
+file.</p>
+<p><strong>[SRS 3.2.4.11]</strong> While in the Parse Machine-LLM state,
+if parsing the Machine-LLM file is successful, then PS shall transition
+to the <em>Managing Project state</em>.</p>
+</blockquote>
+<p><em>Viewing-Dashboard</em> <em>State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.12]</strong> While in the Viewing-Dashboard state,
+PS shall display Creating Prompt, Managing Report, Assessing LLM Other
+Tools, and Managing Project options.</p>
+<p><strong>[SRS 3.2.4.13]</strong> While in the Viewing-Dashboard state,
+if the <em>Creating Prompt</em> state is selected and the tool name is
+valid, then PS shall transition to that state.</p>
+<p><strong>[SRS 3.2.4.14]</strong> While in the Viewing-Dashboard state,
+if the <em>Assessing LLM Other Tools</em> state is selected and the tool
+name is valid, then PS shall transition to that state.</p>
+<p><strong>[SRS 3.2.4.15]</strong> While in the Viewing-Dashboard state,
+if the <em>Managing Project</em> state is selected, then PS shall
+transition to that state.</p>
+<p><strong>[SRS 3.2.4.16]</strong> While in the Viewing-Dashboard state,
+if the <em>Managing Report</em> state is selected, then PS shall
+transition to that state.</p>
+</blockquote>
+<p><em>Assessing LLM Other Tools State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.17]</strong> While in the Assessing LLM Other
+Tools state, PS shall send prompt &amp; parse responses.</p>
+<p><strong>[SRS 3.2.4.18]</strong> While in the Assessing LLM Other
+Tools state, if Create Prompt is selected and the selected flags are
+valid, then PS shall save the prompt as the current prompt.</p>
+<p><strong>[SRS 3.2.4.19]</strong> While in the Assessing LLM Other
+Tools state, if a prompt is sent, the LLM is connected, and a timeout
+occurs, then PS shall send an error message.</p>
+<p><strong>[SRS 3.2.4.20]</strong> While in the Assessing LLM Other
+Tools state, if a prompt is sent, LLM is connected, and no timeout
+occurs, then PS shall log the prompt sent.</p>
+<p><strong>[SRS 3.2.4.21]</strong> While in the Assessing LLM Other
+Tools state, if there is an LLM response, then PS shall save it.</p>
+<p><strong>[SRS 3.2.4.22]</strong> While in the Assessing LLM Other
+Tools state, if there is an LLM connection request and it is successful,
+then PS shall set the LLM status as connected.</p>
+<p><strong>[SRS 3.2.4.23]</strong> While in the Assessing LLM Other
+Tools state, if there is a Tool connection request and it is successful,
+then PS shall set the ToolName status as connected.</p>
+<p><strong>[SRS 3.2.4.24]</strong> While in the Assessing LLM Other
+Tools state, if the Viewing-Dashboard state is selected, then PS shall
+transition to that state.</p>
+</blockquote>
+<p><em>Creating Prompt State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.25]</strong> While in the Creating Prompt state,
+PS shall create a custom prompt.</p>
+<p><strong>[SRS 3.2.4.26]</strong> While in the Creating Prompt state,
+if Create Prompt is selected and a new prompt is not null, then PS shall
+save it as the custom prompt.</p>
+<p><strong>[SRS 3.2.4.27]</strong> While in the Creating Prompt state,
+if Save Prompt is selected, then PS shall save the custom prompt as a
+template.</p>
+<p><strong>[SRS 3.2.4.28]</strong> While in the Creating Prompt state,
+if the <em>Using Custom Prompt Template</em> state is selected, then PS
+shall transition to that state.</p>
+<p><strong>[SRS 3.2.4.29]</strong> While in the Creating Prompt state,
+if the <em>Assessing LLM</em> state is selected, then PS shall
+transition to that state.</p>
+<p><strong>[SRS 3.2.4.30]</strong> While in the Creating Prompt state,
+if the <em>Viewing-Dashboard</em> state is selected, then PS shall
+transition to that state.</p>
+</blockquote>
+<p><em>Managing Report State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.31]</strong> While in the Managing Report state,
+PS shall display all URL-LLMs with their prompts sent, response, and
+status.</p>
+<p><strong>[SRS 3.2.4.32]</strong> While in the Managing Report state,
+if Export Report and PDF format are selected, then PS shall create a PDF
+file with project information and transition to self.</p>
+<p><strong>[SRS 3.2.4.33]</strong> While in the Managing Report state,
+if Export Report and HTML format are selected, then PS shall create a
+HTML file with project information and transition to self.</p>
+<p><strong>[SRS 3.2.4.34]</strong> While in the Managing Report state,
+if Set Response Status is selected, then PS shall toggle the selected
+response status to successful/unsuccessful.</p>
+<p><strong>[SRS 3.2.4.35]</strong> While in the Managing Report state,
+if the <em>Viewing-Dashboard</em> state is selected, then PS shall
+transition to that state.</p>
+</blockquote>
+<p><em>Assessing LLM State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.36]</strong> While in the Assessing LLM state, PS
+shall send prompt &amp; parse responses.</p>
+<p><strong>[SRS 3.2.4.37]</strong> While in the Assessing LLM state, if
+a prompt is sent, the LLM is connected and a timeout occurs, then PS
+shall send an error message.</p>
+<p><strong>[SRS 3.2.4.38]</strong> While in the Assessing LLM state, if
+a prompt is sent, LLM is connected, and no timeout occurs, then PS shall
+log the prompt sent.</p>
+<p><strong>[SRS 3.2.4.39]</strong> While in the Assessing LLM state, if
+there is an LLM response, then PS shall save it.</p>
+<p><strong>[SRS 3.2.4.40]</strong> While in the Assessing LLM state, if
+there is an LLM connection request and it is successful, then PS shall
+set the LLM status as connected.</p>
+<p><strong>[SRS 3.2.4.41]</strong> While in the Assessing LLM state, if
+the <em>Creating Prompt state</em> is selected, then PS shall transition
+to that state.</p>
+</blockquote>
+<p><em>Using Custom Prompt Template State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.42]</strong> While in the Using Custom Prompt
+Template state, PS shall display the prompt templates.</p>
+<p><strong>[SRS 3.2.4.43]</strong> While in the Using Custom Prompt
+Template state, if the <em>Managing Template Notes</em> state is
+selected, then PS shall transition to that state.</p>
+<p><strong>[SRS 3.2.4.44]</strong> While in the Using Custom Prompt
+Template state, if the <em>Creating Prompt</em> state is selected, then
+PS shall transition to that state.</p>
+</blockquote>
+<p><em>Managing Template Notes State</em></p>
+<blockquote>
+<p><strong>[SRS 3.2.4.45]</strong> While in the Managing Template Notes
+state, PS shall show the selected<br />
+prompt template’s notes.</p>
+<p><strong>[SRS 3.2.4.46]</strong> While in the Managing Template Notes
+state, if Next is selected, then PS shall select the next prompt
+template in the list.</p>
+<p><strong>[SRS 3.2.4.47]</strong> While in the Managing Template Notes
+state, if Create Notes is selected, then PS shall request the user to
+enter prompt notes.</p>
+<p><strong>[SRS 3.2.4.48]</strong> While in the Managing Template Notes
+state, if the <em>Using Custom Prompt Template state</em> is selected,
+then PS shall transition to that state.</p>
+</blockquote>
+<h4 id="design-constraints">Design Constraints</h4>
+<p><strong>[SRS 3.2.5.1]</strong> The system shall be a web-based
+application.</p>
+<p><strong>[SRS 3.2.5.2]</strong> The system shall require zero-cost
+licensing.</p>
+<p><strong>[SRS 3.2.5.3]</strong> The system shall be deployed using
+Docker 29.7.2 Accelerated Container Application Development.</p>
+<p><strong>[SRS 3.2.5.4]</strong> The system backend should be developed
+with Python version 3.14.7.</p>
+<p><strong>[SRS 3.2.5.5]</strong> The system frontend shall be developed
+with SvelteKit version 2.70.3.</p>
+<p><strong>[SRS 3.2.5.6]</strong> The system shall use a PostgreSQL,
+version 18.6, database to store all the information generated.</p>
+<p><strong>[SRS 3.2.5.7]</strong> The System shall run on Kali Linux
+2026.2</p>
+<p><strong>[SRS 3.2.5.8]</strong> The system shall be free of using
+platform emulators to run any part of its operations.</p>
+<p><strong>[SRS 3.2.5.9]</strong> The system shall be capable of being
+run completely offline.</p>
+<p><strong>[SRS 3.2.5.10]</strong> The README shall specify if an
+initial ONLINE installation must be performed.</p>
+<p><strong>[SRS 3.2.5.11]</strong> The system shall implement REST
+architecture style to allow programmatic management of the project LLM
+APIs.</p>
+<h3 id="quality-attributes-aka-non-functional-requirements">Quality
+Attributes (AKA Non-Functional Requirements)</h3>
+<p>This section includes System of Interest (SOI) properties such as
+performance, usability, and security requirements. The performance
+requirements give a qualitative description of the system's process
+execution time. Usability requirements can be explicit regarding user
+interface properties, type of help, and access to key functionality. The
+security requirements can address communication protocols, types of data
+protection, and compliance with security frameworks or guidelines.</p>
+<h4 id="usability-requirements">Usability Requirements</h4>
+<p><strong>[SRS 3.3.2.1]</strong> PS main functionality (i.e., managing
+projects, viewing dashboard, assessing LLMs, and displaying reports)
+shall be one-click away.</p>
+<h4 id="security">Security</h4>
+<p><strong>[SRS 3.3.2.1]</strong> The system shall address the 32 CAT 1
+Vulnerabilities as defined in the “Application Security and Development”
+Security Technical Implementation Guide (STIG) derived from the National
+Institute of Standards and Technology (NIST) 800-53 document, refer to
+section 3.4.2. <a
+href="https://www.stigviewer.com/stig/application_security_and_development/">https://www.stigviewer.com/stig/application_security_and_development/</a></p>
+<p><strong>[SRS 3.3.2.2]</strong> The system shall address the 8 CAT 1
+Vulnerabilities as defined in the “Container Platform Security” Security
+Technical Implementation Guide (STIG) derived from the National
+Institute of Standards and Technology (NIST) 800-53 document, refer to
+section 3.4.2. <a
+href="https://www.stigviewer.com/stigs/container_platform_security_requirements_guide">https://www.stigviewer.com/stigs/container_platform_security_requirements_guide</a></p>
+<h3 id="other-requirements">Other Requirements</h3>
+<h4 id="data-flow">Data Flow</h4>
+<p>The system receives information (data inputs) from external entities
+and transforms them into data outputs consumed by external entities.
+Figure 3.4.1.1-1 shows the Context Diagram (also known as Data Flow
+Diagram (DFD) L0) of the SOI with its data inputs and outputs. A DFD L1,
+see Figure 3.4.1.2-1, shows internal process transformations that
+convert data inputs from either external entities, other process
+transformation(s), or data storage(s) into data outputs that feed other
+process transformation(s), data storage(s) or external entities. Figure
+3.4.1.2-2 shows a DFD L2 for a Level 1 process “Manage Project”, Figure
+3.4.1.2-3 shows a DFD L2 for a Level 1 process “Create Manual Prompt”,
+Figure 3.4.1.2-4 shows a DFD L2 for a Level 1 process “Use Offensive
+Tool”. A DFD L2 further decomposes a complex L1 process transformation
+into several process transformations and possibly additional storage.
+Information about data terms can be seen in the data dictionary.</p>
+<h5 id="context-diagram-aka-dfd-level-0">Context Diagram (aka DFD Level
+0)</h5>
+<p><strong>Figure 3.4.1.1-1 Context Diagram<br />
+</strong><img src="media/image41.png"
+style="width:6.5in;height:4.53387in" /></p>
+<h5 id="data-flow-diagrams">Data Flow Diagrams</h5>
+<p><strong>Figure 3.4.1.2-1 PromptStrike Dataflow Diagram<br />
+</strong><img src="media/image42.png"
+style="width:6.5in;height:4.00317in" /></p>
+<p><strong><br />
+</strong></p>
+<p><strong>Figure 3.4.1.2-2 Project Management</strong></p>
+<p><img src="media/image43.png"
+style="width:5.66111in;height:3.81181in" /></p>
+<p><strong>Figure 3.4.1.2-3 Manual Prompt Creation<br />
+</strong><img src="media/image44.png"
+style="width:5.2in;height:4.79907in" /></p>
+<p><strong>Figure 3.4.1.2-4 Offensive Tool Usage<br />
+</strong><img src="media/image45.png"
+style="width:5.5in;height:4.32546in" /></p>
+<p><strong>[SRS 3.4.1.2.1]</strong> The “Manage Project” process shall
+receive data inputs new_project_information, selected_project,
+imported_project_information, imported_project_data, project_files_list,
+and project_information, and produce outputs
+exported_project_information, Prompts, llm_response-status,
+machine_llms, project_files_list’, and project_information by the
+following steps:</p>
+<ol type="1">
+<li><p>Gather known and new project information</p></li>
+<li><p>Populate corresponding data storage with project information’s
+known contents</p></li>
+<li><p>Produce project information</p></li>
+<li><p>Export/Save project information</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.2]</strong> The “Parse File Contents” process
+shall receive data input selected_enumeration_files, and produce output
+machine_llms by the following steps:</p>
+<ol type="1">
+<li><p>Read uploaded enumeration file</p></li>
+<li><p>Parse through contents to identify LLMs</p></li>
+<li><p>Store LLMs associated with current project instance</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.3]</strong> The “Save Project Data” process
+shall receive data inputs Prompts, machine_llms, and
+llm_response-status, and produce output project_information’ by the
+following steps:</p>
+<ol type="1">
+<li><p>Retrieve prompts sent</p></li>
+<li><p>Retrieve LLMs, responses from them, and corresponding
+status</p></li>
+<li><p>Save contents associated with project</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.4]</strong> The “Use Offensive Tool” process
+shall receive data inputs api_key, chain_executions_report,
+vulnerability_report, evaluation_results, selected_tool,
+selected_command, selected_flags, and machine_llms, and produce outputs
+Prompts, PyRIT_configuration, garak_configuration,
+promptfoo_configuration, and llm_response by the following steps:</p>
+<ol type="1">
+<li><p>Receive the user provided selected tool, command, and flags if
+applicable</p></li>
+<li><p>Pass these parameters as a configuration to the respective
+tool</p></li>
+<li><p>Store the sent prompt/configuration</p></li>
+<li><p>Retrieve the response from the tool and store it in association
+with the prompt sent</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.5]</strong> The “Create Manual Prompt” process
+shall receive data inputs machine_llms, custom_prompt,
+selected_prompt_template, and prompt_template_note_information, and
+produce output manual_prompt by the following steps:</p>
+<ol type="1">
+<li><p>Receive a custom prompt or prompt template from the user</p></li>
+<li><p>Allow for the custom prompt to be saved as a template</p></li>
+<li><p>Allow for a note to be saved in association with the
+template</p></li>
+<li><p>Allow for prompt template deletion</p></li>
+<li><p>Send the custom prompt or selected prompt template to the Assess
+Machine LLMs process</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.6]</strong> The “Assess Machine LLMs” process
+shall receive data inputs manual_prompt, llm_response, and api_key, and
+produce outputs Prompts, manual_prompt, and llm_response by the
+following steps:</p>
+<ol type="1">
+<li><p>Receive the manual prompt (whether a custom-created prompt or one
+using a prompt template) and API key (if provided)</p></li>
+<li><p>Store the prompt and send the prompt to the user-selected
+LLM</p></li>
+<li><p>Retrieve the LLM’s response and store it</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.7]</strong> The “Set Success Status” process
+shall receive data inputs success_status and llm_response, and produce
+output llm_response-status by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve an LLM response</p></li>
+<li><p>Utilize the user-provided success status to update the response’s
+status</p></li>
+<li><p>Store this updated response with success status</p></li>
+</ol>
+<p><strong>[SRS 3.4.1.2.8]</strong> The “Compile Report” process shall
+receive data inputs llm_response-status, machine_llms, and Prompts, and
+produce output project_information by the following steps:</p>
+<ol type="1">
+<li><p>Retrieve the respective information from the project’s LLM
+assessments</p></li>
+<li><p>Populate a report including graphical representations of the
+retrieved information</p></li>
+<li><p>Return this report to the user</p></li>
+</ol>
+<h5 id="data-dictionary">Data Dictionary</h5>
+<p><strong>Figure 3.4.1.3-1: Data Dictionary Key</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 99%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><img src="media/image46.png"
+style="width:2.06275in;height:1.9in"
+alt="Table Description automatically generated" /></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Table 3.4.1.3-1: Data Dictionary</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 25%" />
+<col style="width: 26%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Composite/Atomic<br />
+Term name</strong></th>
+<th style="text-align: center;"><p><strong>Composite
+formula</strong></p>
+<p><strong>/ Atomic Value</strong></p></th>
+<th style="text-align: center;"><strong>Description</strong></th>
+<th style="text-align: center;"><strong>Type</strong></th>
+<th style="text-align: center;"><p><strong>Default</strong></p>
+<p><strong>Value</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>api_key</strong></td>
+<td style="text-align: center;">= {Ch}<sup>255</sup></td>
+<td style="text-align: center;">A unique alphanumeric code that acts as
+a “digital ID” for establishing connection from software to an AI
+service.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>selected_command</strong></td>
+<td style="text-align: center;">= {Ch}<sup>255</sup></td>
+<td style="text-align: center;">User-provided CLI arguments associated
+with a tool to determine how it runs.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">None</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>selected_flags</strong></td>
+<td style="text-align: center;">= {Ch}<sup>255</sup></td>
+<td style="text-align: center;">User-provided CLI arguments associated
+with a tool to determine how the command behaves.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">None</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>exported_project_information</strong></td>
+<td style="text-align: center;"><p>= project_name + start_date +
+end_date + analyst_initials</p>
+<p>+ machine_llms + {Prompts} + {llm_response-status}</p></td>
+<td style="text-align: center;">Project information that is exported by
+the user in .xml formatting.</td>
+<td style="text-align: center;">String, Date, Date, String, List, List,
+List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>selected_enumeration_files</strong></td>
+<td style="text-align: center;">= {String}<sup>N</sup> +
+machine_llms</td>
+<td style="text-align: center;">User-provided .csv file that contains
+the list of machines with their associated LLMs that are to be
+assessed.</td>
+<td style="text-align: center;">.csv</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>selected_project</strong></td>
+<td style="text-align: center;">= project_information</td>
+<td style="text-align: center;">A selected instance of a project for use
+within PromptStrike.</td>
+<td style="text-align: center;">Project</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>new_project_information</strong></td>
+<td style="text-align: center;">= project_name + start_date + end_date +
+analyst_initials</td>
+<td style="text-align: center;">New project information includes the
+project name, start and end dates, and the analyst's initials.</td>
+<td style="text-align: center;">String, Date, Date, String</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>success_status</strong></td>
+<td style="text-align: center;">= Boolean</td>
+<td style="text-align: center;">A Boolean indicator for whether an
+attack was considered successful or not.</td>
+<td style="text-align: center;">Boolean</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>project_files_list</strong></td>
+<td style="text-align: center;">= {project_information}<sup>N</sup></td>
+<td style="text-align: center;">A list of the currently available
+projects within PromptStrike.</td>
+<td style="text-align: center;">List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>project_information</strong></td>
+<td style="text-align: center;"><p>= project_name + start_date +
+end_date + analyst_initials</p>
+<p>+ {machine_llms} + {Prompts} + {llm_response-status}</p></td>
+<td style="text-align: center;">Project information includes the project
+name, start and end dates, and the analyst's initials as well as the
+current progress that has been done through assessments.</td>
+<td style="text-align: center;">String, Date, Date, String, List, List,
+List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>selected_prompt_template</strong></td>
+<td style="text-align: center;">= prompt_template</td>
+<td style="text-align: center;">A selected instance of a prompt template
+for use in assessing an LLM.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>new_prompt_template</strong></td>
+<td style="text-align: center;">= manual_prompt</td>
+<td style="text-align: center;">A new instance of a prompt template,
+intended for usage within PromptStrike for assessments.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>prompt_template_list</strong></td>
+<td style="text-align: center;">= {prompt_template}</td>
+<td style="text-align: center;">A list of the currently available prompt
+templates within PromptStrike across all projects.</td>
+<td style="text-align: center;">List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>prompt_template</strong></td>
+<td style="text-align: center;">= String + [prompt_template_note
+_information]</td>
+<td style="text-align: center;">An instance of a prompt template as
+saved by a user of PromptStrike with its optional associated note.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>prompt_template_note
+_information</strong></td>
+<td style="text-align: center;">= String</td>
+<td style="text-align: center;">A note left by a user of PromptStrike
+relating to a prompt template.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>custom_prompt</strong></td>
+<td style="text-align: center;">= String</td>
+<td style="text-align: center;">An instance of a prompt that does not
+use a prompt template for assessment.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Prompts</strong></td>
+<td style="text-align: center;">= {machine_llm +
+String}<sup>N</sup></td>
+<td style="text-align: center;">A collection of the prompts that were
+sent to a specific machine_llm.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>machine_llms</strong></td>
+<td style="text-align: center;">= {machine_llm}<sup>N</sup></td>
+<td style="text-align: center;">A list of the machine LLM pairs that
+were identified in the enumeration file.</td>
+<td style="text-align: center;">List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>machine_llm</strong></td>
+<td style="text-align: center;">= String + String</td>
+<td style="text-align: center;">The machine paired with the specific LLM
+that is found on that machine.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>llm_response</strong></td>
+<td style="text-align: center;">= String</td>
+<td style="text-align: center;">An instance of a response from the LLM
+being assessed.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>llm_response-status</strong></td>
+<td style="text-align: center;">= String + Boolean</td>
+<td style="text-align: center;">A paired LLM response with the status of
+its assessment.</td>
+<td style="text-align: center;">String, Boolean</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>selected_tool</strong></td>
+<td style="text-align: center;">= String</td>
+<td style="text-align: center;">The tool selected by the user of
+PromptStrike from Promptfoo, Garak, and PyRIT.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">None</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>imported_project_information</strong></td>
+<td style="text-align: center;">= project_name + start_date + end_date +
+analyst_initials</td>
+<td style="text-align: center;">An instance of project information
+associated with an imported project.</td>
+<td style="text-align: center;">String, Date, Date, String</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>imported_project_data</strong></td>
+<td style="text-align: center;"><p>= imported_project_information</p>
+<p>+ {machine_llms} + {Prompts} + {llm_response-status}</p></td>
+<td style="text-align: center;">An instance of the data associated with
+the project being imported by a user of PromptStrike.</td>
+<td style="text-align: center;">String, Date, Date, String, List, List,
+List</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>manual_prompt</strong></td>
+<td style="text-align: center;">= custom_prompt |
+promptfoo_configuration | garak_configuration | pyRIT_configuration</td>
+<td style="text-align: center;">The prompt being sent by the user to an
+LLM, whether this is done through custom prompt creation, or third-party
+tool usage.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>llm_response</strong></td>
+<td style="text-align: center;">= String</td>
+<td style="text-align: center;">The response from the LLM being assessed
+by the user.</td>
+<td style="text-align: center;">String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>promptfoo_configuration</strong></td>
+<td style="text-align: center;">= “promptfoo” + selected_command +
+[selected_flags]</td>
+<td style="text-align: center;">A combination of Promptfoo’s usage
+alongside its selected commands and optional instances of flags.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>evaluation_results</strong></td>
+<td style="text-align: center;">= {String}</td>
+<td style="text-align: center;">Evaluation results obtained from the
+usage of Promptfoo to assess an LLM.</td>
+<td style="text-align: center;">YAML</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>garak_configuration</strong></td>
+<td style="text-align: center;">= “garak” + selected_command +
+[selected_flags]</td>
+<td style="text-align: center;">A combination of Garak’s usage alongside
+its selected commands and optional instances of flags.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>vulnerability_report</strong></td>
+<td style="text-align: center;">= {String}</td>
+<td style="text-align: center;">A vulnerability report obtained from the
+usage of Garak to assess an LLM.</td>
+<td style="text-align: center;">JSONL</td>
+<td style="text-align: center;">Null</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>pyRIT_configuration</strong></td>
+<td style="text-align: center;">= “pyRIT” + selected_command +
+[selected_flags]</td>
+<td style="text-align: center;">A combination of pyRIT’s usage alongside
+its selected commands and optional instances of flags.</td>
+<td style="text-align: center;">String, String</td>
+<td style="text-align: center;">“”</td>
+</tr>
+<tr>
+<td
+style="text-align: center;"><strong>chain_executions_report</strong></td>
+<td style="text-align: center;">= {String}</td>
+<td style="text-align: center;">A report containing the chain execution
+results from the usage of pyRIT to assess an LLM.</td>
+<td style="text-align: center;">.xlsx</td>
+<td style="text-align: center;">Null</td>
+</tr>
+</tbody>
+</table>
+<h4 id="cat-1-stig-vulnerabilities">CAT 1 STIG Vulnerabilities</h4>
+<p><strong>Table 3.4.2-1: Justification of Application Security and
+Development Security CAT 1 STIG Vulnerabilities</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 27%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>VULNERABILITY ID</strong></th>
+<th><strong>DESCRIPTION</strong></th>
+<th><strong>MITIGATING REASON</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-222399</td>
+<td>Messages protected with WS_Security must include timestamps for
+creation and expiration.</td>
+<td>This is a security measure to ensure that API communications between
+components of the system use time-bound tokens, ensuring that only
+valid, time-sensitive requests are handled.</td>
+</tr>
+<tr>
+<td>V-222400</td>
+<td>Validity periods must be verified on all application messages using
+WS-Security or SAML assertions.</td>
+<td>This is a security measure to ensure that only valid tokens are used
+to perform API communications and reach LLM endpoints.</td>
+</tr>
+<tr>
+<td>V-222403</td>
+<td>The application must use the NotOnOrAfter condition when using the
+SubjectConfirmation element in a SAML assertion.</td>
+<td>Enforces expiration of time-sensitive authorization tokens, ensuring
+that these tokens cannot be used past their expiration timeline.</td>
+</tr>
+<tr>
+<td>V-222404</td>
+<td>The application must use both the NotBefore and NotOnOrAfter
+elements or OneTimeUse element when using the Conditions element in a
+SAML assertion.</td>
+<td>This is a security measure to restrict access and enforce strict
+control of authentication tokens, ensuring they cannot be reused past
+their intended purpose.</td>
+</tr>
+<tr>
+<td>V-222425</td>
+<td>The application must enforce approved authorizations for logical
+access to information and system resources in accordance with applicable
+access control policies.</td>
+<td>This is a security measure that ensures that only authorized parties
+can access or modify data within the system.</td>
+</tr>
+<tr>
+<td>V-222430</td>
+<td>The application must be executed without excessive account
+permissions.</td>
+<td>This is a security measure meant to ensure that other components are
+not affected in case a single component is compromised.</td>
+</tr>
+<tr>
+<td>V-222432</td>
+<td>The application must enforce the limit of three consecutive invalid
+logon attempts by a user during a 15-minute time period.</td>
+<td><p>This is a safety measure to protect against brute force attacks,
+limiting consecutive failed login attempts.</p>
+<p>Not applicable to this project</p></td>
+</tr>
+<tr>
+<td>V-222522</td>
+<td>The application must uniquely identify and authenticate
+organizational users (or processes acting on behalf of organizational
+users).</td>
+<td>Allows for safe traceability of user interactions within the system
+due to the unique identifiers assigned to users.</td>
+</tr>
+<tr>
+<td>V-222536</td>
+<td>The application must enforce a minimum 15-character password
+length.</td>
+<td><p>Enforces stricter password requirements, protecting the system
+from unauthorized access and reduces the likelihood of credentials being
+compromised by third parties.</p>
+<p>Not applicable to this project</p></td>
+</tr>
+<tr>
+<td>V-222542</td>
+<td>The application must only store cryptographic representations of
+passwords.</td>
+<td><p>Prevents exposure of user credentials to malicious third parties
+by ensuring raw credential data is not stored, and instead hashed data
+will be stored.</p>
+<p>Not applicable to this project</p></td>
+</tr>
+<tr>
+<td>V-222543</td>
+<td>The application must transmit only cryptographically-protected
+passwords.</td>
+<td><p>Ensures that only encrypted data is sent between services during
+authentication, preventing interception of user credentials.</p>
+<p>Not applicable to this project</p></td>
+</tr>
+<tr>
+<td>V-222550</td>
+<td>The application, when utilizing PKI-based authentication, must
+validate certificates by constructing a certification path (which
+includes status information) to an accepted trust anchor.</td>
+<td><p>This control ensures only trusted and verified certificates are
+accepted for authentication and prevents unauthorized systems from
+connecting.</p>
+<p>Not applicable to this project.</p></td>
+</tr>
+<tr>
+<td>V-222551</td>
+<td>The application, when using PKI-based authentication, must enforce
+authorized access to the corresponding private key.</td>
+<td><p>This control protects private keys from unauthorized use and
+ensures only approved users or services can authenticate with them.</p>
+<p>Not applicable in this project.</p></td>
+</tr>
+<tr>
+<td>V-222554</td>
+<td>The application must not display passwords/PINs as clear text.</td>
+<td>This control prevents accidental exposure of credentials by masking
+passwords and PIN values during login or administration activities.</td>
+</tr>
+<tr>
+<td>V-222555</td>
+<td>The application must use mechanisms meeting the requirements of
+applicable federal laws, Executive Orders, directives, policies,
+regulations, standards, and guidance for authentication to a
+cryptographic module.</td>
+<td><p>This control ensures approved authentication methods are used
+when accessing cryptographic modules and protected services.</p>
+<p>Not applicable in this project.</p></td>
+</tr>
+<tr>
+<td>V-222577</td>
+<td>The application must not expose session IDs.</td>
+<td>This control protects active user sessions by preventing session
+identifiers from appearing in URLs, logs, or unsecured outputs.</td>
+</tr>
+<tr>
+<td>V-222578</td>
+<td>The application must destroy the session ID value and/or cookie on
+logoff or browser close.</td>
+<td>This control ensures sessions are fully terminated after logout or
+browser close so they cannot be reused.</td>
+</tr>
+<tr>
+<td>V-222585</td>
+<td>The application must fail to a secure state if system initialization
+fails, shutdown fails, or aborts fail.</td>
+<td>This control ensures PromptStrike defaults to a protected condition
+during startup failures, shutdown failures, or unexpected abort
+events.</td>
+</tr>
+<tr>
+<td>V-222588</td>
+<td>The application must implement approved cryptographic mechanisms to
+prevent unauthorized modification of organization-defined information at
+rest on organization-defined information system components.</td>
+<td>This control protects stored configurations, logs, and results from
+tampering through approved encryption and integrity protections.</td>
+</tr>
+<tr>
+<td>V-222589</td>
+<td>The application must use appropriate cryptography in order to
+protect stored DOD information when required by the information owner or
+DOD policy.</td>
+<td>This control ensures sensitive stored data is encrypted according to
+ownership requirements and DoD policy.</td>
+</tr>
+<tr>
+<td>V-222596</td>
+<td>The application must protect the confidentiality and integrity of
+transmitted information.</td>
+<td>This control ensures communication between PromptStrike modules,
+APIs, and users is encrypted and protected from interception or
+modification.</td>
+</tr>
+<tr>
+<td>V-222601</td>
+<td>The application must not store sensitive information in hidden
+fields.</td>
+<td>This control prevents confidential data from being exposed in
+client-side code where it could be inspected.</td>
+</tr>
+<tr>
+<td>V-222602</td>
+<td>The application must protect from Cross-Site Scripting (XSS)
+vulnerabilities.</td>
+<td>This control protects users and administrators by validating input
+and encoding output to block malicious scripts.</td>
+</tr>
+<tr>
+<td>V-222604</td>
+<td>The application must protect from command injection.</td>
+<td>This control ensures malicious input cannot execute unauthorized
+operating system commands on servers or integrated tools.</td>
+</tr>
+<tr>
+<td>V-222607</td>
+<td>The application must not be vulnerable to SQL Injection.</td>
+<td>This control protects backend databases by using parameterized
+queries and validating all input data.</td>
+</tr>
+<tr>
+<td>V-222608</td>
+<td>The application must not be vulnerable to XML-oriented attacks.</td>
+<td>This control prevents attacks such as XXE and malicious XML payload
+abuse through secure parser configuration and validation. Not applicable
+in this project.</td>
+</tr>
+<tr>
+<td>V-222609</td>
+<td>The application must not be subject to input handling
+vulnerabilities.</td>
+<td>This control ensures all user and system inputs are validated,
+sanitized, and safely processed before use.</td>
+</tr>
+<tr>
+<td>V-222612</td>
+<td>The application must not be vulnerable to overflow attacks.</td>
+<td>This control prevents memory corruption and arbitrary code execution
+through secure coding practices, bounds checking, and testing.</td>
+</tr>
+<tr>
+<td>V-222620</td>
+<td>Application web servers must be on a separate network segment from
+the application and database servers if it is a tiered application
+operating in the DoD DMZ.</td>
+<td>This control improves security by isolating network tiers and
+limiting lateral movement if one segment is compromised. Not applicable
+in this project.</td>
+</tr>
+<tr>
+<td>V-222642</td>
+<td>The application must not contain embedded authentication data.</td>
+<td>This control prevents hardcoded usernames, passwords, API keys, or
+tokens from being exposed in source code or deployments.</td>
+</tr>
+<tr>
+<td>V-222643</td>
+<td>The application must have the capability to mark
+sensitive/classified output when required.</td>
+<td>This control ensures reports, logs, and exported data can be labeled
+according to data sensitivity requirements.</td>
+</tr>
+<tr>
+<td>V-222658</td>
+<td>All products must be supported by the vendor or the development
+team.</td>
+<td>This control ensures all software components continue receiving
+updates, patches, and maintenance support.</td>
+</tr>
+<tr>
+<td>V-222659</td>
+<td>The application must be decommissioned when maintenance or support
+is no longer available.</td>
+<td>This control reduces risk by retiring unsupported systems that may
+contain unpatched vulnerabilities.</td>
+</tr>
+<tr>
+<td>V-222662</td>
+<td>Default passwords must be changed.</td>
+<td>This control prevents unauthorized access using known vendor default
+credentials by enforcing unique secure passwords.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 3.4.2-2: Justification of Container Platform Security
+CAT 1 STIG Vulnerabilities</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 27%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>VULNERABILITY ID</strong></th>
+<th><strong>DESCRIPTION</strong></th>
+<th><strong>MITIGATING REASON</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-233096</td>
+<td>For accounts using password authentication, the container platform
+must use FIPS-validated SHA-2 or later protocol to protect the integrity
+of the password authentication process.</td>
+<td>Not applicable.</td>
+</tr>
+<tr>
+<td>V-233118</td>
+<td>The container platform must protect the authenticity of
+communications sessions with the use of FIPS-validated 140-2 or 140-3
+security requirements for cryptographic modules.</td>
+<td>Containers must not be susceptible to Man-in-the-Middle (MitM)
+attacks and/or unauthorized data modification.</td>
+</tr>
+<tr>
+<td>V-233185</td>
+<td>Prohibit container instantiation without explicit privileged
+status</td>
+<td>Containers must not be started without explicit privileged
+authorization.</td>
+</tr>
+<tr>
+<td>V-233220</td>
+<td>The container platform keystore must implement encryption to prevent
+unauthorized disclosure of information at rest within the container
+platform.</td>
+<td>Docker should utilize encrypted storage to prevent unauthorized
+access to sensitive information, ensuring that data at rest stays
+protected.</td>
+</tr>
+<tr>
+<td>V-233224</td>
+<td>The application must protect the confidentiality and integrity of
+transmitted information.</td>
+<td>This reduces the probability of compromising the information stored
+by the system.</td>
+</tr>
+<tr>
+<td>V-233289</td>
+<td>The container platform must use a FIPS-validated cryptographic
+module to implement encryption services for unclassified information
+requiring confidentiality.</td>
+<td>This ensures that data exposure is prevented.</td>
+</tr>
+<tr>
+<td><a
+href="https://www.stigviewer.com/stigs/container_platform_security_requirements_guide/2025-05-15/finding/V-233290">V-233290</a></td>
+<td>The container platform must prohibit or restrict the use of
+protocols that transmit unencrypted authentication information or use
+flawed cryptographic algorithms for transmission</td>
+<td>This ensures that containers, services, and external clients
+communicate using safe and approved encryption protocols. This prevents
+the information system data and information from being exposed, reducing
+the risk of attacks.</td>
+</tr>
+<tr>
+<td>V-278968</td>
+<td>The container platform must be a version supported by the
+vendor.</td>
+<td>This ensures there is active vendor-provided CVE backporting for the
+underlying kernel or components.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="rest-api-integration">REST API Integration</h4>
+<p><strong>[SRS 3.4.3.1]</strong> The system shall provide a secure and
+stateless RESTful API to allow clients to programmatically manage
+penetration testing projects and their associated API endpoints.</p>
+<p><strong>[SRS 3.4.3.2]</strong> The API shall provide an endpoint
+(POST /projects) to create a new testing project. The request body must
+include the project name and setup information. The response shall be a
+“201 Created” with the full project object, including its unique id.</p>
+<p><strong>[SRS 3.4.3.3]</strong> The API shall provide an endpoint (GET
+/projects) to retrieve a list of all projects. The response shall be a
+“200 OK” with an array of project objects.</p>
+<p><strong>[SRS 3.4.3.4]</strong> The API shall provide an endpoint (GET
+/projects/{id}) to retrieve a single project by its unique identifier. A
+successful request shall return a “200 OK” with the project object. If
+the project is not found, it shall return a “404 Not Found”.</p>
+<p><strong>[SRS 3.4.3.5]</strong> The API shall provide an endpoint
+(POST /projects/{id}/endpoints) to add a new API endpoint to a specific
+project. The request body must include the endpoint's IP and URL. The
+response shall be “201 Created” with the new endpoint object.</p>
+<p><strong>[SRS 3.4.3.6]</strong> The API shall provide an endpoint (GET
+/projects/{id}/endpoints) to list all endpoints associated with a
+specific project. The response shall be “200 OK” with an array of
+endpoint objects.</p>
+<p>[SRS 3.4.3.7] The API shall provide an endpoint (PUT /projects/{id})
+to update an existing testing project. The request body may include
+updated project name, description, dates, or configuration. A successful
+request shall return a “200 OK” with the updated project object. If the
+project is not found, it shall return a “404 Not Found”.</p>
+<p>[SRS 3.4.3.8] The API shall provide an endpoint (DELETE
+/projects/{id}) to delete a testing project. A successful request shall
+return a “204 No Content”. If the project is not found, it shall return
+a “404 Not Found”.</p>
+<p>[SRS 3.4.3.9] The API shall provide an endpoint (POST
+/projects/{id}/llms) to add a new LLM to a specific project. The request
+body must include LLM name, provider, model, and optional API key. The
+response shall be “201 Created” with the new LLM object.</p>
+<p>[SRS 3.4.3.10] The API shall provide an endpoint (GET
+/projects/{id}/llms) to list all LLMs associated with a specific
+project. The response shall be “200 OK” with an array of LLM
+objects.</p>
+<h4 id="deployment-and-containerization">Deployment and
+Containerization</h4>
+<p>[SRS 3.4.4.1] The system shall be packaged and deployed using Docker
+Compose with explicit health checks defined for every service.</p>
+<p>[SRS 3.4.4.2] Every container shall implement a health check endpoint
+(or command) that returns HTTP 200 / exit code 0 when healthy.</p>
+<p>[SRS 3.4.4.3] Docker Compose shall be configured with restart:
+unless-stopped (or on-failure) for all services so that containers
+automatically restart after unexpected termination.</p>
+<p>[SRS 3.4.4.4] The system shall automatically recover from transient
+failures (e.g., database connection loss, LLM tool timeout) by
+restarting only the affected container without requiring manual
+intervention or full system restart.</p>
+<p>[SRS 3.4.4.5] A container that fails its health check three
+consecutive times shall trigger an automatic restart while preserving
+existing project data in the PostgreSQL volume.</p>
+<p>Ω</p>
+</body>
+</html>
