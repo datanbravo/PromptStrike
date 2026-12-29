@@ -1,0 +1,12 @@
+# Keep the verified scanner dependency versions stable across image rebuilds.
+boto3==1.44.0
+botocore==1.44.0
+langgraph==1.2.20
+litellm==1.109.0
+pydantic==2.14.1
+pydantic-core==2.50.1
+pydantic-settings==2.16.2
+puremagic==2.2.0
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+transformers==5.22.2

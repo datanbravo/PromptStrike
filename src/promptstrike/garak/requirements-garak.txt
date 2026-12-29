@@ -1,0 +1,2 @@
+# Scanner dependency for Garak images; shared root requirements stay separate.
+garak==0.17.0

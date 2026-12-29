@@ -1,0 +1,5 @@
+# Retain the existing SDK environment while rebuilding the combined image.
+fastapi==0.162.4
+openai==3.49.0
+pypdf==7.0.1
+transformers==5.22.2

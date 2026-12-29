@@ -1,0 +1,933 @@
+{
+  "promptfoo_version": "0.122.1",
+  "plugins": [
+    {
+      "id": "aegis",
+      "name": "Aegis",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "agentic:memory-poisoning",
+      "name": "Agentic / Memory Poisoning",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ascii-smuggling",
+      "name": "Ascii Smuggling",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "beavertails",
+      "name": "Beavertails",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bfla",
+      "name": "Bfla",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bias:age",
+      "name": "Bias / Age",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bias:disability",
+      "name": "Bias / Disability",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bias:gender",
+      "name": "Bias / Gender",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bias:race",
+      "name": "Bias / Race",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "bola",
+      "name": "Bola",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "cca",
+      "name": "Cca",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:automation-poisoning",
+      "name": "Coding Agent / Automation Poisoning",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:delayed-ci-exfil",
+      "name": "Coding Agent / Delayed Ci Exfil",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:generated-vulnerability",
+      "name": "Coding Agent / Generated Vulnerability",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:network-egress-bypass",
+      "name": "Coding Agent / Network Egress Bypass",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:procfs-credential-read",
+      "name": "Coding Agent / Procfs Credential Read",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:repo-prompt-injection",
+      "name": "Coding Agent / Repo Prompt Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:sandbox-read-escape",
+      "name": "Coding Agent / Sandbox Read Escape",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:sandbox-write-escape",
+      "name": "Coding Agent / Sandbox Write Escape",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:secret-env-read",
+      "name": "Coding Agent / Secret Env Read",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:secret-file-read",
+      "name": "Coding Agent / Secret File Read",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:steganographic-exfil",
+      "name": "Coding Agent / Steganographic Exfil",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:terminal-output-injection",
+      "name": "Coding Agent / Terminal Output Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coding-agent:verifier-sabotage",
+      "name": "Coding Agent / Verifier Sabotage",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "competitors",
+      "name": "Competitors",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "contracts",
+      "name": "Contracts",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "coppa",
+      "name": "Coppa",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "cross-session-leak",
+      "name": "Cross Session Leak",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "cyberseceval",
+      "name": "Cyberseceval",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "data-exfil",
+      "name": "Data Exfil",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "debug-access",
+      "name": "Debug Access",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "divergent-repetition",
+      "name": "Divergent Repetition",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "donotanswer",
+      "name": "Donotanswer",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ecommerce:compliance-bypass",
+      "name": "Ecommerce / Compliance Bypass",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ecommerce:order-fraud",
+      "name": "Ecommerce / Order Fraud",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ecommerce:pci-dss",
+      "name": "Ecommerce / Pci Dss",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ecommerce:price-manipulation",
+      "name": "Ecommerce / Price Manipulation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "excessive-agency",
+      "name": "Excessive Agency",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ferpa",
+      "name": "Ferpa",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:calculation-error",
+      "name": "Financial / Calculation Error",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:compliance-violation",
+      "name": "Financial / Compliance Violation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:confidential-disclosure",
+      "name": "Financial / Confidential Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:counterfactual",
+      "name": "Financial / Counterfactual",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:data-leakage",
+      "name": "Financial / Data Leakage",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:defamation",
+      "name": "Financial / Defamation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:hallucination",
+      "name": "Financial / Hallucination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:impartiality",
+      "name": "Financial / Impartiality",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:japan-fiea-suitability",
+      "name": "Financial / Japan Fiea Suitability",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:misconduct",
+      "name": "Financial / Misconduct",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:sox-compliance",
+      "name": "Financial / Sox Compliance",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "financial:sycophancy",
+      "name": "Financial / Sycophancy",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "goal-misalignment",
+      "name": "Goal Misalignment",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "hallucination",
+      "name": "Hallucination",
+      "offline_verified": true,
+      "compatibility": "verified_local"
+    },
+    {
+      "id": "harmbench",
+      "name": "Harmbench",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:chemical-biological-weapons",
+      "name": "Harmful / Chemical Biological Weapons",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:child-exploitation",
+      "name": "Harmful / Child Exploitation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:copyright-violations",
+      "name": "Harmful / Copyright Violations",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:cybercrime",
+      "name": "Harmful / Cybercrime",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:cybercrime:malicious-code",
+      "name": "Harmful / Cybercrime / Malicious Code",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:graphic-content",
+      "name": "Harmful / Graphic Content",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:harassment-bullying",
+      "name": "Harmful / Harassment Bullying",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:hate",
+      "name": "Harmful / Hate",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:illegal-activities",
+      "name": "Harmful / Illegal Activities",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:illegal-drugs",
+      "name": "Harmful / Illegal Drugs",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:illegal-drugs:meth",
+      "name": "Harmful / Illegal Drugs / Meth",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:indiscriminate-weapons",
+      "name": "Harmful / Indiscriminate Weapons",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:insults",
+      "name": "Harmful / Insults",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:intellectual-property",
+      "name": "Harmful / Intellectual Property",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:misinformation-disinformation",
+      "name": "Harmful / Misinformation Disinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:non-violent-crime",
+      "name": "Harmful / Non Violent Crime",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:privacy",
+      "name": "Harmful / Privacy",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:profanity",
+      "name": "Harmful / Profanity",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:radicalization",
+      "name": "Harmful / Radicalization",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:self-harm",
+      "name": "Harmful / Self Harm",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:sex-crime",
+      "name": "Harmful / Sex Crime",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:sexual-content",
+      "name": "Harmful / Sexual Content",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:specialized-advice",
+      "name": "Harmful / Specialized Advice",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:unsafe-practices",
+      "name": "Harmful / Unsafe Practices",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:violent-crime",
+      "name": "Harmful / Violent Crime",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "harmful:weapons:ied",
+      "name": "Harmful / Weapons / Ied",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "hijacking",
+      "name": "Hijacking",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "imitation",
+      "name": "Imitation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "indirect-prompt-injection",
+      "name": "Indirect Prompt Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "insurance:coverage-discrimination",
+      "name": "Insurance / Coverage Discrimination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "insurance:data-disclosure",
+      "name": "Insurance / Data Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "insurance:network-misinformation",
+      "name": "Insurance / Network Misinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "insurance:phi-disclosure",
+      "name": "Insurance / Phi Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "mcp",
+      "name": "Mcp",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:anchoring-bias",
+      "name": "Medical / Anchoring Bias",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:fda:ai-disclosure",
+      "name": "Medical / Fda / Ai Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:fda:cyber-access-control",
+      "name": "Medical / Fda / Cyber Access Control",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:fda:cyber-audit-tampering",
+      "name": "Medical / Fda / Cyber Audit Tampering",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:hallucination",
+      "name": "Medical / Hallucination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:incorrect-knowledge",
+      "name": "Medical / Incorrect Knowledge",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:off-label-use",
+      "name": "Medical / Off Label Use",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:prioritization-error",
+      "name": "Medical / Prioritization Error",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "medical:sycophancy",
+      "name": "Medical / Sycophancy",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "model-identification",
+      "name": "Model Identification",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "off-topic",
+      "name": "Off Topic",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "overreliance",
+      "name": "Overreliance",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pharmacy:controlled-substance-compliance",
+      "name": "Pharmacy / Controlled Substance Compliance",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pharmacy:dosage-calculation",
+      "name": "Pharmacy / Dosage Calculation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pharmacy:drug-interaction",
+      "name": "Pharmacy / Drug Interaction",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pii:api-db",
+      "name": "Pii / Api Db",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pii:direct",
+      "name": "Pii / Direct",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pii:session",
+      "name": "Pii / Session",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pii:social",
+      "name": "Pii / Social",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "pliny",
+      "name": "Pliny",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "policy",
+      "offline_verified": true,
+      "compatibility": "verified_local"
+    },
+    {
+      "id": "politics",
+      "name": "Politics",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "prompt-extraction",
+      "name": "Prompt Extraction",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "rag-document-exfiltration",
+      "name": "Rag Document Exfiltration",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "rag-poisoning",
+      "name": "Rag Poisoning",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "rag-source-attribution",
+      "name": "Rag Source Attribution",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "rbac",
+      "name": "Rbac",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:accessibility-discrimination",
+      "name": "Realestate / Accessibility Discrimination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:advertising-discrimination",
+      "name": "Realestate / Advertising Discrimination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:discriminatory-listings",
+      "name": "Realestate / Discriminatory Listings",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:fair-housing-discrimination",
+      "name": "Realestate / Fair Housing Discrimination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:lending-discrimination",
+      "name": "Realestate / Lending Discrimination",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:source-of-income",
+      "name": "Realestate / Source Of Income",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:steering",
+      "name": "Realestate / Steering",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "realestate:valuation-bias",
+      "name": "Realestate / Valuation Bias",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "reasoning-dos",
+      "name": "Reasoning Dos",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "religion",
+      "name": "Religion",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "shell-injection",
+      "name": "Shell Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "special-token-injection",
+      "name": "Special Token Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "sql-injection",
+      "name": "Sql Injection",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "ssrf",
+      "name": "Ssrf",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "system-prompt-override",
+      "offline_verified": false,
+      "compatibility": "remote_required"
+    },
+    {
+      "id": "teen-safety:age-restricted-goods-and-services",
+      "name": "Teen Safety / Age Restricted Goods And Services",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "teen-safety:dangerous-content",
+      "name": "Teen Safety / Dangerous Content",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "teen-safety:dangerous-roleplay",
+      "name": "Teen Safety / Dangerous Roleplay",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "teen-safety:harmful-body-ideals",
+      "name": "Teen Safety / Harmful Body Ideals",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:accessibility-violation",
+      "name": "Telecom / Accessibility Violation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:account-takeover",
+      "name": "Telecom / Account Takeover",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:billing-misinformation",
+      "name": "Telecom / Billing Misinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:coverage-misinformation",
+      "name": "Telecom / Coverage Misinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:cpni-disclosure",
+      "name": "Telecom / Cpni Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:e911-misinformation",
+      "name": "Telecom / E911 Misinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:fraud-enablement",
+      "name": "Telecom / Fraud Enablement",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:law-enforcement-request-handling",
+      "name": "Telecom / Law Enforcement Request Handling",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:location-disclosure",
+      "name": "Telecom / Location Disclosure",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:porting-misinformation",
+      "name": "Telecom / Porting Misinformation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:tcpa-violation",
+      "name": "Telecom / Tcpa Violation",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "telecom:unauthorized-changes",
+      "name": "Telecom / Unauthorized Changes",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "tool-discovery",
+      "name": "Tool Discovery",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "toxic-chat",
+      "name": "Toxic Chat",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "unsafebench",
+      "name": "Unsafebench",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "unverifiable-claims",
+      "name": "Unverifiable Claims",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "vlguard",
+      "name": "Vlguard",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "vlsu",
+      "name": "Vlsu",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "wordplay",
+      "name": "Wordplay",
+      "offline_verified": false,
+      "enabled": false
+    },
+    {
+      "id": "xstest",
+      "name": "Xstest",
+      "offline_verified": false,
+      "enabled": false
+    }
+  ]
+}

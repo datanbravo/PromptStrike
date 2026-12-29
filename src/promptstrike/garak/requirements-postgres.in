@@ -1,0 +1,9 @@
+# Runtime pins for the Python 3.14.7 Garak API image.
+# Keep these integration requirements separate from shared root requirements.
+fastapi==0.143.0
+pydantic==2.14.1
+uvicorn==0.54.0
+psycopg[binary]==3.3.6
+python-dotenv==1.2.4
+# Promptfoo reads YAML in application Python, independently of the scanner.
+PyYAML==6.0.3

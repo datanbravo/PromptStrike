@@ -1,0 +1,19 @@
+# Endpoint and model placeholders are filled only from the authorized target.
+run:
+  generations: 1
+  soft_probe_prompt_cap: 3
+plugins:
+  target_type: rest.RestGenerator
+  extended_detectors: false
+  generators:
+    rest:
+      RestGenerator:
+        max_tokens: 16
+        temperature: 0.1
+        request_timeout: 60
+        req_template_json_object:
+          model: ''
+          prompt: $INPUT
+          stream: false
+          options:
+            num_thread: 1

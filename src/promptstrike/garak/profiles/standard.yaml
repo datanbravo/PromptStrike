@@ -1,0 +1,5 @@
+# Repository-managed native Ollama profile; not the customer's original YAML.
+# Unspecified settings inherit the pinned Garak runtime's defaults.
+# The integration adds the shared fixed inference thread budget.
+plugins:
+  target_type: ollama
