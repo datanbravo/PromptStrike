@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptStrike PR Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ground: #f5f7f6;
+  --surface: #ffffff;
+  --ink: #18221f;
+  --muted: #5a6864;
+  --line: #d9e0dd;
+  --accent: #0e6b60;
+  --accent-soft: #e1f0ed;
+  --code-bg: #eaefed;
+  --code-ink: #1d2b27;
+  --warn: #9a5b0b;
+  --warn-soft: #fbf0de;
+  --ok: #1f7a3d;
+  --prompt: #8a9793;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111615;
+    --surface: #182120;
+    --ink: #e2e9e6;
+    --muted: #97a6a1;
+    --line: #2a3533;
+    --accent: #5ec4b4;
+    --accent-soft: #173330;
+    --code-bg: #0c1110;
+    --code-ink: #d6e2de;
+    --warn: #e8b264;
+    --warn-soft: #2e2415;
+    --ok: #6fd08f;
+    --prompt: #5f6f6a;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111615;
+  --surface: #182120;
+  --ink: #e2e9e6;
+  --muted: #97a6a1;
+  --line: #2a3533;
+  --accent: #5ec4b4;
+  --accent-soft: #173330;
+  --code-bg: #0c1110;
+  --code-ink: #d6e2de;
+  --warn: #e8b264;
+  --warn-soft: #2e2415;
+  --ok: #6fd08f;
+  --prompt: #5f6f6a;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-inline: 16px;
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 48px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--code-bg); color: var(--code-ink); padding: 1px 5px; border-radius: 4px; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+header { display: flex; flex-direction: column; gap: 14px; }
+header .lede { color: var(--muted); font-size: 1.1rem; }
+.repo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.repo strong { color: var(--ink); font-weight: 500; }
+
+.personalize {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 20px;
+}
+.personalize p { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+.field input {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ground);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.os-switch { display: flex; flex-direction: column; gap: 6px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.os-switch legend { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; padding: 0; margin-bottom: 6px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--ground); }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; text-align: center; padding: 8px 10px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.seg label + label span { border-left: 1px solid var(--line); }
+.seg input:checked + span { background: var(--accent); color: var(--surface); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+body:not(.os-win) .only-win { display: none; }
+body.os-win .only-mac { display: none; }
+.os-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+section { display: flex; flex-direction: column; gap: 20px; }
+.section-head { display: flex; flex-direction: column; gap: 8px; }
+.section-head p { color: var(--muted); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; }
+ol.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+ol.steps > li::before {
+  content: counter(step);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.step-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step-body p { color: var(--ink); }
+.note { color: var(--muted); font-size: 0.92rem; }
+
+.cmd {
+  position: relative;
+  background: var(--code-bg);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.cmd pre {
+  margin: 0;
+  padding: 12px 84px 12px 14px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--code-ink);
+}
+.cmd pre .c { color: var(--prompt); }
+.cmd pre .v { color: var(--accent); }
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: 500 0.75rem var(--body);
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.copy:hover { color: var(--ink); border-color: var(--muted); }
+.copy.done { color: var(--ok); border-color: var(--ok); }
+
+.output {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ok);
+  border-left: 3px solid var(--ok);
+  padding: 4px 0 4px 12px;
+  overflow-wrap: anywhere;
+}
+
+.callout {
+  background: var(--warn-soft);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.callout strong { color: var(--warn); }
+
+.rules { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.rules li { max-width: 65ch; }
+
+.trouble { display: flex; flex-direction: column; }
+.trouble details { border-top: 1px solid var(--line); }
+.trouble details:last-child { border-bottom: 1px solid var(--line); }
+.trouble summary {
+  cursor: pointer;
+  padding: 14px 4px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.trouble summary::-webkit-details-marker { display: none; }
+.trouble summary::before { content: "+"; font-family: var(--mono); color: var(--accent); width: 1ch; flex-shrink: 0; }
+.trouble details[open] summary::before { content: "−"; }
+.trouble summary code { font-weight: 400; }
+.trouble .answer { padding: 0 4px 18px 28px; display: flex; flex-direction: column; gap: 10px; }
+
+.cheat { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.cheat table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.cheat th, .cheat td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cheat tr:last-child td { border-bottom: 0; }
+.cheat th { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cheat td:last-child { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+@media (max-width: 480px) {
+  .wrap { padding-block: 32px 64px; gap: 44px; }
+  ol.steps > li { grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; }
+  ol.steps > li::before { width: 28px; height: 28px; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Standard operating procedure · CS 4311 Team Delta</span>
+  <h1>Making a pull request on PromptStrike</h1>
+  <p class="lede">Every change reaches <code>main</code> through a pull request (PR). Do the one-time setup once per computer. After that, follow the same nine steps for every change. Covers macOS and Windows.</p>
+  <div class="repo"><span>Repo</span><strong>UTEP-SW2/CS4311_PromptStrike_Delta_Fall2026</strong></div>
+</header>
+
+<div class="personalize" role="group" aria-label="Fill in your details">
+  <p>Pick your computer and fill in the fields, and the commands below update to match, so you can copy them as-is. Nothing you type leaves this page.</p>
+  <fieldset class="os-switch">
+    <legend>Your computer</legend>
+    <div class="seg">
+      <label><input type="radio" name="os" id="os-mac" value="mac" checked><span>macOS</span></label>
+      <label><input type="radio" name="os" id="os-win" value="win"><span>Windows</span></label>
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="f-branch">Branch name</label>
+    <input id="f-branch" type="text" placeholder="feature/login-page" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="field">
+    <label for="f-email">GitHub email</label>
+    <input id="f-email" type="text" placeholder="you@example.com" autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
+<section id="setup">
+  <div class="section-head">
+    <span class="eyebrow">Part A · once per computer</span>
+    <h2>One-time setup</h2>
+    <p>Before you start, make sure you've been added to the repo. If you can't open the repo link on GitHub, ask the repo admin to add you.</p>
+    <p class="only-mac">Run every command in the <strong>Terminal</strong> app (press ⌘ Space and type "Terminal").</p>
+    <p class="only-win">Run every command in <strong>PowerShell</strong> (press the Windows key and type "PowerShell"). Git Bash, which comes with Git, works too and takes the same commands as macOS.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="step-body">
+        <h3>Install Git and the GitHub CLI</h3>
+        <div class="only-mac">
+          <p>With <a href="https://brew.sh">Homebrew</a>:</p>
+        </div>
+        <div class="cmd only-mac"><pre>brew install git gh</pre></div>
+        <p class="only-win">With winget, which comes with Windows 10 and 11:</p>
+        <div class="cmd only-win"><pre>winget install --id Git.Git -e
+winget install --id GitHub.cli -e</pre></div>
+        <p class="note only-win">Close and reopen PowerShell afterwards so it can find <code>git</code> and <code>gh</code>. If winget isn't available, use the installers at <a href="https://git-scm.com/download/win">git-scm.com</a> and <a href="https://cli.github.com">cli.github.com</a>, and keep the default options.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Tell Git who you are</h3>
+        <p>Use an email from your GitHub account. If it doesn't match, your commits won't be linked to your profile.</p>
+        <div class="cmd"><pre>git config --global user.name "<span class="v">Your Name</span>"
+git config --global user.email "<span class="v" data-var="email">you@example.com</span>"</pre></div>
+        <p class="note">To keep your email private, use the <code>…@users.noreply.github.com</code> address shown at <a href="https://github.com/settings/emails">github.com/settings/emails</a>.</p>
+        <p class="only-win">On Windows, also run this so line endings don't show up as changes to every line of a file:</p>
+        <div class="cmd only-win"><pre>git config --global core.autocrlf true</pre></div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Log in to the GitHub CLI</h3>
+        <div class="cmd"><pre>gh auth login</pre></div>
+        <p class="note">Choose <strong>GitHub.com</strong>, then <strong>SSH</strong>, and log in with a web browser. PRs you open with <code>gh</code> will be authored by this account. To check which account is logged in, run <code>gh auth status</code>.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Add an SSH key to GitHub</h3>
+        <p>First, check whether you already have a key:</p>
+        <div class="cmd only-mac"><pre>ls ~/.ssh/*.pub</pre></div>
+        <div class="cmd only-win"><pre>dir "$HOME\.ssh\*.pub"</pre></div>
+        <p>If nothing is listed, create one. Press Enter to accept the default file location. Leaving the passphrase empty is simplest.</p>
+        <div class="cmd"><pre>ssh-keygen -t ed25519 -C "<span class="v" data-var="email">you@example.com</span>"</pre></div>
+        <p>Then upload the key and test the connection:</p>
+        <div class="cmd only-mac"><pre>gh ssh-key add ~/.ssh/id_ed25519.pub --title "My laptop"
+ssh -T git@github.com</pre></div>
+        <div class="cmd only-win"><pre>gh ssh-key add "$HOME\.ssh\id_ed25519.pub" --title "My laptop"
+ssh -T git@github.com</pre></div>
+        <p class="note">The first time you connect, SSH asks "Are you sure you want to continue connecting?" Type <code>yes</code> and press Enter. If it worked, you'll see:</p>
+        <div class="output">Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.</div>
+        <p class="note">The "no shell access" part is normal.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Clone the repo</h3>
+        <div class="cmd"><pre>git clone git@github.com:UTEP-SW2/CS4311_PromptStrike_Delta_Fall2026.git
+cd CS4311_PromptStrike_Delta_Fall2026</pre></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="workflow">
+  <div class="section-head">
+    <span class="eyebrow">Part B · every change</span>
+    <h2>From change to merged PR</h2>
+    <p>Run these from inside the repo folder.</p>
+  </div>
+
+  <div class="callout">
+    <strong>Never commit directly to <code>main</code>.</strong>
+    <p>Always create a branch first (step 2). If you already committed to <code>main</code> by mistake, see <a href="#oops-main">Troubleshooting</a>.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="step-body">
+        <h3>Get the latest <code>main</code></h3>
+        <div class="cmd"><pre>git switch main
+git pull</pre></div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Create a branch</h3>
+        <p>Name it after the change, for example <code>feature/login-page</code> or <code>fix/slide-colors</code>.</p>
+        <div class="cmd"><pre>git switch -c <span class="v" data-var="branch">feature/login-page</span></pre></div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Make your changes and review them</h3>
+        <div class="cmd"><pre>git status   <span class="c"># which files changed</span>
+git diff     <span class="c"># what changed in them</span></pre></div>
+        <p class="note">Keep each PR to one topic. Smaller PRs get reviewed faster.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Commit</h3>
+        <p>Stage the files you mean to include, then commit with a message that says what the change does.</p>
+        <div class="cmd"><pre>git add <span class="v">path/to/file1 path/to/file2</span>
+git commit -m "<span class="v">Add login page layout</span>"</pre></div>
+        <p class="note">You can make several commits on the same branch before you push.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Push the branch</h3>
+        <div class="cmd"><pre>git push -u origin <span class="v" data-var="branch">feature/login-page</span></pre></div>
+        <p class="note">You only need <code>-u origin …</code> the first time. After that, <code>git push</code> is enough.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Open the pull request</h3>
+        <div class="cmd"><pre>gh pr create --base main --fill</pre></div>
+        <p class="note"><code>--fill</code> uses your commit message as the PR title and description. Leave it off to type them in yourself. <code>gh</code> prints a link to the new PR. You can also open the PR on GitHub, which shows a "Compare &amp; pull request" button after you push.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Respond to review</h3>
+        <p>Make the requested changes on the same branch, then commit and push again. The PR updates automatically.</p>
+        <div class="cmd"><pre>git add <span class="v">path/to/file</span>
+git commit -m "<span class="v">Address review feedback</span>"
+git push</pre></div>
+        <div class="cmd"><pre>gh pr status      <span class="c"># your open PRs and their review state</span>
+gh pr view --web  <span class="c"># open this branch's PR in the browser</span></pre></div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>Merge it</h3>
+        <p>Once a teammate approves, use <strong>Squash and merge</strong> on GitHub, or from the terminal:</p>
+        <div class="cmd"><pre>gh pr merge --squash --delete-branch</pre></div>
+        <p class="note">Squashing puts one commit on <code>main</code> per PR, instead of your commit plus an extra "Merge pull request #4…" commit.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h3>After it's merged, clean up</h3>
+        <div class="cmd"><pre>git switch main
+git pull
+git branch -d <span class="v" data-var="branch">feature/login-page</span></pre></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="rules">
+  <div class="section-head">
+    <span class="eyebrow">Ground rules</span>
+    <h2>Keep <code>main</code> healthy</h2>
+  </div>
+  <ul class="rules">
+    <li>Every change goes through a PR. Nobody pushes straight to <code>main</code>.</li>
+    <li>Keep each PR to one topic, and give it a title that describes the change.</li>
+    <li>Don't merge your own PR until a teammate has reviewed it.</li>
+    <li>Merge with <strong>Squash and merge</strong>, so <code>main</code> gets one commit per PR.</li>
+    <li>Never force-push (<code>git push --force</code>) to <code>main</code> or to a branch someone else is working on.</li>
+    <li>Delete your branch after it's merged.</li>
+  </ul>
+</section>
+
+<section id="troubleshooting">
+  <div class="section-head">
+    <span class="eyebrow">When something goes wrong</span>
+    <h2>Troubleshooting</h2>
+  </div>
+  <div class="trouble">
+    <details>
+      <summary><span><code>Permission denied (publickey)</code> when pushing or cloning</span></summary>
+      <div class="answer">
+        <p>GitHub doesn't recognize your SSH key. Do <a href="#setup">setup step 4</a>, then confirm the connection works:</p>
+        <div class="cmd"><pre>ssh -T git@github.com</pre></div>
+      </div>
+    </details>
+    <details>
+      <summary><span><code>'git' is not recognized</code> or <code>command not found: gh</code></span></summary>
+      <div class="answer">
+        <p>The tool isn't installed, or your terminal was open before you installed it. Close the terminal, open a new one, and try again. If it still fails, repeat <a href="#setup">setup step 1</a>.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span>Windows: Git keeps asking for my SSH key passphrase</span></summary>
+      <div class="answer">
+        <p>Let Windows remember the passphrase. Open PowerShell as administrator (right-click it and choose <strong>Run as administrator</strong>) and run:</p>
+        <div class="cmd"><pre>Get-Service ssh-agent | Set-Service -StartupType Automatic
+Start-Service ssh-agent</pre></div>
+        <p>Then, in a normal PowerShell window, add your key and tell Git to use Windows' SSH:</p>
+        <div class="cmd"><pre>ssh-add "$HOME\.ssh\id_ed25519"
+git config --global core.sshCommand C:/Windows/System32/OpenSSH/ssh.exe</pre></div>
+      </div>
+    </details>
+    <details>
+      <summary><span>"GitHub does not provide shell access"</span></summary>
+      <div class="answer">
+        <p>Nothing's wrong. This message means your SSH key works.</p>
+      </div>
+    </details>
+    <details id="oops-main">
+      <summary><span>I committed to <code>main</code> by mistake</span></summary>
+      <div class="answer">
+        <p>If you haven't pushed yet, move the commit onto a new branch and reset your local <code>main</code> to match GitHub:</p>
+        <div class="cmd"><pre>git switch -c <span class="v" data-var="branch">feature/login-page</span>
+git branch -f main origin/main</pre></div>
+        <p class="note">Then continue from step 5 (push). If you already pushed to <code>main</code>, tell the team before doing anything else.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span>My commit isn't linked to my GitHub profile</span></summary>
+      <div class="answer">
+        <p>The commit email doesn't match any email on your GitHub account. Set the right email (setup step 2). If you haven't pushed the commit yet, update its author:</p>
+        <div class="cmd"><pre>git config --global user.email "<span class="v" data-var="email">you@example.com</span>"
+git commit --amend --reset-author --no-edit</pre></div>
+        <p class="note">This only fixes your most recent commit. Commits you've already pushed are better left alone.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span>My branch is behind <code>main</code> or has merge conflicts</span></summary>
+      <div class="answer">
+        <p>Bring the latest <code>main</code> into your branch:</p>
+        <div class="cmd"><pre>git fetch origin
+git merge origin/main</pre></div>
+        <p class="note">If Git reports conflicts, open each listed file and remove the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers, keeping the right code. Then run <code>git add</code> on those files, <code>git commit</code>, and <code>git push</code>.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span>Push rejected: "Updates were rejected… fetch first"</span></summary>
+      <div class="answer">
+        <p>Someone else pushed to your branch. Pull their changes first, then push:</p>
+        <div class="cmd"><pre>git pull
+git push</pre></div>
+      </div>
+    </details>
+    <details>
+      <summary><span><code>gh</code> says I'm not logged in, or uses the wrong account</span></summary>
+      <div class="answer">
+        <div class="cmd"><pre>gh auth status   <span class="c"># shows which account is active</span>
+gh auth login    <span class="c"># log in, or add another account</span>
+gh auth switch   <span class="c"># switch between logged-in accounts</span></pre></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="cheatsheet">
+  <div class="section-head">
+    <span class="eyebrow">Quick reference</span>
+    <h2>Cheat sheet</h2>
+  </div>
+  <div class="cheat">
+    <table>
+      <thead><tr><th>To do this</th><th>Run</th></tr></thead>
+      <tbody>
+        <tr><td>See which branch you're on</td><td>git status</td></tr>
+        <tr><td>Start a new branch from the latest main</td><td>git switch main &amp;&amp; git pull &amp;&amp; git switch -c &lt;name&gt;</td></tr>
+        <tr><td>Save your work</td><td>git add &lt;files&gt; &amp;&amp; git commit -m "…"</td></tr>
+        <tr><td>Upload your branch</td><td>git push</td></tr>
+        <tr><td>Open a PR</td><td>gh pr create --base main --fill</td></tr>
+        <tr><td>Check your PRs</td><td>gh pr status</td></tr>
+        <tr><td>Check which GitHub account is active</td><td>gh auth status</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note only-win">Windows PowerShell 5.1, the version built into Windows, doesn't support <code>&amp;&amp;</code>. Run those commands one at a time, or install <a href="https://aka.ms/powershell">PowerShell 7</a>.</p>
+</section>
+
+<footer>Something missing or out of date? Open a PR to update this guide.</footer>
+
+</div>
+
+<script>
+(function () {
+  var fields = { branch: document.getElementById('f-branch'), email: document.getElementById('f-email') };
+  var defaults = {};
+  document.querySelectorAll('[data-var]').forEach(function (el) {
+    defaults[el.dataset.var] = defaults[el.dataset.var] || el.textContent;
+  });
+
+  function render() {
+    Object.keys(fields).forEach(function (key) {
+      var val = fields[key].value.trim() || defaults[key];
+      document.querySelectorAll('[data-var="' + key + '"]').forEach(function (el) { el.textContent = val; });
+    });
+  }
+
+  Object.keys(fields).forEach(function (key) {
+    try { fields[key].value = localStorage.getItem('pr-sop-' + key) || ''; } catch (e) {}
+    fields[key].addEventListener('input', function () {
+      try { localStorage.setItem('pr-sop-' + key, fields[key].value); } catch (e) {}
+      render();
+    });
+  });
+  render();
+
+  var osRadios = document.querySelectorAll('input[name="os"]');
+  function setOs(os) {
+    document.body.classList.toggle('os-win', os === 'win');
+    document.getElementById(os === 'win' ? 'os-win' : 'os-mac').checked = true;
+  }
+  var savedOs = null;
+  try { savedOs = localStorage.getItem('pr-sop-os'); } catch (e) {}
+  setOs(savedOs || (/Win/i.test(navigator.userAgent) ? 'win' : 'mac'));
+  osRadios.forEach(function (r) {
+    r.addEventListener('change', function () {
+      setOs(r.value);
+      try { localStorage.setItem('pr-sop-os', r.value); } catch (e) {}
+    });
+  });
+
+  document.querySelectorAll('.cmd').forEach(function (block) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy command');
+    block.appendChild(btn);
+    btn.addEventListener('click', function () {
+      var pre = block.querySelector('pre');
+      // Copy the commands only, without the trailing "# explanation" comments.
+      var text = Array.from(pre.childNodes).map(function (n) {
+        return n.nodeType === 1 && n.classList.contains('c') ? '' : n.textContent;
+      }).join('').split('\n').map(function (l) { return l.replace(/\s+$/, ''); }).join('\n');
+      function done() {
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
+      }
+      function fallback() {
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = document.body.classList.contains('os-win') ? 'Press Ctrl+C' : 'Press ⌘C';
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

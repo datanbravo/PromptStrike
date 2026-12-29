@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptStrike — Initial project setup</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: #f5f7f6; --surface: #fff; --ink: #18221f; --muted: #52635d;
+  --line: #d3ded8; --accent: #0e6b60; --soft: #e1f0ed; --code: #eaf0ed;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111615; --surface: #182120; --ink: #e2e9e6; --muted: #a3b5ad;
+    --line: #34473e; --accent: #76d7c5; --soft: #173330; --code: #0c1110;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 960px; margin: auto; padding: 48px 24px 80px; }
+header { padding-bottom: 24px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 12px 0; }
+h2 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 16px; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+p { margin: 12px 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 65ch; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 32px; }
+section { background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 28px; margin: 24px 0; scroll-margin-top: 16px; }
+.note { padding: 14px 18px; border-left: 4px solid var(--accent); background: var(--soft); }
+code, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .9em; }
+code { background: var(--code); padding: 2px 5px; border-radius: 4px; }
+pre { background: var(--code); padding: 18px; border-radius: 8px; overflow-x: auto; }
+pre code { padding: 0; background: transparent; }
+li { margin: 8px 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: .9rem; }
+details { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; }
+summary { cursor: pointer; font-weight: 650; }
+footer { color: var(--muted); margin-top: 36px; }
+@media (max-width: 600px) {
+  main { padding: 28px 14px 48px; }
+  section { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { color-scheme: light; --ground: #fff; --surface: #fff; --ink: #000;
+    --muted: #333; --line: #bbb; --accent: #165c51; --soft: #eee; --code: #eee; }
+  main { max-width: none; padding: 0; }
+  section { border: 0; padding: 16px 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="../index.html">← Agent documents</a>
+  <p class="eyebrow">Contributor procedure · PromptStrike</p>
+  <h1>Initial project setup</h1>
+  <p class="lede">Start a fresh checkout, confirm the application is healthy, then
+  choose the development tools you need for your contribution.</p>
+  <p>This guide uses the live <a href="../../README.md">project README</a>,
+  <a href="../../Dockerfile">application Dockerfile</a>, and
+  <a href="../../docker-compose.yml">Compose configuration</a>. Commands use a
+  POSIX shell: macOS or Linux Terminal, or WSL on Windows. The Docker commands also
+  work in Git Bash.</p>
+</header>
+<nav aria-label="Setup steps">
+  <a href="#requirements">Requirements</a>
+  <a href="#checkout">Checkout</a>
+  <a href="#environment">Environment</a>
+  <a href="#start">Start</a>
+  <a href="#verify">Verify</a>
+  <a href="#development">Development</a>
+  <a href="#models">Models</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+</nav>
+
+<section id="requirements">
+  <h2>1. Prepare your machine</h2>
+  <p>Install Git and Docker with Compose v2. Start Docker Desktop on macOS or
+  Windows, or the Docker Engine service on a Linux VM. See the
+  <a href="pull-requests.html#setup">Git setup procedure</a> if you need repository
+  access or GitHub CLI authentication.</p>
+  <pre><code>git --version
+docker compose version
+docker info</code></pre>
+  <p>The Docker path builds and runs the required languages inside containers.
+  Host Python and Node are needed when running development tools outside Docker.</p>
+  <p>SRS 3.2.5.3 specifies Docker Engine and CLI <strong>29.7.2</strong>.
+  Check both with <code>docker version</code>; Docker Desktop and Compose have
+  separate version numbers. The <a href="../../README.md#customer-kali-installation">VM installer</a>
+  logs a warning for version mismatches and continues, while pinning fresh
+  installations to the matching packages. Unusable tools still stop setup.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Component</th><th scope="col">Project configuration</th><th scope="col">Host installation</th></tr></thead>
+      <tbody>
+        <tr><td>Docker Engine and CLI</td><td>29.7.2, SRS 3.2.5.3</td><td>Installed on the deployment host; Compose 2.20+</td></tr>
+        <tr><td>Python</td><td>3.14.7 in the app image</td><td>For local backend development and pytest</td></tr>
+        <tr><td>PostgreSQL</td><td>18.6 in Compose</td><td>Use the Compose database for local development</td></tr>
+        <tr><td>SvelteKit</td><td>2.70.3, pinned to SRS 3.2.5.5</td><td>Installed with the frontend npm dependencies</td></tr>
+        <tr><td>Node.js and npm</td><td>Node 22 in the Docker build stage</td><td>Node 22.17 or newer for SvelteKit development</td></tr>
+        <tr><td>Ollama</td><td>Bundled model server in root Compose</td><td>Separate host installation for a host Python API</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Initial setup needs internet access for packages, images, and any models you
+  download. This page itself has no external assets.</p>
+</section>
+
+<section id="checkout">
+  <h2>2. Clone the repository</h2>
+  <pre><code>git clone https://github.com/UTEP-SW2/CS4311_PromptStrike_Delta_Fall2026.git
+cd CS4311_PromptStrike_Delta_Fall2026</code></pre>
+  <p>Read <a href="../../AGENTS.md">AGENTS.md</a>. Create a branch before changing
+  project files:</p>
+  <pre><code>git switch -c feature/my-change</code></pre>
+  <p>Choose a branch name that describes your task. All remaining commands run
+  from the repository root unless a step explicitly changes directories.</p>
+</section>
+
+<section id="environment">
+  <h2>3. Configure your private environment</h2>
+  <p>On a fresh clone, copy the committed example:</p>
+  <pre><code>cp .env.example .env</code></pre>
+  <p>Edit <code>.env</code>. Replace both password placeholders below with the same
+  long random password made of letters and digits, so it works in the database
+  connection URLs. Also set a private random operator token; root Compose
+  requires a nonempty value before startup:</p>
+  <pre><code>POSTGRES_USER=promptstrike
+POSTGRES_PASSWORD=REPLACE_WITH_PRIVATE_PASSWORD
+POSTGRES_DB=promptstrike
+POSTGRES_PORT=5432
+DATABASE_URL=postgresql://promptstrike:REPLACE_WITH_PRIVATE_PASSWORD@localhost:5432/promptstrike
+PROMPTSTRIKE_OPERATOR_TOKEN=REPLACE_WITH_PRIVATE_OPERATOR_TOKEN</code></pre>
+  <p><code>DATABASE_URL</code> above is for a Python process on your host. Compose
+  supplies the app container with its own URL using the service hostname
+  <code>db</code>. Keep <code>.env</code> private; it is ignored by Git.</p>
+  <p class="note">This procedure assumes a fresh database. Existing PostgreSQL 16
+  databases or legacy UUID project schemas need the
+  <a href="../../src/promptstrike/migrations/README.md#upgrade-an-existing-postgresql-16-database">upgrade procedure</a>
+  and <a href="../../src/promptstrike/migrations/README.md">migration guide</a>.
+  Reusing or deleting a volume is not a schema upgrade.</p>
+</section>
+
+<section id="start">
+  <h2>4. Build and start the app</h2>
+  <pre><code>docker compose up --build -d --wait</code></pre>
+  <p>Compose builds the <code>full-api</code> Dockerfile target with the Python app,
+  isolated Garak and PyRIT runtimes, Promptfoo 0.122.1, and SvelteKit static
+  files. It starts PostgreSQL, Ollama, and the app. The <code>model-init</code> job pulls
+  <code>smollm2:135m</code> and exits successfully before the app starts.
+  On an empty database volume, PostgreSQL applies
+  <a href="../../schema.sql">schema.sql</a> automatically. Later starts reuse that
+  volume.</p>
+  <p>To stop services while keeping your database:</p>
+  <pre><code>docker compose stop</code></pre>
+  <p>Run the startup command again to resume. Keep the named volume; avoid
+  <code>docker compose down -v</code>, which deletes it.</p>
+</section>
+
+<section id="verify">
+  <h2>5. Confirm the application is ready</h2>
+  <pre><code>docker compose ps -a
+curl --fail http://localhost:8000/api/health</code></pre>
+  <p><code>db</code>, <code>ollama</code>, and <code>app</code> should be healthy.
+  <code>model-init</code> should have exited with code 0. The API should return:</p>
+  <pre><code>{"status":"ok","database":"connected"}</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Page</th><th scope="col">Default address</th></tr></thead>
+      <tbody>
+        <tr><td>Project UI (redirects to SvelteKit)</td><td><a href="http://localhost:8000">http://localhost:8000</a></td></tr>
+        <tr><td>SvelteKit UI</td><td><a href="http://localhost:8000/svelte">http://localhost:8000/svelte</a></td></tr>
+        <tr><td>API documentation</td><td><a href="http://localhost:8000/docs">http://localhost:8000/docs</a></td></tr>
+        <tr><td>Project API</td><td><a href="http://localhost:8000/api/projects">http://localhost:8000/api/projects</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A fresh installation returns an empty project list. The root URL redirects
+  to the SvelteKit UI at <code>/svelte/</code>.</p>
+</section>
+
+<section id="development">
+  <h2>6. Set up the tools for your contribution</h2>
+  <p>The Docker path above is enough to run the application. Use the following
+  options for editing backend code, working on SvelteKit, or running checks.</p>
+
+  <h3>Local Python backend and pytest</h3>
+  <p>To serve the UI from the local Python app, first build it with Node 22.17+
+  and npm in <code>frontend-sveltekit/</code>:</p>
+  <pre><code>cd frontend-sveltekit
+npm ci
+npm run build
+cd ..</code></pre>
+  <p>The API can run without this build, but opening the UI returns HTTP 503
+  until it is built and the API is restarted.</p>
+  <p>These host commands use macOS, Linux, or WSL paths. Install Python 3.14.7, then
+  create the repository-local environment and install the committed development
+  requirements plus the Garak API test requirements. These include PyYAML for
+  API imports and HTTP test support; the scanner runtime is configured
+  separately:</p>
+  <pre><code>python3.14 --version
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt -r src/promptstrike/garak/requirements-test.in
+docker compose stop app
+docker compose up -d --wait db
+.venv/bin/python -m uvicorn promptstrike.garak.garak_app:app --app-dir src --host 127.0.0.1 --port 8000</code></pre>
+  <p>The Python version command should report <code>3.14.7</code>. The local API
+  uses the host <code>DATABASE_URL</code> from <code>.env</code>. Stopping the
+  container app frees port 8000 while the database stays running.</p>
+  <p>This entry point includes shared and Garak routes. To execute scanners from
+  a host Python API, configure their worker runtimes using the
+  <a href="../../src/promptstrike/garak/README.md">Garak guide</a> and
+  <a href="../references/assessment-api.md">PyRIT API guide</a>.
+  Promptfoo assessments also require the <code>promptfoo</code> CLI on
+  <code>PATH</code>. Root Compose provides isolated Garak and PyRIT SDK runtimes,
+  plus Promptfoo, in the <code>full-api</code> image.</p>
+  <p>In a second terminal at the repository root, run:</p>
+  <pre><code>.venv/bin/python -m pytest -q</code></pre>
+  <p>The suite starts isolated API processes and creates and drops disposable
+  databases on the configured PostgreSQL server. The Compose development role
+  can create databases; a custom role needs that permission. Set
+  <code>TEST_DATABASE_URL</code> if tests should use a separate local server.
+  Python tests use fake Ollama responses, so model downloads are unnecessary.</p>
+
+  <h3>SvelteKit development</h3>
+  <p>Keep the API running on port 8000. With Node 22.17 or newer and npm installed,
+  open another terminal and run:</p>
+  <pre><code>cd frontend-sveltekit
+npm ci
+npm run dev</code></pre>
+  <p>Open <a href="http://127.0.0.1:5173/svelte">http://127.0.0.1:5173/svelte</a>.
+  Vite forwards API requests to the backend. New frontend work belongs in this
+  workspace. See the <a href="../../frontend-sveltekit/README.md">SvelteKit guide</a>
+  for a different backend address. From this same directory, check a build with:</p>
+  <pre><code>npm run build</code></pre>
+
+  <h3>SvelteKit browser checks</h3>
+  <p>For the shared Playwright environment and browser access from Codex, Copilot,
+  OpenClaw, or another MCP client, follow the
+  <a href="browser-testing.html">shared browser testing guide</a>.</p>
+  <p>Build the frontend first. With Chrome installed, a dedicated local API
+  running, and Node 22.17+ available, run this from the repository root:</p>
+  <pre><code>node tests/browser_smoke.mjs</code></pre>
+  <p>This read-only check covers the root redirect, Svelte assets, direct
+  navigation and reload, themes, and mobile layout. See the
+  <a href="../../frontend-sveltekit/README.md#verify">browser check instructions</a>
+  for alternate server and browser settings. Check changed workflows in the UI.</p>
+</section>
+
+<section id="models">
+  <h2>7. Connect a model</h2>
+  <h3>Root Compose with bundled Ollama</h3>
+  <p>The Compose setup above downloads <code>smollm2:135m</code> through
+  <code>model-init</code>. Check the bundled server's installed models with:</p>
+  <pre><code>docker compose exec ollama ollama list</code></pre>
+  <p>In the project's LLM connections, register provider <code>Local / Ollama</code>,
+  model <code>smollm2:135m</code>, and URL <code>http://ollama:11434</code>, then
+  click Test Connection. The <a href="../../exampleCSVs/ollama-no-api-key.csv"><code>exampleCSVs/ollama-no-api-key.csv</code></a> uses this
+  same endpoint. Ollama is internal to the Compose network and its port is not
+  published on the host.</p>
+
+  <h3>Host Python API with host Ollama</h3>
+  <p>Install Ollama using the <a href="../../README.md#standalone-ollama-models">standalone model instructions</a>.
+  Start its service, or run <code>ollama serve</code> if it is not already running.
+  Download and check the model:</p>
+  <pre><code>ollama pull smollm2:135m
+curl --fail http://localhost:11434/api/tags</code></pre>
+  <p>Register <code>http://localhost:11434</code> to match the host defaults for
+  <code>OLLAMA_BASE_URL</code>, <code>PROMPTSTRIKE_APPROVED_ENDPOINTS</code>, and
+  <code>GARAK_APPROVED_ENDPOINTS</code> in <code>.env.example</code>. When using
+  another endpoint, update the host settings and registration together.</p>
+  <p>Root Compose supplies its own endpoint values, so those host settings do not
+  override its bundled model configuration. Custom containers connecting to host
+  Ollama on Docker Desktop can use <code>http://host.docker.internal:11434</code>
+  with matching container allowlists. See
+  <a href="../../README.md#endpoint-examples">LLM endpoint examples</a>.</p>
+  <p>Test Connection checks model-list access, not the assessment allowlists.
+  A mismatched URL can pass that check and later return
+  <code>endpoint_not_approved</code> when an assessment runs. For the bundled
+  Ollama deployment, see the
+  <a href="../../README.md#project-api-runtime">root Compose setup</a>.</p>
+</section>
+
+<section id="troubleshooting">
+  <h2>When setup fails</h2>
+  <details>
+    <summary>Compose requires PROMPTSTRIKE_OPERATOR_TOKEN</summary>
+    <p>Set a private random value in <code>.env</code>. Root Compose requires it
+    at startup, even before a PyRIT assessment is launched. The committed example
+    leaves it blank so each deployment supplies its own token.</p>
+  </details>
+  <details>
+    <summary>Docker is unavailable or cannot connect to its daemon</summary>
+    <p>Start Docker Desktop or the Docker Engine service, confirm your user can
+    access it, and repeat <code>docker info</code>. A missing
+    <code>docker compose</code> command means the Compose plugin needs installing.</p>
+  </details>
+  <details>
+    <summary>A service fails its health check</summary>
+    <pre><code>docker compose ps
+docker compose logs --tail=100 db app</code></pre>
+    <p>Check that <code>POSTGRES_PASSWORD</code> is set. On an existing volume,
+    editing <code>.env</code> does not reset the database password. Use the correct
+    credentials and migration instructions for that database.</p>
+  </details>
+  <details>
+    <summary>Port 8000 or 5432 is already in use</summary>
+    <p>Stop the conflicting process or select another port. Compose accepts
+    <code>APP_PORT</code> and <code>POSTGRES_PORT</code> in <code>.env</code>.
+    If you change the PostgreSQL host port, also change the port in the host
+    <code>DATABASE_URL</code>. Update browser URLs when changing the app port.</p>
+  </details>
+  <details>
+    <summary>Pytest cannot connect or create a database</summary>
+    <p>Start the Compose <code>db</code> service, confirm the host URL and password,
+    and check that the test role can create databases. Keep the test server local
+    and dedicated to development. Report environment failures separately from
+    failing assertions.</p>
+  </details>
+  <details>
+    <summary>The SvelteKit UI or a live model is unavailable</summary>
+    <p>Rebuild the app image after frontend changes. For Vite, confirm the API is
+    running at its configured address. For manual prompts, check that Ollama is
+    reachable from the app and the exact model tag is installed.</p>
+  </details>
+</section>
+<footer>
+  <p>Ready to contribute? Follow the <a href="pull-requests.html">pull request procedure</a>.
+  Update this guide when project setup changes.</p>
+</footer>
+</main>
+</body>
+</html>

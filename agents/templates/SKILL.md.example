@@ -1,0 +1,38 @@
+---
+name: skill-name
+description: What this produces and when an assistant should use it. Write it so a tool can decide from this line alone — name the artifact and the trigger, e.g. "Generate a CRC document for a subsystem. Use when asked for a CRC, class responsibility collaboration doc, or a design deliverable for Documents/."
+---
+
+# Skill name
+
+One or two sentences on what this skill is for and what it produces.
+
+## When to use this
+
+- The situation that should trigger it
+- A second situation, if there is one
+- When *not* to use it, if there's a near-miss case worth ruling out
+
+## Inputs
+
+What the assistant needs before starting, and what to ask for if it's missing.
+
+## Steps
+
+1. First step, written as an instruction.
+2. Second step. Name exact paths, file names and formats.
+3. Keep going until the deliverable exists.
+
+## Output
+
+Where the result goes and how it's named, for example
+`Documents/Subsystem1_Team14/<Deliverable>_Team14_v<major>_<minor>.pdf`.
+
+## Rules
+
+- Constraints that apply every time, such as a style guide to follow
+- Things that have gone wrong before and shouldn't repeat
+
+## Reference
+
+- Links to style guides, examples of good output, or related skills

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptStrike shared browser testing</title>
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+body { max-width: 76ch; margin: 2rem auto; padding: 0 1.2rem 3rem; }
+a { color: light-dark(#174ca4, #9abfff); }
+pre { padding: 1rem; overflow: auto; background: light-dark(#f1f3f5, #202631); border-radius: .4rem; }
+code { font-family: ui-monospace, monospace; }
+h2 { margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .6rem; border: 1px solid #888; }
+</style>
+</head>
+<body>
+<nav aria-label="Documentation"><a href="../index.html">AI tooling</a> · <a href="initial-project-setup.html">Initial setup</a></nav>
+<h1>Shared browser testing</h1>
+<p>The repository supplies one Playwright workflow for contributors and agent shells.
+Automated checks run from any terminal. Interactive browsing uses a local MCP server
+with separate, isolated sessions for each client.</p>
+<h2>1. Use the frontend's Node version</h2>
+<p>Use Node 22.17.0 from <a href="../../frontend-sveltekit/.nvmrc"><code>.nvmrc</code></a>.
+The frontend declares <code>&gt;=22.17.0</code>; this tooling does not change that
+requirement. With nvm, run the following inside <code>frontend-sveltekit/</code>:</p>
+<pre><code>nvm install
+nvm use
+npm ci</code></pre>
+<p>Without nvm, install that Node version and use its npm. Check <code>node --version</code>
+in the terminal that starts the tools. Do not change the machine-wide Node default.</p>
+<p>Initial setup requires an online connection to download npm packages and browser
+binaries. Once provisioned, local test runs do not need an external service or model.
+The tools are optional development dependencies, use Apache-2.0 licenses, and are
+not included in the final application image. This preserves the application's
+offline runtime described by SRS 3.2.5.9 and documents online setup per 3.2.5.10.</p>
+<h2>2. Run the automated frontend checks</h2>
+<p>Inside <code>frontend-sveltekit/</code>, install the test browser once and run:</p>
+<pre><code>npx --no-install playwright install chromium
+npm run test:browser</code></pre>
+<p>On Linux, browser system libraries may also be needed; use
+<code>npx --no-install playwright install --with-deps chromium</code> during initial setup.</p>
+<p>The suite starts a dedicated Vite server on port 5174, intercepts API calls with
+controlled fixtures, and checks desktop and mobile views. It requires no Python,
+PostgreSQL, Ollama, or scanner. Its project creation check verifies UI requests
+and rendering; database persistence still needs the existing Python integration tests.</p>
+<pre><code>npm run test:browser:ui
+npm run test:browser:report</code></pre>
+<p>Failures retain screenshots and traces under <code>test-results/</code>. The HTML
+report is in <code>playwright-report/</code>. Both are ignored by Git. The server
+must own port 5174; stop another browser-test server before starting this suite.
+The existing production-build smoke check remains documented in the
+<a href="../../frontend-sveltekit/README.md#verify">frontend guide</a>.</p>
+<h3>Verify real project CRUD</h3>
+<p>After <code>npm run build</code> in the frontend workspace, run this from the
+repository root with the Python development dependencies installed:</p>
+<pre><code>.venv/bin/python tests/run_playwright_crud.py</code></pre>
+<p>On Windows, use <code>.venv\Scripts\python.exe tests\run_playwright_crud.py</code>.
+The runner reuses the API test lifecycle: it creates a disposable database on the
+PostgreSQL 18.6 server configured by <code>TEST_DATABASE_URL</code> or
+<code>DATABASE_URL</code>, applies the schema, starts a dedicated API, runs the
+browser check, and drops the database and stops its processes afterward. The
+configured database role needs database-creation permission.</p>
+<p>This check creates, reads, edits, and deletes a project through the built UI,
+verifies persisted values after reloads, and checks the final API 404. Screenshots of the created, updated, and deleted states are attached to the
+HTML report and saved under <code>test-results/live-crud/</code>. It does
+not intercept API calls. It uses controlled Ollama responses from the existing
+API test fixture, so no downloaded model is needed. Set <code>NODE_BINARY</code>
+when the Python terminal's Node is not the frontend's required version.</p>
+<p>To view the live CRUD screenshots in the HTML report, run this inside
+<code>frontend-sveltekit/</code>:</p>
+<pre><code>npx --no-install playwright show-report playwright-report/live-crud</code></pre>
+<h2>3. Start an interactive environment</h2>
+<p>In one terminal inside <code>frontend-sveltekit/</code>:</p>
+<pre><code>npm run browser:app</code></pre>
+<p>Open <a href="http://127.0.0.1:5174/svelte/">http://127.0.0.1:5174/svelte/</a>.
+This Vite app uses the real API at <code>http://127.0.0.1:8000</code>. For another
+dedicated test API, set <code>PROMPTSTRIKE_API_ORIGIN</code> before starting it.
+Without an API, the UI can display unavailable states, but project workflows
+cannot complete. Automated test fixtures are not active in this interactive app.</p>
+<p>In a second terminal in the same directory, with Google Chrome installed:</p>
+<pre><code>npm run browser:mcp</code></pre>
+<p>This uses the locally installed Chrome channel so MCP's Playwright version and
+the test runner's version do not compete over a managed Chromium revision. If
+Chrome is missing, provision it during online setup, for example with
+<code>npx --no-install playwright install chrome</code>. Some systems require elevated install permissions.</p>
+<p>The MCP endpoint is <code>http://127.0.0.1:8931/mcp</code>. The server binds to
+loopback and gives clients isolated sessions. It runs only while this terminal is
+open. Automatically named browser artifacts go to <code>test-results/mcp/</code>.
+Use a disposable backend for interactive writes; browser isolation does not
+isolate database records.</p>
+<h2>4. Connect an agent shell</h2>
+<table>
+<thead><tr><th scope="col">Client</th><th scope="col">Repository setup</th></tr></thead>
+<tbody>
+<tr><td>Codex</td><td><a href="../../.codex/config.toml"><code>.codex/config.toml</code></a>
+registers the endpoint for this trusted project. Start or reload the client after
+starting MCP, then check its MCP server list.</td></tr>
+<tr><td>Copilot CLI</td><td><a href="../../.github/mcp.json"><code>.github/mcp.json</code></a>
+registers the same endpoint. Start in the trusted checkout and check <code>/mcp</code>.</td></tr>
+<tr><td>Copilot in VS Code</td><td><a href="../../.vscode/mcp.json"><code>.vscode/mcp.json</code></a>
+registers the workspace endpoint. Use <code>MCP: List Servers</code> to connect.</td></tr>
+<tr><td>OpenClaw</td><td>Current OpenClaw has its own saved-server registry. Register
+the endpoint using the commands below; the repo does not overwrite a contributor's Gateway configuration.</td></tr>
+<tr><td>Other shells</td><td>Import the endpoint into an HTTP MCP client, or run
+<code>npm --prefix frontend-sveltekit run test:browser</code> directly. The repository's
+<a href="../skills/browser-testing/SKILL.md">browser-testing skill</a> explains the workflow.</td></tr>
+</tbody></table>
+<p>For current OpenClaw, run:</p>
+<pre><code>openclaw mcp add promptstrike-browser --url http://127.0.0.1:8931/mcp --transport streamable-http
+openclaw mcp doctor promptstrike-browser --probe</code></pre>
+<p><a href="../mcp/openclaw.json">The OpenClaw configuration fragment</a> shows the
+matching structure; merge it with existing settings rather than replacing them.
+OpenClaw versions and runtimes differ. Check <code>openclaw mcp --help</code> and
+probe the connection before relying on it. Saving a definition alone does not
+prove that the current agent runtime exposes its tools.</p>
+<p>After connecting, ask the agent to open <code>http://127.0.0.1:5174/svelte/</code>,
+inspect the project form, switch themes, and check a mobile viewport. A shell with
+no exposed MCP tools can still run the automated suite.</p>
+<p>These loopback addresses refer to the machine running the client. For an agent
+in a container or on another machine, run this environment there or configure an
+explicit private connection; a remote agent cannot reach a contributor's localhost.
+Committing client configuration does not install software or grant tool permissions.</p>
+<h2>Runtime and SRS compatibility</h2>
+<p>Playwright MCP 0.0.84 and Playwright Test 1.64.1 are tested with Node 22.17.0.
+The test runner and transitive Playwright packages require Node 20+, which the
+existing frontend Node version satisfies. No frontend framework, Python, database,
+Docker, or deployment runtime versions are changed by this setup.</p>
+<p>The frontend pins SvelteKit to 2.70.3 under
+<a href="../references/PromptStrike_SRS_v1.0_reference.html#design-constraints">SRS 3.2.5.5</a>.
+That release supports Node 18.13+, while Vite and its plugin retain the project's
+Node 22.17.0 requirement. Follow the <a href="../required-versions.md">SRS
+required-version policy</a> when updating either application or development tools.</p>
+<h2>Official references</h2>
+<ul>
+<li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP: isolation, HTTP transport, and browser options</a></li>
+<li><a href="https://playwright.dev/docs/test-webserver">Playwright test web server</a></li>
+<li><a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">Codex MCP configuration</a></li>
+<li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers">Copilot CLI repository MCP configuration</a></li>
+<li><a href="https://code.visualstudio.com/docs/agent-customization/mcp-servers">VS Code MCP configuration</a></li>
+<li><a href="https://docs.openclaw.ai/cli/mcp/registry">OpenClaw saved MCP servers</a></li>
+</ul>
+</body>
+</html>
