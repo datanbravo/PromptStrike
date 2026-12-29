@@ -1,0 +1,31 @@
+{
+  "name": "promptstrike-frontend-sveltekit",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "browser:app": "vite dev --host 127.0.0.1 --port 5174 --strictPort",
+    "browser:mcp": "playwright-mcp --host 127.0.0.1 --port 8931 --headless --isolated --browser chrome --output-dir test-results/mcp",
+    "test:browser": "playwright test",
+    "test:browser:ui": "playwright test --ui",
+    "test:browser:report": "playwright show-report"
+  },
+  "dependencies": {
+    "chart.js": "4.6.1"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.84",
+    "@playwright/test": "1.64.1",
+    "@sveltejs/adapter-static": "3.0.10",
+    "@sveltejs/kit": "2.70.3",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "svelte": "^5.57.1",
+    "vite": "^8.0.12"
+  }
+}
